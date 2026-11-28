@@ -1,9 +1,9 @@
 # Registro de música y efectos por reel
 
-Regla (pedida por Alberto): **cada reel lleva un sonido distinto**. No repetir la misma pista (estilo + semilla) ni usar el mismo estilo dos reels seguidos; alternar también el juego de efectos (`SFX=` en mix.py: magia, burbujas, despegue, suave).
+Regla (pedida por Alberto): **cada reel lleva un sonido distinto**. No repetir la misma pista (estilo + semilla) ni usar el mismo estilo dos reels seguidos; alternar también el juego de efectos (`SFX=` en mix.py: magia, burbujas, despegue, suave, retro, papel, notif, llamada).
 Generar pistas nuevas con `tools/pista.sh <estilo> <semilla> <segundos> <salida.wav>`.
 Estilos de tools/musica.py: tropical (cumbia), lofi, dembow, infantil (ukelele), synthwave, romantico (guitarra), house, chiptune (8 bits).
-Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel. Navideña: tools/navidad_music.py.
+Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel, notif, llamada. Navideña: tools/navidad_music.py.
 
 | Reel | Música | Efectos |
 |---|---|---|
@@ -24,5 +24,8 @@ Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel. Nav
 | 2026-11-28-grado-videojuego | musica.py chiptune semilla 28 (estilo nuevo) | retro (nuevo: blips 8 bits) |
 | 2026-11-30-boda-playa-pov (reemplaza 2026-11-19, que Instagram no distribuyó) | musica.py romantico semilla 30 | despegue |
 | 2026-12-02-novena-cada-noche (reemplaza 2026-11-20, que Instagram no distribuyó) | musica.py infantil semilla 31 | suave |
+| 2026-12-01-grupo-familia (humor parte 1) | musica.py house semilla 41 (estilo nuevo) | notif (nuevo: ping + campanita + pop) |
+| 2026-12-04-expectativa-realidad (humor parte 2) | musica.py tropical semilla 44 | burbujas |
+| 2026-12-06-vecina-llamada (humor parte 3) | musica.py synthwave semilla 46 | llamada (nuevo: clic, timbre de teléfono) |
 
 Ya muy usadas (evitar por ahora): vals.mp3, pop.mp3, juego de efectos "magia".

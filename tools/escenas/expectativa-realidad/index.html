@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena: expectativa vs realidad de organizar una fiesta</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Archivo,sans-serif;background:#1E1B24}
+.cols{position:absolute;top:118px;left:0;right:0;bottom:0;display:flex}
+.col{flex:1;position:relative;padding:54px 8px 40px}
+.ex{background:#FCEFD9}
+.re{background:#2B2730}
+.re:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(255,255,255,.025) 14px 28px)}
+.hd{position:absolute;top:10px;left:0;right:0;text-align:center;font:400 17px 'Archivo Black';letter-spacing:.06em}
+.ex .hd{color:#C27A2C}
+.re .hd{color:#FF6B5E}
+.vs{position:absolute;top:120px;left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:#FFD23F;color:#1E1B24;font:400 15px/44px 'Archivo Black';text-align:center;z-index:5;box-shadow:0 0 0 4px #1E1B24}
+.it{height:68px;margin-bottom:8px;border-radius:12px;padding:8px 8px 8px 8px;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(14px)}
+.it.on{opacity:1;transform:none;transition:all .35s cubic-bezier(.2,1.4,.5,1)}
+.ex .it{background:#fff;color:#5B463F;box-shadow:0 3px 10px rgba(194,122,44,.15)}
+.re .it{background:#3A3540;color:#fff;border:1px solid #4A4450;position:relative}
+.re .it.on{animation:thud .4s}
+@keyframes thud{0%{transform:scale(1.25) rotate(-3deg)}60%{transform:scale(.96)}100%{transform:none}}
+.it .e{font-size:22px;flex:none;width:26px;text-align:center}
+.it .t{font:600 12.5px/1.22 Archivo}
+.it .t b{display:block;font:400 15px/1.1 'Archivo Black'}
+.re .it .t b{color:#FF8A7A}
+.ok .it{background:#DDF3E1!important;color:#1F5130!important;border-color:#9BD3A9!important}
+.ok .it .t b{color:#1F7A3E!important}
+.stamp{position:absolute;right:-4px;top:-8px;background:#FF6B5E;color:#fff;font:400 9.5px 'Archivo Black';padding:3px 6px;border-radius:6px;transform:rotate(8deg)}
+.fix{position:absolute;left:14px;right:14px;bottom:52px;background:#F8F2EC;border:2px solid #C9A36B;border-radius:18px;padding:14px;transform:translateY(500px);transition:transform .6s cubic-bezier(.2,.9,.2,1);z-index:8;color:#5B463F}
+.fix.on{transform:none}
+.fix small{font:700 10px Archivo;letter-spacing:.25em;color:#C9A36B}
+.fix h3{font:600 italic 26px/1.05 'Cormorant Garamond';margin:4px 0 10px}
+.fix .r{display:flex;justify-content:space-between;font:600 13px Archivo;padding:6px 0;border-top:1px dashed #E2D2C2}
+.fix .r b{color:#1F7A3E}
+.series{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:9}
+.series span{background:#FFD23F;color:#1E1B24;font:700 11px Archivo;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="cols">
+  <div class="col ex"><div class="hd">EXPECTATIVA ✨</div><div id="L"></div></div>
+  <div class="col re" id="RC"><div class="hd">REALIDAD 😵</div><div id="R"></div></div>
+</div>
+<div class="vs" id="vs">VS</div>
+<div class="fix" id="fix"><small>CON INVITACIÓN DIGITAL</small><h3>Lo que sí puedes controlar</h3>
+<div class="r"><span>✅ Confirmados con nombre</span><b>48</b></div>
+<div class="r"><span>👥 Cupos por familia</span><b>a la vista</b></div>
+<div class="r"><span>⏰ Hora y lugar</span><b>en un toque</b></div></div>
+<div class="series"><span>😂 Cosas que pasan en toda fiesta · parte 2</span></div>
+<script>
+function add(id, e, b, t, stamp){
+  const d = document.createElement('div'); d.className = 'it';
+  d.innerHTML = `<span class="e">${e}</span><span class="t"><b>${b}</b>${t||''}</span>` + (stamp ? `<span class="stamp">${stamp}</span>` : '');
+  document.getElementById(id).appendChild(d); requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));
+  return d;
+}
+window.ex = (e,b,t) => add('L', e, b, t);
+window.re = (e,b,t,s) => add('R', e, b, t, s);
+window.money = (el, from, to, ms) => { const b = el.querySelector('b'); const t0 = performance.now();
+  const f = now => { const k = Math.min(1,(now-t0)/ms); const v = from + (to-from)*k*k; b.textContent = '$' + v.toFixed(1).replace('.',',') + ' millones'; if (k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+window.fix = on => document.getElementById('fix').classList.toggle('on', on);
+window.clearAll = () => { document.getElementById('L').innerHTML=''; document.getElementById('R').innerHTML=''; };
+</script>
+</body>
+</html>

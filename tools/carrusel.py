@@ -45,6 +45,13 @@ p strong{font-weight:500}
 .emo{width:190px;height:190px;border-radius:50%;background:#fff;border:3px solid #E8D6C4;display:flex;align-items:center;justify-content:center;font-size:110px;box-shadow:0 18px 40px rgba(91,70,63,.1);margin-bottom:30px;position:relative}
 .emo span{position:absolute;right:-14px;top:-10px;width:70px;height:70px;border-radius:50%;background:#5B463F;color:#F8F2EC;font:600 40px/70px 'Cormorant Garamond';text-align:center}
 .sol{margin-top:40px;background:#fff;border-left:8px solid #C9A36B;border-radius:18px;padding:24px 28px;font:300 32px/1.4 Jost}
+.steps div{display:flex;align-items:center;gap:30px;margin:26px 0}
+.steps span{flex:none;width:90px;height:90px;border-radius:50%;background:#5B463F;color:#F8F2EC;font:600 54px/90px 'Cormorant Garamond';text-align:center}
+.steps p{font-size:40px}
+.dates div{background:#fff;border:2px solid #E8D6C4;border-radius:26px;padding:30px 36px;margin:22px 0}
+.dates small{display:block;font:600 24px Jost;letter-spacing:.25em;color:#C9A36B}
+.dates b{display:block;font:600 58px/1.1 'Cormorant Garamond';margin:6px 0}
+.dates span{font:300 32px Jost}
 .sol b{display:block;font:600 22px Jost;letter-spacing:.22em;color:#C9A36B;margin-bottom:6px}
 """
 
@@ -174,6 +181,53 @@ CARRUSELES.update({
         """<div class=kick>Si alguien pregunta…</div><h2>Responde <em>con cariño</em></h2><div class=rule></div>
 <ul class=list><li>Sin dar mil explicaciones</li><li>Ofrece algo: “te guardo ponqué para los niños”</li><li>No hagas excepciones de última hora</li></ul>""",
         close_q("¿Niños sí o no? Te leemos 👇"),
+    ],
+})
+
+
+def error(n, title, bad, good):
+    return f"""<div class=kick>Error {n} de 7</div><h2>{title}</h2><div class=rule></div><p>{bad}</p>
+<div class=sol><b>MEJOR ASÍ</b>{good}</div>"""
+
+
+SORTEO_CLOSE = """<div class="center" style="display:flex;flex-direction:column;align-items:center;text-align:center">
+<div class=kick>¿A quién etiquetas? 👇</div>
+<div style="font:300 40px Jost;margin-bottom:10px">Síguenos</div>
+<div class=handle>@momelinv</div>
+<div class=rule style="margin:44px auto"></div>
+<p>Dale like, etiqueta a 2 amigos con fiesta<br>y ya estás participando 🎁</p>
+<div style="margin-top:56px;font:400 36px Jost">¿Quieres precios ya? Comenta</div>
+<div class=big>INFO</div></div>"""
+
+CARRUSELES.update({
+    "sorteo": [
+        """<div class=kick>🎁 Sorteo · Diciembre 2026</div><h1>Gana tu<br><em>invitación<br>digital</em></h1>
+<p class=sub>Para tu evento de diciembre o enero:<br>boda, cumpleaños, grado, novena, baby shower…</p><div><span class=pill>Desliza para participar →</span></div>""",
+        """<div class=kick>El premio</div><h2>1 invitación digital<br><em>Momelinv</em></h2><div class=rule></div>
+<ul class=list><li>Diseño animado para tu evento</li><li>Ubicación, cuenta regresiva y confirmación</li><li>Para un evento de diciembre o enero</li></ul>
+<p style="margin-top:30px;font-size:30px;opacity:.85">No es canjeable por dinero.</p>""",
+        """<div class=kick>Cómo participar</div><h2>3 pasos y <em>listo</em></h2>
+<div class=steps><div><span>1</span><p>Sigue a <strong>@momelinv</strong></p></div><div><span>2</span><p>Dale <strong>like</strong> a este post ❤️</p></div><div><span>3</span><p>Etiqueta a <strong>2 amigos</strong> que tengan fiesta</p></div></div>
+<div class=sol style="margin-top:44px"><b>PARTICIPACIONES</b>Cada comentario con 2 etiquetas = 1 participación. ¡Puedes comentar varias veces!</div>""",
+        """<div class=kick>Fechas</div><h2>Apúntalo <em>✍️</em></h2><div class=rule></div>
+<div class=dates><div><small>CIERRA</small><b>Domingo 13 de diciembre</b><span>11:59 p.m. (hora Colombia)</span></div>
+<div><small>GANADOR</small><b>Lunes 14 de diciembre</b><span>Lo anunciamos en nuestras historias</span></div></div>""",
+        """<div class=kick>Condiciones</div><h2>Lo <em>importante</em></h2><div class=rule></div>
+<ul class=list><li>Solo para Colombia</li><li>Premio: 1 invitación digital, no canjeable por dinero</li><li>Contactamos al ganador por mensaje directo desde @momelinv</li></ul>
+<p style="margin-top:34px;font-size:27px;line-height:1.45;opacity:.85">Este sorteo no está patrocinado, avalado ni administrado por Instagram ni Meta.</p>""",
+        SORTEO_CLOSE,
+    ],
+    "errores-invitar": [
+        """<div class=kick>Bodas · Cumpleaños · Grados · Novenas</div><h1>7 errores<br>al <em>invitar</em></h1>
+<p class=sub>(que te llenan el WhatsApp<br>de preguntas 😩)</p><div><span class=pill>Guárdalo 📌</span></div>""",
+        error(1, "“Es en <em>la noche</em>”", "Sin hora exacta, cada quien llega cuando quiere… y el primero llega antes que el DJ.", "Hora de llegada y un pequeño itinerario: recepción, comida, fiesta."),
+        error(2, "La dirección <em>escrita</em> y ya", "“¿Por dónde es que queda?” x20. Y la tía perdida en otro barrio.", "Un botón que abre la ubicación en Maps + una referencia (“frente al parque”)."),
+        error(3, "No decir <em>a quién</em> invitas", "Invitas a Carlos y llegan Carlos, la novia y la suegra.", "Nombres o cupos en cada invitación: “Familia Ruiz · 3 cupos”."),
+        error(4, "Sin fecha <em>para confirmar</em>", "La semana antes no sabes si son 30 o 60… y el catering necesita el número.", "Fecha límite visible y confirmar con un toque."),
+        error(5, "Olvidar el <em>código de vestimenta</em>", "“¿Es formal?”, “¿puedo ir en tenis?”, “¿de qué color no?”.", "Dilo claro: elegante, casual, playa… y el color reservado si lo hay."),
+        error(6, "Mandarla <em>tarde</em>", "En diciembre la agenda se llena de novenas, grados y viajes.", "Bodas: 6 semanas antes. Fiestas de diciembre: mínimo 4 semanas antes."),
+        error(7, "Un <em>mensaje eterno</em> en el chat", "Se pierde entre stickers y cadenas de buenos días en 3 minutos.", "Una invitación en un link: todo junto, se reenvía y no se pierde."),
+        close_q("¿Cuál error has visto más? 1 al 7 👇"),
     ],
 })
 

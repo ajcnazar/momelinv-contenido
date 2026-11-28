@@ -15,10 +15,13 @@ Los archivos de `reels/` y `carruseles/` se publican en Instagram desde su enlac
   - `baby-shower/` — baby shower con revelación: globo que explota en confeti.
   - `periodico-40/` — cumpleaños de 40 como periódico: se desdobla, páginas horizontales, cupón que se recorta.
   - `grado-pixel/` — grado en modo videojuego 8 bits: PRESS START, niveles tipo historias, "¿Jugador 2 se une?".
-- `tools/escenas/` — escenarios para reels de humor (chat de la tía, lista de invitados de mamá).
+  - `vinilo-boda/` — boda 2027 como disco de vinilo: la aguja cae, lista de pistas, mantener presionado para confirmar.
+  - `raspa-fin-de-ano/` — fiesta de fin de año como boleto de raspa y gana: raspar casillas, tablero que voltea, deslizar para cobrar.
+- `tools/escenas/` — escenarios para reels de humor (chat de la tía, lista de mamá, notificaciones del grupo, expectativa vs realidad, llamada de la vecina). Serie "Cosas que pasan en toda fiesta · parte N".
 - `tools/` — scripts de grabación:
   - `record4.py <boda|novena|cumple>`: graba las invitaciones de `invitaciones/` (DPR=2 OUT_W=720 OUT_H=1280).
   - `record5.py <tia|mama|periodico|grado>`: graba las invitaciones nuevas y las escenas de humor (grado se acelera x2).
+  - `record7.py <grupo|versus|vecina>`: serie de humor partes 1-3 (escenas nuevas).
   - `navidad_music.py <salida.wav> [seg]`: música navideña original sintetizada.
   - `record.py` / `record2.py`: graban una invitación web en vertical con Playwright (Chrome headless),
     con textos en pantalla y registro de eventos (toques, sello, textos) para sincronizar efectos.

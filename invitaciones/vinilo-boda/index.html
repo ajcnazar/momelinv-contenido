@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mariana & Andrés · Lado A</title>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#F4E9D8;--or:#D9632B;--mo:#E7A83E;--ma:#4A2C1D;--ol:#6E7B3A}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--cr);color:var(--ma);font-family:'Space Mono',monospace}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(74,44,29,.03) 0 2px,transparent 2px 4px);pointer-events:none;z-index:50}
+.app{position:absolute;inset:0;max-width:430px;margin:0 auto;overflow:hidden}
+/* ---------- portada: funda del disco ---------- */
+#sleeve{position:absolute;left:50%;top:150px;width:290px;height:290px;margin-left:-145px;border-radius:6px;z-index:5;
+  background:radial-gradient(circle at 50% 120%,var(--mo) 0 30%,var(--or) 30% 48%,var(--ol) 48% 62%,var(--ma) 62%);box-shadow:0 18px 36px rgba(74,44,29,.35);
+  transition:transform 1s cubic-bezier(.6,0,.3,1),opacity .6s}
+#sleeve .sun{position:absolute;left:50%;top:60px;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:var(--cr)}
+#sleeve h1{position:absolute;left:0;right:0;top:86px;text-align:center;font:400 32px/1 Shrikhand;color:var(--or)}
+#sleeve h1 i{display:block;font:italic 600 18px Fraunces;color:var(--ma);margin:4px 0}
+#sleeve .lbl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;font:700 11px 'Space Mono';color:var(--cr);letter-spacing:.08em}
+#play{position:absolute;left:50%;top:470px;margin-left:-38px;width:76px;height:76px;border-radius:50%;background:var(--or);color:var(--cr);font-size:30px;border:none;box-shadow:0 8px 0 var(--ma);cursor:pointer;z-index:6;transition:all .3s}
+#play:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ma)}
+#hint{position:absolute;top:560px;left:0;right:0;text-align:center;font:700 11px 'Space Mono';letter-spacing:.2em;z-index:6}
+.open #sleeve{transform:translateX(-420px) rotate(-14deg);opacity:0}
+.open #play,.open #hint{opacity:0;pointer-events:none}
+/* ---------- tocadiscos ---------- */
+#deck{position:absolute;left:50%;top:130px;width:300px;height:250px;margin-left:-150px;opacity:0;transition:opacity .6s .5s, top .7s cubic-bezier(.6,0,.3,1), transform .7s cubic-bezier(.6,0,.3,1)}
+.open #deck{opacity:1}
+.mini #deck{top:92px;transform:scale(.52);transform-origin:50% 0}
+.plate{position:absolute;left:10px;top:0;width:240px;height:240px;border-radius:50%;background:#2a1a12;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+#disc{position:absolute;inset:6px;border-radius:50%;background:repeating-radial-gradient(circle,#1a1310 0 2px,#2b211c 2px 3px);}
+#disc.spin{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#disc .lab{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;background:var(--or);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cr);text-align:center}
+#disc .lab b{font:400 15px/1 Shrikhand}
+#disc .lab small{font:700 7px 'Space Mono';letter-spacing:.15em;margin-top:3px}
+#disc .lab:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cr)}
+#arm{position:absolute;right:4px;top:-6px;width:20px;height:190px;transform-origin:10px 14px;transform:rotate(-28deg);transition:transform 1.2s cubic-bezier(.5,0,.3,1) 1s}
+.open #arm{transform:rotate(12deg)}
+#arm:before{content:"";position:absolute;left:2px;top:0;width:16px;height:16px;border-radius:50%;background:#bdb2a2;box-shadow:0 0 0 4px #8d8273}
+#arm i{position:absolute;left:8px;top:14px;width:4px;height:160px;background:linear-gradient(90deg,#d8d0c3,#a79c8c);border-radius:2px}
+#arm u{position:absolute;left:2px;bottom:0;width:16px;height:22px;background:var(--ma);border-radius:3px}
+/* ---------- reproductor ---------- */
+#player{position:absolute;left:18px;right:18px;top:392px;opacity:0;transform:translateY(20px);transition:all .6s 1.6s}
+.open #player{opacity:1;transform:none}
+.mini #player{top:236px;transition-delay:0s}
+#player .now{display:flex;justify-content:space-between;align-items:flex-end}
+#player h2{font:400 24px/1 Shrikhand;color:var(--or)}
+#player small{font:700 10px 'Space Mono';letter-spacing:.14em;opacity:.75}
+.bar{height:8px;background:rgba(74,44,29,.15);border-radius:4px;margin:12px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:8%;background:linear-gradient(90deg,var(--or),var(--mo));border-radius:4px}
+.times{display:flex;justify-content:space-between;font:700 12px 'Space Mono'}
+#left{color:var(--or)}
+/* ---------- lista de pistas ---------- */
+#tracks{position:absolute;left:18px;right:18px;top:486px;list-style:none;opacity:0;transition:opacity .6s 2s}
+.open #tracks{opacity:1}
+.mini #tracks{top:332px;transition-delay:0s;display:flex;gap:6px}
+.mini #tracks li{flex:1;justify-content:center;border:1.5px solid rgba(74,44,29,.35);border-radius:9px;padding:7px 0;font-size:0;gap:0}
+.mini #tracks li span{width:auto;font-size:13px}
+.mini #tracks li em{display:none}
+.mini #tracks li.on{background:var(--or);border-color:var(--or)}
+.mini #tracks li.on span{color:var(--cr)}
+#tracks li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px dashed rgba(74,44,29,.3);cursor:pointer;font:700 13px 'Space Mono'}
+#tracks li span{width:24px;color:var(--or)}
+#tracks li em{margin-left:auto;font:400 11px 'Space Mono';opacity:.7}
+#tracks li.on{color:var(--or)}
+#tracks li.on span:before{content:"▶ ";font-size:9px}
+/* ---------- notas (contenido de cada pista) ---------- */
+#notes{position:absolute;left:14px;right:14px;top:374px;bottom:14px;background:#fff8ec;border:2px solid var(--ma);border-radius:14px;padding:14px 16px;transform:translateY(120%);transition:transform .55s cubic-bezier(.2,.9,.2,1);overflow:hidden}
+.mini #notes{transform:none}
+#notes .k{font:700 10px 'Space Mono';letter-spacing:.2em;color:var(--ol)}
+#notes h3{font:italic 600 26px/1.05 Fraunces;margin:4px 0 8px}
+#notes p{font:400 12.5px/1.55 'Space Mono'}
+.ep{display:none}.ep.on{display:block;animation:fd .4s}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+.it{display:flex;gap:10px;font:700 12.5px 'Space Mono';padding:5px 0;border-bottom:1px solid rgba(74,44,29,.12)}
+.it b{color:var(--or);width:64px}
+/* mapa ilustrado lado B */
+#map{width:100%;height:118px;border-radius:10px;background:#E9DCC4;margin:6px 0 4px;position:relative;overflow:hidden}
+#map svg{position:absolute;inset:0}
+#car{position:absolute;font-size:18px;offset-path:path('M10 100 C 70 100, 70 30, 140 40 S 220 95, 280 30');offset-distance:0%;transition:offset-distance 2.6s ease-in-out}
+#map.go #car{offset-distance:100%}
+#map .pin{position:absolute;right:8px;top:6px;font-size:22px;animation:bob 1s infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.route{font:700 12px 'Space Mono';color:var(--or);text-decoration:none}
+/* confirmar: mantener presionado */
+#hold{position:relative;width:96px;height:96px;margin:10px auto 4px;border-radius:50%;background:var(--cr);border:none;cursor:pointer;touch-action:none}
+#hold svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#hold circle{fill:none;stroke-width:7}
+#hold .bg{stroke:rgba(74,44,29,.15)}
+#hold .fg{stroke:var(--or);stroke-dasharray:264;stroke-dashoffset:264;stroke-linecap:round}
+#hold span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;transition:transform .2s}
+#hold.press span{transform:scale(.85)}
+.hl{text-align:center;font:700 11px 'Space Mono';letter-spacing:.06em}
+#added{display:none;text-align:center;margin-top:8px;font:700 12px 'Space Mono';color:var(--ol)}
+#added b{display:block;font:400 18px Shrikhand;color:var(--or)}
+.done #added{display:block;animation:fd .4s}
+.done .hl{display:none}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div id="sleeve"><div class="sun"></div><h1>Mariana<i>&amp;</i>Andrés</h1><div class="lbl"><span>LADO A</span><span>LP · 2027</span></div></div>
+  <button id="play" aria-label="Reproducir">▶</button>
+  <div id="hint">TOCA PARA PONER EL DISCO</div>
+
+  <div id="deck"><div class="plate"><div id="disc"><div class="lab"><b>M&amp;A</b><small>NOS CASAMOS</small></div></div></div><div id="arm"><i></i><u></u></div></div>
+
+  <div id="player">
+    <div class="now"><div><small>SONANDO AHORA</small><h2>Nuestra boda</h2></div><small>20 · 03 · 2027</small></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="times"><span>empezó a sonar</span><span id="left">-000d 00:00:00</span></div>
+  </div>
+
+  <ol id="tracks">
+    <li data-ep="0"><span>01</span>Cuándo nos casamos<em>3:30</em></li>
+    <li data-ep="1"><span>02</span>El orden de la noche<em>4:12</em></li>
+    <li data-ep="2"><span>03</span>Lado B: cómo llegar<em>2:58</em></li>
+    <li data-ep="3"><span>04</span>Agrégate a la lista<em>1:47</em></li>
+  </ol>
+
+  <div id="notes">
+    <div class="ep" data-i="0"><div class="k">PISTA 01 · LETRA</div><h3>Sábado 20 de marzo de 2027</h3>
+      <p>Después de 7 años sonando en la misma emisora, Mariana y Andrés graban su disco más importante. La ceremonia empieza a las <b>4:30 p.m.</b> y queremos que la escuches en vivo.</p></div>
+    <div class="ep" data-i="1"><div class="k">PISTA 02 · CRÉDITOS</div><h3>El orden de la noche</h3>
+      <div class="it"><b>4:30</b>Ceremonia bajo los almendros</div>
+      <div class="it"><b>6:00</b>Cóctel y fotos al atardecer</div>
+      <div class="it"><b>7:30</b>Cena y primer baile</div>
+      <div class="it"><b>9:00</b>Pista abierta hasta que el disco se raye</div>
+      <div class="it"><b>Vestir</b>Formal · tonos tierra</div></div>
+    <div class="ep" data-i="2"><div class="k">LADO B · CONTRAPORTADA</div><h3>Finca Los Almendros</h3>
+      <div id="map"><svg viewBox="0 0 300 118" preserveAspectRatio="none"><path d="M10 100 C 70 100, 70 30, 140 40 S 220 95, 280 30" fill="none" stroke="#fff8ec" stroke-width="9" stroke-linecap="round"/><path d="M10 100 C 70 100, 70 30, 140 40 S 220 95, 280 30" fill="none" stroke="#D9632B" stroke-width="2" stroke-dasharray="6 7"/><circle cx="60" cy="25" r="14" fill="#6E7B3A" opacity=".55"/><circle cx="200" cy="100" r="18" fill="#6E7B3A" opacity=".45"/><circle cx="240" cy="18" r="10" fill="#E7A83E" opacity=".7"/></svg><span id="car">🚗</span><span class="pin">📍</span></div>
+      <p>Km 7 vía al mar · entrada por el portón amarillo.</p>
+      <a class="route" id="route" href="https://maps.google.com/?q=Barranquilla" target="_blank">ABRIR LA RUTA ↗</a></div>
+    <div class="ep" data-i="3"><div class="k">PISTA 04 · BONUS</div><h3>¿Te agregamos a la lista?</h3>
+      <button id="hold" aria-label="Mantén presionado para confirmar"><svg viewBox="0 0 96 96"><circle class="bg" cx="48" cy="48" r="42"/><circle class="fg" id="ring" cx="48" cy="48" r="42"/></svg><span>❤</span></button>
+      <div class="hl">MANTÉN PRESIONADO PARA CONFIRMAR</div>
+      <div id="added"><b>Agregado ✓</b>“Nuestra boda” (feat. tú) · 2 cupos</div></div>
+  </div>
+</div>
+<script>
+const app = document.getElementById('app');
+const EVENT = new Date('2027-03-20T16:30:00-05:00');
+const START = new Date('2026-11-01T00:00:00-05:00');
+function tick(){
+  const now = new Date(), ms = Math.max(0, EVENT - now);
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
+  const p = n => String(n).padStart(2,'0');
+  document.getElementById('left').textContent = `-${String(d).padStart(3,'0')}d ${p(h)}:${p(m)}:${p(s)}`;
+  document.getElementById('prog').style.width = Math.min(100, Math.max(3, (now-START)/(EVENT-START)*100)) + '%';
+}
+tick(); setInterval(tick, 1000);
+document.getElementById('play').onclick = () => {
+  app.classList.add('open'); setTimeout(()=>document.getElementById('disc').classList.add('spin'), 2100);
+};
+const show = i => {
+  app.classList.add('mini');
+  document.querySelectorAll('#tracks li').forEach(li => li.classList.toggle('on', +li.dataset.ep === i));
+  document.querySelectorAll('.ep').forEach(e => e.classList.toggle('on', +e.dataset.i === i));
+  if (i === 2){ const m = document.getElementById('map'); m.classList.remove('go'); setTimeout(()=>m.classList.add('go'), 300); }
+};
+window.show = show;
+document.querySelectorAll('#tracks li').forEach(li => li.onclick = () => show(+li.dataset.ep));
+// mantener presionado para confirmar
+const hold = document.getElementById('hold'), ring = document.getElementById('ring');
+let t0 = 0, raf = 0, ok = false;
+const MS = 1400;
+function step(){ const k = Math.min(1, (performance.now()-t0)/MS); ring.style.strokeDashoffset = 264*(1-k);
+  if (k >= 1){ confirmar(); return; } raf = requestAnimationFrame(step); }
+function down(e){ if (ok) return; e.preventDefault(); hold.classList.add('press'); t0 = performance.now(); raf = requestAnimationFrame(step); }
+function up(){ if (ok) return; hold.classList.remove('press'); cancelAnimationFrame(raf); ring.style.transition='stroke-dashoffset .3s'; ring.style.strokeDashoffset = 264; setTimeout(()=>ring.style.transition='',300); }
+function confirmar(){ ok = true; hold.classList.remove('press'); document.getElementById('notes').classList.add('done');
+  if (!window.__demo) setTimeout(()=>window.open('https://wa.me/573000000000?text=' + encodeURIComponent('¡Confirmo mi asistencia a la boda de Mariana y Andrés! 💍🎶'), '_blank'), 900); }
+hold.addEventListener('pointerdown', down); ['pointerup','pointerleave','pointercancel'].forEach(t => hold.addEventListener(t, up));
+</script>
+</body>
+</html>

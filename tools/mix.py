@@ -123,6 +123,34 @@ def stamp():
     return thud * .7 + rng.standard_normal(k) * env(k, .0005, .01) * .25
 
 
+def ping():
+    a = bell(1760, .25, .07, .4); b = bell(2637, .3, .09, .35)
+    out = np.zeros(int(.35 * SR)); out[:len(a)] += a; o = int(.07 * SR); out[o:o + len(b)] += b[:len(out) - o]
+    return out
+
+
+def chime():
+    out = np.zeros(int(1.0 * SR))
+    for i, f in enumerate([784, 988, 1175, 1568]):
+        b = bell(f, .8, .25, .3); o = int(i * .06 * SR); out[o:o + len(b)] += b[:len(out) - o]
+    return out
+
+
+def pop():
+    n = int(.08 * SR); t = np.arange(n) / SR
+    return np.sin(2 * np.pi * np.cumsum(900 * np.exp(-t * 40) + 200) / SR) * env(n, .001, .03) * .6
+
+
+def ringer():
+    n = int(1.0 * SR); t = np.arange(n) / SR
+    trill = (np.sin(2 * np.pi * 1300 * t) + np.sin(2 * np.pi * 1630 * t)) * (np.sin(2 * np.pi * 20 * t) > 0)
+    return trill * np.minimum(t / .01, 1) * np.exp(-t / .6) * .18
+
+
+def click():
+    k = int(.03 * SR); return rng.standard_normal(k) * env(k, .0003, .004) * .4 + bell(3200, .03, .006, .12)
+
+
 # Juegos de efectos: cambia SFX=<juego> en cada reel para no sonar siempre igual.
 SETS = {
     "magia":    {"tap": sparkle, "seal": seal, "tick": tick, "cap": whoosh},
@@ -131,6 +159,8 @@ SETS = {
     "suave":    {"tap": wood, "seal": pluck_up, "tick": wood, "cap": swish},
     "retro":    {"tap": blip, "seal": powerup, "tick": coin, "cap": noise8},
     "papel":    {"tap": wood, "seal": stamp, "tick": pen, "cap": swish},
+    "notif":    {"tap": ping, "seal": chime, "tick": pop, "cap": swish},
+    "llamada":  {"tap": click, "seal": pluck_up, "tick": ringer, "cap": whoosh},
 }
 SFX = SETS[os.environ.get("SFX", "magia")]
 
