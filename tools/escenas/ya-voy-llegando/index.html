@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena: "ya voy llegando" (rastreo en vivo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Outfit,sans-serif;color:#1C1B22}
+body{background:#F3EFE6}
+#map{position:absolute;left:0;right:0;top:0;height:430px;overflow:hidden;background:#E9E4D6}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:26px;line-height:1}
+.pin i{display:block;font:700 10px Outfit;font-style:normal;background:#fff;padding:2px 7px;border-radius:9px;margin-top:2px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#me{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;border:3px solid #2F6BFF;display:flex;align-items:center;justify-content:center;font-size:22px;
+  box-shadow:0 0 0 8px rgba(47,107,255,.2);transition:left 1.1s ease-in-out, top 1.1s ease-in-out;z-index:3}
+#me:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(47,107,255,.5);animation:pu 1.4s infinite}
+@keyframes pu{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}
+#sheet{position:absolute;left:0;right:0;top:400px;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:16px 18px;box-shadow:0 -10px 30px rgba(0,0,0,.1);z-index:4}
+.grab{width:40px;height:5px;border-radius:3px;background:#ddd;margin:-6px auto 12px}
+.row{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;background:#FFE0B8;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.row b{display:block;font:800 18px Outfit}
+.row small{font:500 13px Outfit;color:#777}
+#eta{margin-left:auto;text-align:right}
+#eta b{font:800 24px Outfit;color:#2F6BFF;transition:color .3s}
+#eta b.bad{color:#E5484D}
+#eta small{display:block}
+#bar{height:6px;border-radius:3px;background:#EEE;margin:14px 0 10px;overflow:hidden}
+#bar i{display:block;height:100%;width:6%;background:#2F6BFF;transition:width 1s}
+#log{display:flex;flex-direction:column;gap:6px}
+.l{display:flex;gap:10px;align-items:baseline;font:600 15px/1.3 Outfit;animation:in .35s cubic-bezier(.2,1.5,.5,1)}
+.l time{flex:none;font:700 12px Outfit;color:#fff;background:#1C1B22;padding:2px 7px;border-radius:7px}
+.l.me time{background:#2F6BFF}
+@keyframes in{from{transform:translateX(-14px);opacity:0}}
+#big{position:absolute;left:0;right:0;top:250px;text-align:center;font:800 52px Outfit;color:#E5484D;opacity:0;transform:scale(.3);transition:all .3s cubic-bezier(.3,1.6,.5,1);z-index:9;text-shadow:0 3px 0 #fff,0 6px 18px rgba(0,0,0,.25)}
+#big.on{opacity:1;transform:scale(1)}
+#sol{position:absolute;left:18px;right:18px;top:150px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25);z-index:10;
+  opacity:0;transform:translateY(30px) scale(.9);transition:all .5s cubic-bezier(.2,1.4,.5,1)}
+#sol.on{opacity:1;transform:none}
+#sol .h{background:#F8F2EC;padding:16px;text-align:center;border-bottom:3px solid #C9A36B}
+#sol .h small{font:700 10px Outfit;letter-spacing:.24em;color:#C9A36B}
+#sol .h b{display:block;font:800 22px Outfit;color:#5B463F;margin-top:3px}
+#sol .it{display:flex;gap:10px;padding:10px 16px;font:600 14px Outfit;color:#5B463F;border-bottom:1px solid #f0e6dc}
+#sol .it b{flex:none;width:62px;color:#C9A36B}
+#sol .go{margin:12px 16px 16px;text-align:center;background:#5B463F;color:#fff;font:700 14px Outfit;padding:10px;border-radius:12px}
+.series{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:5}
+.series span{background:#1C1B22;color:#fff;font:600 11px Outfit;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div id="map">
+  <svg viewBox="0 0 360 430" preserveAspectRatio="none">
+    <rect x="0" y="0" width="360" height="430" fill="#E9E4D6"/>
+    <g fill="#D8E6C8"><rect x="20" y="170" width="90" height="70" rx="8"/><rect x="250" y="60" width="80" height="60" rx="8"/></g>
+    <g stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round">
+      <path d="M-10 140 L370 120"/><path d="M-10 280 L370 300"/><path d="M130 -10 L150 440"/><path d="M240 -10 L220 440"/><path d="M40 420 L330 20" stroke-width="10"/></g>
+    <path id="route" d="M60 330 C 120 300, 140 240, 150 200 S 220 150, 300 150" fill="none" stroke="#2F6BFF" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+  </svg>
+  <div class="pin" style="left:60px;top:345px">🏠<i>Casa de Jair</i></div>
+  <div class="pin" style="left:196px;top:260px">🍗<i>Asadero</i></div>
+  <div class="pin" style="left:305px;top:160px">🎉<i>La fiesta</i></div>
+  <div id="me" style="left:60px;top:325px">🧑🏽</div>
+</div>
+<div id="sheet"><div class="grab"></div>
+  <div class="row"><div class="av">🧑🏽</div><div><b>Primo Jair</b><small>“ya voy llegando” 🏃</small></div><div id="eta"><b id="etab">5 min</b><small>llegada</small></div></div>
+  <div id="bar"><i id="bari"></i></div>
+  <div id="log"></div>
+</div>
+<div id="big"></div>
+<div id="sol"><div class="h"><small>LA INVITACIÓN DICE</small><b>La sorpresa es a las 8:00 en punto 🎂</b></div>
+  <div class="it"><b>7:30</b>Llegada y bienvenida</div><div class="it"><b>8:00</b>Sorpresa (¡no te la pierdas!)</div><div class="it"><b>📍</b>Ruta en un toque desde tu casa</div>
+  <div class="go">Confirmo y llego a tiempo ✅</div></div>
+<div class="series" id="ser"><span>😂 Cosas que pasan en toda fiesta · parte 5</span></div>
+<script>
+window.st = (time, txt, me) => { const l = document.getElementById('log'); const d = document.createElement('div'); d.className = 'l' + (me ? ' me' : '');
+  d.innerHTML = `<time>${time}</time><span>${txt}</span>`; l.appendChild(d); while (l.children.length > 4) l.removeChild(l.firstChild); };
+window.mv = (x, y) => { const m = document.getElementById('me'); m.style.left = x + 'px'; m.style.top = y + 'px'; };
+window.eta = (t, bad, pct) => { const b = document.getElementById('etab'); b.textContent = t; b.classList.toggle('bad', !!bad); if (pct != null) document.getElementById('bari').style.width = pct + '%'; };
+window.big = t => { const b = document.getElementById('big'); if (!t){ b.classList.remove('on'); return; } b.innerHTML = t; b.classList.add('on'); };
+window.sol = () => { document.getElementById('sol').classList.add('on'); document.getElementById('ser').style.opacity = 0; };
+</script>
+</body>
+</html>

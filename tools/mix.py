@@ -151,6 +151,19 @@ def click():
     k = int(.03 * SR); return rng.standard_normal(k) * env(k, .0003, .004) * .4 + bell(3200, .03, .006, .12)
 
 
+def scratch():
+    """Raspado de moneda sobre cartón plateado."""
+    n = int(.5 * SR); s = rng.standard_normal(n); s = np.diff(np.concatenate([[0], s]))
+    t = np.arange(n) / SR
+    am = (np.sin(2 * np.pi * 14 * t) > -.2) * (.6 + .4 * np.sin(2 * np.pi * 3 * t))
+    return s * am * env(n, .01, .35) * .09
+
+
+def kiss():
+    """Clic suave de botón + campanita corta (confirmaciones)."""
+    return np.concatenate([click()[:int(.02 * SR)], bell(1568, .3, .08, .35)])
+
+
 # Juegos de efectos: cambia SFX=<juego> en cada reel para no sonar siempre igual.
 SETS = {
     "magia":    {"tap": sparkle, "seal": seal, "tick": tick, "cap": whoosh},
@@ -161,6 +174,8 @@ SETS = {
     "papel":    {"tap": wood, "seal": stamp, "tick": pen, "cap": swish},
     "notif":    {"tap": ping, "seal": chime, "tick": pop, "cap": swish},
     "llamada":  {"tap": click, "seal": pluck_up, "tick": ringer, "cap": whoosh},
+    "raspa":    {"tap": scratch, "seal": chime, "tick": click, "cap": swish},
+    "vinilo":   {"tap": kiss, "seal": riser, "tick": wood, "cap": whoosh},
 }
 SFX = SETS[os.environ.get("SFX", "magia")]
 

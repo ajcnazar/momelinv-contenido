@@ -232,6 +232,34 @@ CARRUSELES.update({
 })
 
 
+CARRUSELES.update({
+    "checklist-30-dias": [
+        """<div class=kick>Bodas · Cumpleaños · Grados · Fin de año</div><h1>Tu fiesta<br>en <em>30 días</em></h1>
+<p class=sub>La checklist para que no se te<br>escape nada (ni nadie) ✅</p><div><span class=pill>Guárdalo 📌</span></div>""",
+        step("Día 30", "Lista, lugar y <em>presupuesto</em>", "Haz la lista con <strong>cupos por familia</strong>, separa el lugar y define cuánto vas a gastar (y el 10 % de imprevistos)."),
+        step("Día 21", "Manda la <em>invitación</em>", "Con hora, ubicación, código de vestimenta y <strong>fecha límite para confirmar</strong>. En diciembre, mejor antes.", "Clave"),
+        step("Día 14", "Comida, música y <em>deco</em>", "Cotiza por persona con los que ya confirmaron. Separa DJ o parlante, mesas, sillas y hielo (siempre falta hielo 🧊)."),
+        step("Día 7", "Recordatorio y <em>número final</em>", "Reenvía el mismo link a quienes no han confirmado y pásale el número real al catering."),
+        """<div class=kick>Día 1</div><h2>El kit que <em>salva</em><br>la fiesta</h2><div class=rule></div>
+<ul class=list><li>Confirma la hora con cada proveedor</li><li>Playlist descargada (por si falla el wifi)</li><li>Cinta, tijeras, encendedor y extensión</li><li>Bolsas de basura y vasos extra</li></ul>""",
+        step("El día", "Llega 1 hora antes y <em>delega</em>", "Escoge a alguien que reciba a los invitados y otro que esté pendiente de la comida. Tú: a disfrutar 🥂", "Tip"),
+        close_q("¿Para cuándo es tu fiesta? Comenta el mes 👇"),
+    ],
+    "fin-de-ano-tematicas": [
+        """<div class=kick>Fiesta de fin de año 2026</div><h1>5 temáticas<br>para despedir<br>el <em>año</em> 🥂</h1>
+<p class=sub>Con paleta de colores incluida.<br>Mándaselo a quien organiza 💛</p><div><span class=pill>Desliza →</span></div>""",
+        theme("1", "Noche <em>dorada</em>", ["#1C1A1F", "#C9A36B", "#F3E6C8", "#8C6B3F"], "Negro, dorado y champaña. Luces cálidas, copas brillantes y una cuenta regresiva en grande para las 12."),
+        theme("2", "Año nuevo <em>tropical</em>", ["#1F7A5C", "#FF7A59", "#FFD23F", "#F8F2EC"], "Bien costeño: hojas de palma, frutas, cumbia y cócteles de colores. Ideal para terraza o patio."),
+        theme("3", "Fiesta de <em>blanco</em>", ["#FFFFFF", "#E9E4DA", "#C9C1B4", "#D4B0A0"], "Todos de blanco para empezar el año en limpio. Flores blancas, velas y detalles en plata o dorado."),
+        theme("4", "Disco <em>retro</em>", ["#2B1B4A", "#FF3D8B", "#C0C0C8", "#22D3C5"], "Bola disco, brillantina y éxitos de los 70 y 80. Pide en el código de vestimenta: algo que brille ✨"),
+        theme("5", "Cena bajo <em>luces</em>", ["#6E7B3A", "#C2603D", "#F4EDE0", "#E7A83E"], "Mesa larga, guirnaldas de bombillos y comida de la abuela. Perfecta para la familia y los vecinos."),
+        """<div class=kick>Bonus 😂</div><h2>Los agüeros que<br><em>van en la invitación</em></h2><div class=rule></div>
+<ul class=list><li>12 uvas 🍇 (una por campanada)</li><li>La maleta para darle la vuelta a la cuadra 🧳</li><li>Lentejas en el bolsillo 💰</li><li>Algo amarillo 💛 (ya sabes qué)</li></ul>""",
+        close_q("¿Cuál eliges? Comenta del 1 al 5 👇"),
+    ],
+})
+
+
 def render(name, outdir):
     slides = CARRUSELES[name]
     os.makedirs(outdir, exist_ok=True)

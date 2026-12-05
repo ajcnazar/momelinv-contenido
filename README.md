@@ -17,11 +17,14 @@ Los archivos de `reels/` y `carruseles/` se publican en Instagram desde su enlac
   - `grado-pixel/` — grado en modo videojuego 8 bits: PRESS START, niveles tipo historias, "¿Jugador 2 se une?".
   - `vinilo-boda/` — boda 2027 como disco de vinilo: la aguja cae, lista de pistas, mantener presionado para confirmar.
   - `raspa-fin-de-ano/` — fiesta de fin de año como boleto de raspa y gana: raspar casillas, tablero que voltea, deslizar para cobrar.
-- `tools/escenas/` — escenarios para reels de humor (chat de la tía, lista de mamá, notificaciones del grupo, expectativa vs realidad, llamada de la vecina). Serie "Cosas que pasan en toda fiesta · parte N".
+  - `menu-empresa/` — cena de fin de año de empresa como carta de restaurante: tapa que se abre, acordeón de tiempos, reloj de arena, servilleta con croquis, comanda que imprime tiquete.
+  - `cine-50/` — cumpleaños de 50 como estreno de cine: telón, conteo 3-2-1, boleto que gira en 3D, letrero de neón, elegir butacas.
+- `tools/escenas/` — escenarios para reels de humor (chat de la tía, lista de mamá, notificaciones del grupo, expectativa vs realidad, llamada de la vecina, plano de mesas, rastreo “ya voy llegando”, encuestas ella vs él). Serie "Cosas que pasan en toda fiesta · parte N".
 - `tools/` — scripts de grabación:
   - `record4.py <boda|novena|cumple>`: graba las invitaciones de `invitaciones/` (DPR=2 OUT_W=720 OUT_H=1280).
   - `record5.py <tia|mama|periodico|grado>`: graba las invitaciones nuevas y las escenas de humor (grado se acelera x2).
   - `record7.py <grupo|versus|vecina>`: serie de humor partes 1-3 (escenas nuevas).
+  - `record8.py <mesas|llegando|novios|raspa|vinilo>`: serie de humor partes 4-6 + reels de raspa-fin-de-ano y vinilo-boda.
   - `navidad_music.py <salida.wav> [seg]`: música navideña original sintetizada.
   - `record.py` / `record2.py`: graban una invitación web en vertical con Playwright (Chrome headless),
     con textos en pantalla y registro de eventos (toques, sello, textos) para sincronizar efectos.

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena: la boda según ella vs según él (encuestas)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Fraunces:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Sora,sans-serif;color:#fff}
+body{background:linear-gradient(160deg,#FF8A7A 0%,#C8508F 50%,#5B3A9E 100%)}
+.top{position:absolute;top:130px;left:0;right:0;text-align:center}
+.top small{font:700 11px Sora;letter-spacing:.24em;opacity:.85}
+.top h2{font:600 italic 30px Fraunces;margin-top:2px}
+.score{position:absolute;top:186px;left:24px;right:24px;display:flex;justify-content:space-between;font:800 15px Sora}
+.score span{background:rgba(255,255,255,.18);padding:6px 12px;border-radius:20px}
+#poll{position:absolute;left:22px;right:22px;top:236px;background:#fff;color:#1E1A2B;border-radius:24px;padding:20px 16px 16px;box-shadow:0 20px 50px rgba(30,10,60,.35);
+  transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+#poll.out{transform:translateY(-30px) scale(.9) rotate(-3deg);opacity:0}
+#poll.pre{transform:translateY(40px) scale(.85) rotate(3deg);opacity:0;transition:none}
+#q{font:800 20px/1.25 Sora;text-align:center;margin-bottom:14px}
+.op{position:relative;border-radius:14px;background:#F1EEF7;margin:8px 0;overflow:hidden;height:56px;display:flex;align-items:center;padding:0 14px;gap:10px}
+.op i{position:absolute;left:0;top:0;bottom:0;width:0;transition:width .9s cubic-bezier(.3,1,.4,1)}
+.op.a i{background:linear-gradient(90deg,#FFC2B8,#FF8A7A)}
+.op.b i{background:linear-gradient(90deg,#C9C2F0,#8E7BE0)}
+.op b{position:relative;font:700 11px Sora;letter-spacing:.1em;flex:none;width:34px}
+.op span{position:relative;font:600 14px/1.2 Sora;flex:1}
+.op em{position:relative;font:800 16px Sora;font-style:normal;opacity:0;transition:opacity .3s .5s}
+.op.on em{opacity:1}
+#big{position:absolute;left:0;right:0;top:455px;text-align:center;font:800 46px/1.1 Sora;color:#FFE27A;opacity:0;transform:scale(.3);transition:all .3s cubic-bezier(.3,1.6,.5,1);z-index:9;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+#big.on{opacity:1;transform:scale(1)}
+#sol{position:absolute;left:22px;right:22px;top:230px;background:#F8F2EC;color:#5B463F;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 20px 50px rgba(30,10,60,.35);
+  opacity:0;transform:scale(.85);transition:all .5s cubic-bezier(.2,1.4,.5,1);border-top:6px solid #C9A36B}
+#sol.on{opacity:1;transform:none}
+#sol small{font:700 10px Sora;letter-spacing:.22em;color:#C9A36B}
+#sol h3{font:600 italic 30px Fraunces;margin:6px 0 12px}
+#sol .r{display:flex;gap:8px}
+#sol .r div{flex:1;background:#fff;border-radius:14px;padding:10px 6px;font:600 12px/1.35 Sora}
+#sol .r b{display:block;font:800 11px Sora;letter-spacing:.12em;color:#C9A36B;margin-bottom:3px}
+#sol p{margin-top:12px;font:800 15px Sora;background:#5B463F;color:#fff;border-radius:12px;padding:10px}
+.series{position:absolute;left:0;right:0;bottom:22px;text-align:center}
+.series span{background:rgba(0,0,0,.28);color:#fff;font:600 11px Sora;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="top"><small>ORGANIZANDO LA BODA</small><h2>Ella vs Él</h2></div>
+<div class="score"><span>👰🏻 ELLA <b id="sa">0</b></span><span>🤵🏽 ÉL <b id="sb">0</b></span></div>
+<div id="poll"><div id="q"></div>
+  <div class="op a" id="oa"><i></i><b>👰🏻</b><span></span><em></em></div>
+  <div class="op b" id="ob"><i></i><b>🤵🏽</b><span></span><em></em></div></div>
+<div id="big"></div>
+<div id="sol"><small>LO ÚNICO EN LO QUE ESTÁN DE ACUERDO</small><h3>La invitación digital 💌</h3>
+  <div class="r"><div><b>PARA ELLA</b>Bonita, animada y con su paleta ✨</div><div><b>PARA ÉL</b>Un link, sin imprimir y con lista de confirmados 📲</div></div>
+  <p>Y la suegra también la entiende 😂</p></div>
+<div class="series" id="ser"><span>😂 Cosas que pasan en toda fiesta · parte 6</span></div>
+<script>
+let sa = 0, sb = 0;
+window.poll = (q, a, b) => { const p = document.getElementById('poll'); p.className = 'pre'; void p.offsetWidth; p.className = '';
+  document.getElementById('q').innerHTML = q;
+  [['oa',a],['ob',b]].forEach(([id,t]) => { const o = document.getElementById(id); o.classList.remove('on'); o.querySelector('i').style.width = '0';
+    o.querySelector('span').innerHTML = t; o.querySelector('em').textContent = ''; }); };
+window.vote = (pa, pb, win) => { [['oa',pa],['ob',pb]].forEach(([id,v]) => { const o = document.getElementById(id); o.classList.add('on');
+    o.querySelector('i').style.width = v + '%'; o.querySelector('em').textContent = v + '%'; });
+  if (win === 'a') document.getElementById('sa').textContent = ++sa; if (win === 'b') document.getElementById('sb').textContent = ++sb; };
+window.out = () => { document.getElementById('poll').className = 'out'; };
+window.big = t => { const b = document.getElementById('big'); if (!t){ b.classList.remove('on'); return; } b.innerHTML = t; b.classList.add('on'); };
+window.sol = () => { out(); document.getElementById('sol').classList.add('on'); };
+</script>
+</body>
+</html>

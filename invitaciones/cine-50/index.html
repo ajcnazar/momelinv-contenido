@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estreno: Martha 50 (demo Momelinv)</title>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@400;500;600;700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#7A0E1A;--negro:#0D0B0C;--oro:#E8B44A;--crema:#FFF4DE}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--negro);color:var(--crema);font-family:Oswald,sans-serif}
+/* marquesina */
+.marq{position:absolute;top:18px;left:18px;right:18px;height:64px;border:3px solid var(--oro);border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font:400 30px Limelight;color:var(--oro);letter-spacing:.08em;background:#1A1012;z-index:6;text-shadow:0 0 12px rgba(232,180,74,.6)}
+.marq i{position:absolute;width:7px;height:7px;border-radius:50%;background:#FFE7A8;box-shadow:0 0 8px #FFD36B;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+/* pantalla y telón */
+#screen{position:absolute;top:96px;left:0;right:0;bottom:0;perspective:1200px}
+.cur{position:absolute;top:0;bottom:0;width:51%;z-index:5;transition:transform 1.6s cubic-bezier(.6,0,.2,1);
+  background:repeating-linear-gradient(90deg,#5E0913 0 10px,#8E1424 10px 22px,#6C0B18 22px 32px);box-shadow:inset 0 -40px 60px rgba(0,0,0,.5)}
+.cur.l{left:0;transform-origin:left}.cur.r{right:0;transform-origin:right}
+.open .cur.l{transform:translateX(-92%) scaleX(.6)}.open .cur.r{transform:translateX(92%) scaleX(.6)}
+.val{position:absolute;top:0;left:0;right:0;height:34px;z-index:6;background:repeating-linear-gradient(90deg,#8E1424 0 18px,#6C0B18 18px 36px);
+  border-bottom:3px solid var(--oro);border-radius:0 0 50% 50%/0 0 14px 14px}
+#func{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:7;all:unset;position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);cursor:pointer;z-index:7;
+  border:2px solid var(--oro);color:var(--oro);font:600 16px Oswald;letter-spacing:.3em;padding:14px 26px;border-radius:40px;background:rgba(13,11,12,.6);transition:opacity .3s;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 22px rgba(232,180,74,.6)}}
+.open #func{opacity:0;pointer-events:none}
+#hint{position:absolute;left:0;right:0;top:calc(46% + 44px);text-align:center;z-index:7;font:500 11px Oswald;letter-spacing:.3em;color:#E8B44A99;transition:opacity .3s}
+.open #hint{opacity:0}
+/* conteo de película */
+#leader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;background:#CFC6B8;opacity:0;pointer-events:none;
+  background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1px);background-size:3px 3px}
+#leader.on{opacity:1}
+#leader .ring{width:200px;height:200px;border-radius:50%;border:4px solid #222;position:relative;display:flex;align-items:center;justify-content:center}
+#leader .ring:before{content:"";position:absolute;inset:12px;border-radius:50%;border:2px solid #222}
+#leader .sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.35) var(--a,0deg),transparent 0)}
+#leader b{font:700 110px Oswald;color:#222;position:relative}
+#leader:after,#leader:before{content:"";position:absolute;background:#222}
+#leader:after{left:0;right:0;top:50%;height:2px}#leader:before{top:0;bottom:0;left:50%;width:2px}
+/* boleto 3D */
+#tk{position:absolute;left:24px;right:24px;top:30px;height:430px;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.4,1.3,.5,1);z-index:2;opacity:0}
+.open #tk{opacity:1;transition:transform 1s cubic-bezier(.4,1.3,.5,1),opacity .6s 1.2s}
+#tk.flip{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;background:var(--crema);color:var(--negro);overflow:hidden;
+  -webkit-mask:radial-gradient(circle 14px at 0 75%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 75%,transparent 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 14px at 0 75%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 75%,transparent 98%,#000) right/51% 100% no-repeat}
+.bk{transform:rotateY(180deg);background:#1A1012;color:var(--crema);border:2px solid var(--oro)}
+.fr .band{background:var(--rojo);color:var(--oro);text-align:center;padding:12px;font:600 12px Oswald;letter-spacing:.4em}
+.fr .tt{text-align:center;padding:16px 14px 6px}
+.fr .tt small{font:500 11px Oswald;letter-spacing:.3em;color:var(--rojo)}
+.fr .tt h1{font:400 50px/1 Limelight;color:var(--rojo);margin:6px 0 2px}
+.fr .tt em{font:400 italic 20px 'DM Serif Display';color:#5a4a40}
+.fr .info{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #d9c9a8;border-bottom:1px solid #d9c9a8;margin:14px 14px 0}
+.fr .info div{padding:8px 4px;text-align:center;border-right:1px solid #d9c9a8}.fr .info div:last-child{border:0}
+.fr .info small{display:block;font:500 9px Oswald;letter-spacing:.24em;color:#8a7a68}
+.fr .info b{font:600 18px Oswald;color:var(--negro)}
+.fr .sala{text-align:center;font:500 12px/1.4 Oswald;letter-spacing:.04em;color:#5a4a40;margin:10px 16px 0}
+.perf{position:absolute;left:18px;right:18px;top:75%;border-top:2px dashed #c9b48e}
+.fr .stub{position:absolute;left:0;right:0;bottom:0;height:25%;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.fr .stub b{font:400 26px Limelight;color:var(--rojo)}
+.fr .stub small{display:block;font:500 9px Oswald;letter-spacing:.24em;color:#8a7a68}
+.flipb{all:unset;cursor:pointer;font:600 11px Oswald;letter-spacing:.2em;padding:9px 12px;border-radius:30px;background:var(--negro);color:var(--oro)}
+.bk .flipb{background:var(--oro);color:var(--negro)}
+/* reverso */
+.bk h4{font:500 11px Oswald;letter-spacing:.34em;color:var(--oro);text-align:center;margin-top:16px}
+.strip{display:flex;gap:0;margin:10px 12px 0;background:#000;padding:10px 0;border-radius:4px;position:relative}
+.strip:before,.strip:after{content:"";position:absolute;left:6px;right:6px;height:5px;background:repeating-linear-gradient(90deg,#E8DCC2 0 7px,transparent 7px 14px)}
+.strip:before{top:3px}.strip:after{bottom:3px}
+.strip div{flex:1;margin:0 3px;background:linear-gradient(#3a2a20,#22170f);border-radius:2px;text-align:center;padding:9px 0 6px}
+.strip b{display:block;font:400 30px/1 Limelight;color:var(--oro)}
+.strip small{font:500 9px Oswald;letter-spacing:.2em;color:#E8DCC2aa}
+.neon{margin:18px 14px 0;border:2px solid #FF4F7B;border-radius:10px;padding:10px 12px;box-shadow:0 0 14px #FF4F7B66,inset 0 0 12px #FF4F7B33;text-align:center}
+.neon a{display:inline-block;text-decoration:none;font:400 22px Limelight;color:#FFD0DC;text-shadow:0 0 6px #FF4F7B,0 0 14px #FF4F7B;animation:flick 3s infinite}
+@keyframes flick{0%,19%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.neon span{display:block;font:500 12px Oswald;letter-spacing:.06em;color:#E8DCC2;margin-top:4px}
+.neon span.arrow{display:inline-block;margin:0;font:inherit;color:inherit;letter-spacing:0;animation:go 1s infinite}
+@keyframes go{50%{transform:translateX(6px)}}
+.bk .stub2{position:absolute;left:0;right:0;bottom:0;height:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#seatb{all:unset;cursor:pointer;font:600 13px Oswald;letter-spacing:.2em;color:var(--negro);background:var(--oro);padding:11px 22px;border-radius:30px}
+/* sala: elegir butaca */
+#sala{position:absolute;left:0;right:0;bottom:0;height:86%;background:#160E10;border-top:3px solid var(--oro);border-radius:22px 22px 0 0;z-index:8;transform:translateY(105%);transition:transform .7s cubic-bezier(.3,1.2,.5,1);padding:16px 18px}
+#sala.on{transform:none}
+#sala h5{text-align:center;font:400 22px Limelight;color:var(--oro)}
+.scr{height:10px;margin:12px 30px 16px;border-radius:50%/0 0 100% 100%;border-top:4px solid #E8DCC2;box-shadow:0 -8px 20px rgba(232,220,194,.25)}
+#seats{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;padding:0 6px}
+.st{aspect-ratio:1;border-radius:6px 6px 3px 3px;background:#5E0913;border-bottom:4px solid #3D050C;cursor:pointer;position:relative;transition:background .2s,transform .2s}
+.st.x{background:#3a3436;border-color:#262224;cursor:default}
+.st.me{background:var(--oro);border-color:#B78A2B;transform:translateY(-3px)}
+.leg{display:flex;justify-content:center;gap:14px;margin:14px 0;font:500 11px Oswald;letter-spacing:.1em;color:#E8DCC2aa}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#book{all:unset;cursor:pointer;display:block;text-align:center;background:var(--rojo);color:var(--oro);font:600 14px Oswald;letter-spacing:.2em;padding:13px;border-radius:30px;border:1px solid var(--oro)}
+#stamp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-10deg) scale(2.4);opacity:0;border:4px solid var(--oro);color:var(--oro);padding:10px 18px;border-radius:8px;text-align:center;
+  font:400 24px Limelight;white-space:nowrap;background:rgba(22,14,16,.92);transition:all .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:9}
+#stamp small{display:block;font:500 12px Oswald;letter-spacing:.2em}
+#stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1)}
+</style>
+</head>
+<body>
+<div class="marq" id="marq">ESTRENO</div>
+<div id="screen">
+  <div class="val"></div>
+  <div class="cur l"></div><div class="cur r"></div>
+  <button id="func">▶ FUNCIÓN</button><div id="hint">TOCA PARA QUE EMPIECE LA PELÍCULA</div>
+  <div id="leader"><div class="ring"><div class="sw" id="sw"></div><b id="ln">3</b></div></div>
+  <div id="tk">
+    <div class="fc fr"><div class="band">ADMITE UNO · ESTRENO</div>
+      <div class="tt"><small>UNA PELÍCULA DE 50 AÑOS</small><h1>Martha 50</h1><em>“La mejor parte apenas empieza”</em></div>
+      <div class="info"><div><small>FECHA</small><b>SÁB 16 ENE</b></div><div><small>FUNCIÓN</small><b>8:00 P.M.</b></div><div><small>AÑO</small><b>2027</b></div></div>
+      <div class="sala">Sala: Casa Club Los Robles · Vestido: gala de alfombra roja</div>
+      <div class="perf"></div>
+      <div class="stub"><div><small>BOLETO Nº</small><b>050</b></div><button class="flipb" data-f="1">VER REVERSO ↻</button></div></div>
+    <div class="fc bk"><h4>EL ESTRENO EMPIEZA EN</h4>
+      <div class="strip"><div><b id="cd">00</b><small>DÍAS</small></div><div><b id="ch">00</b><small>HORAS</small></div><div><b id="cm">00</b><small>MIN</small></div><div><b id="cs">00</b><small>SEG</small></div></div>
+      <div class="neon"><a href="https://maps.google.com/?q=Barranquilla" target="_blank">Cómo llegar <span class="arrow">→</span></a><span>Casa Club Los Robles · Cra. 00 #00-00</span></div>
+      <div class="perf"></div>
+      <div class="stub2"><button id="seatb">ELEGIR MI BUTACA 🍿</button><button class="flipb" data-f="0">↻ VOLVER</button></div></div>
+  </div>
+  <div id="sala"><h5>Elige tu butaca</h5><div class="scr"></div><div id="seats"></div>
+    <div class="leg"><span><i style="background:#5E0913"></i>LIBRE</span><span><i style="background:#3a3436"></i>OCUPADA</span><span><i style="background:#E8B44A"></i>TUYA</span></div>
+    <button id="book">RESERVAR BUTACAS</button>
+    <div id="stamp">RESERVADAS<small id="stl">F7 · F8</small><small>¡NOS VEMOS EN EL ESTRENO!</small></div></div>
+</div>
+<script>
+// bombillos de la marquesina
+const mq = document.getElementById('marq'); for (let i=0;i<22;i++){ const b = document.createElement('i'); const t = i/22;
+  if (t < .5){ b.style.left = (6 + t*2*(mq.clientWidth-18)) + 'px'; b.style.top = '4px'; } else { b.style.left = (6 + (t-.5)*2*(mq.clientWidth-18)) + 'px'; b.style.bottom = '4px'; }
+  b.style.animationDelay = (i%2)*.5 + 's'; mq.appendChild(b); }
+// telón + conteo de película
+const sc = document.getElementById('screen'), ld = document.getElementById('leader');
+window.funcion = () => new Promise(res => { sc.classList.add('open'); setTimeout(() => { ld.classList.add('on'); let n = 3; const t0 = performance.now();
+  const f = now => { const e = (now - t0)/1000, k = e % 1; const num = 3 - Math.floor(e);
+    if (num < 1){ ld.classList.remove('on'); ld.style.transition = 'opacity .4s'; res(); return; }
+    document.getElementById('ln').textContent = num; document.getElementById('sw').style.setProperty('--a', (k*360) + 'deg'); requestAnimationFrame(f); };
+  requestAnimationFrame(f); }, 1300); });
+document.getElementById('func').onclick = () => funcion();
+// boleto que gira
+const tk = document.getElementById('tk');
+window.flip = on => tk.classList.toggle('flip', on);
+document.querySelectorAll('.flipb').forEach(b => b.onclick = () => flip(b.dataset.f === '1'));
+// cuenta regresiva en rollo de película
+const EVENT = new Date('2027-01-16T20:00:00-05:00');
+function tick(){ const ms = Math.max(0, EVENT - new Date()), p = n => String(n).padStart(2,'0');
+  document.getElementById('cd').textContent = p(Math.floor(ms/864e5)); document.getElementById('ch').textContent = p(Math.floor(ms/36e5)%24);
+  document.getElementById('cm').textContent = p(Math.floor(ms/6e4)%60); document.getElementById('cs').textContent = p(Math.floor(ms/1e3)%60); }
+tick(); setInterval(tick, 1000);
+// sala
+const rows = 'ABCDEFG', taken = new Set(['A3','A4','B5','C1','C2','D6','D7','E3','F2','F3','G5','G6','B2','E7']);
+const seats = document.getElementById('seats');
+for (const r of rows) for (let c=1;c<=8;c++){ const s = document.createElement('div'); const id = r + c; s.className = 'st' + (taken.has(id) ? ' x' : ''); s.dataset.id = id;
+  s.onclick = () => { if (!s.classList.contains('x')) s.classList.toggle('me'); }; seats.appendChild(s); }
+window.openSala = () => document.getElementById('sala').classList.add('on');
+document.getElementById('seatb').onclick = openSala;
+window.seat = id => document.querySelector(`.st[data-id="${id}"]`).classList.add('me');
+window.book = () => { const mine = [...document.querySelectorAll('.st.me')].map(s => s.dataset.id);
+  document.getElementById('stl').textContent = mine.length ? mine.join(' · ') : 'POR ELEGIR'; document.getElementById('stamp').classList.add('on');
+  if (!window.__demo) setTimeout(()=>window.open('https://wa.me/573000000000?text=' + encodeURIComponent(`¡Confirmo para el estreno de Martha 50! 🍿 Butacas: ${mine.join(', ')}`), '_blank'), 1400); };
+document.getElementById('book').onclick = book;
+</script>
+</body>
+</html>

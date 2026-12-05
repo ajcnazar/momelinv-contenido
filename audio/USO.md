@@ -3,7 +3,7 @@
 Regla (pedida por Alberto): **cada reel lleva un sonido distinto**. No repetir la misma pista (estilo + semilla) ni usar el mismo estilo dos reels seguidos; alternar también el juego de efectos (`SFX=` en mix.py: magia, burbujas, despegue, suave, retro, papel, notif, llamada).
 Generar pistas nuevas con `tools/pista.sh <estilo> <semilla> <segundos> <salida.wav>`.
 Estilos de tools/musica.py: tropical (cumbia), lofi, dembow, infantil (ukelele), synthwave, romantico (guitarra), house, chiptune (8 bits).
-Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel, notif, llamada. Navideña: tools/navidad_music.py.
+Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel, notif, llamada, raspa, vinilo. Navideña: tools/navidad_music.py.
 
 | Reel | Música | Efectos |
 |---|---|---|
@@ -27,5 +27,10 @@ Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel, not
 | 2026-12-01-grupo-familia (humor parte 1) | musica.py house semilla 41 (estilo nuevo) | notif (nuevo: ping + campanita + pop) |
 | 2026-12-04-expectativa-realidad (humor parte 2) | musica.py tropical semilla 44 | burbujas |
 | 2026-12-06-vecina-llamada (humor parte 3) | musica.py synthwave semilla 46 | llamada (nuevo: clic, timbre de teléfono) |
+| 2026-12-07-puedo-llevar-a-alguien (humor parte 4) | musica.py dembow semilla 51 | burbujas |
+| 2026-12-08-raspa-fin-de-ano | musica.py house semilla 52 | raspa (nuevo: raspado de moneda + campanita) |
+| 2026-12-10-ya-voy-llegando (humor parte 5) | musica.py tropical semilla 53 | notif |
+| 2026-12-11-vinilo-boda | musica.py lofi semilla 54 | vinilo (nuevo: clic suave + subida al poner el disco) |
+| 2026-12-13-ella-vs-el (humor parte 6) | musica.py romantico semilla 55 | suave |
 
 Ya muy usadas (evitar por ahora): vals.mp3, pop.mp3, juego de efectos "magia".

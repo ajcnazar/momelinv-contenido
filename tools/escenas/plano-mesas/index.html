@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena: ¿puedo llevar a alguien? (plano de mesas)</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Nunito,sans-serif;color:#2B2A33}
+body{background:#EEF1F6;background-image:linear-gradient(#dfe4ee 1px,transparent 1px),linear-gradient(90deg,#dfe4ee 1px,transparent 1px);background-size:20px 20px}
+.hdr{position:absolute;top:128px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+.hdr b{font:900 15px Nunito;letter-spacing:.14em;color:#3B4A7A}
+.hdr span{font:800 14px Nunito;background:#3B4A7A;color:#fff;padding:5px 11px;border-radius:20px;transition:background .3s}
+.hdr span.bad{background:#E5484D}
+#stage{position:absolute;left:0;right:0;top:160px;height:330px}
+#table{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:#fff;border:4px solid #3B4A7A;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(59,74,122,.18);transition:border-color .3s,transform .2s}
+#table b{font:900 30px Nunito;color:#3B4A7A}
+#table small{font:700 11px Nunito;letter-spacing:.2em;color:#8890A8}
+#table.bad{border-color:#E5484D}#table.bad b{color:#E5484D}
+.shake{animation:sh .45s}
+@keyframes sh{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-2deg)}40%{transform:translateX(7px) rotate(2deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+#crack{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;opacity:0;pointer-events:none}
+#crack.on{opacity:1}
+.ch{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#FFD9A8;border:3px solid #fff;
+  display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.ch i{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font:800 10px Nunito;white-space:nowrap;color:#3B4A7A;background:#fff;padding:1px 6px;border-radius:8px}
+.ch.new{background:#FFC7CF}
+.ch.new i{color:#E5484D}
+#toast{position:absolute;left:16px;right:16px;top:486px;display:flex;flex-direction:column;gap:7px}
+.t{background:#fff;border-radius:16px;padding:9px 12px;font:700 14px/1.3 Nunito;box-shadow:0 6px 18px rgba(0,0,0,.1);display:flex;gap:9px;align-items:center;animation:in .35s cubic-bezier(.2,1.5,.5,1)}
+.t .a{flex:none;width:30px;height:30px;border-radius:50%;background:#E8ECF7;display:flex;align-items:center;justify-content:center;font-size:17px}
+.t small{display:block;font:800 10px Nunito;color:#8890A8;letter-spacing:.08em}
+@keyframes in{from{transform:translateY(16px) scale(.9);opacity:0}}
+#big{position:absolute;left:0;right:0;top:290px;text-align:center;font:900 54px Nunito;color:#E5484D;opacity:0;transform:scale(.3);transition:all .3s cubic-bezier(.3,1.6,.5,1);z-index:9;text-shadow:0 4px 0 #fff,0 6px 18px rgba(0,0,0,.25)}
+#big.on{opacity:1;transform:scale(1)}
+#sol{position:absolute;left:20px;right:20px;top:170px;background:#fff;border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 18px 40px rgba(59,74,122,.25);
+  opacity:0;transform:translateY(30px) scale(.9);transition:all .5s cubic-bezier(.2,1.4,.5,1);z-index:8;border-top:6px solid #C9A36B}
+#sol.on{opacity:1;transform:none}
+#sol small{font:800 10px Nunito;letter-spacing:.24em;color:#C9A36B}
+#sol h3{font:700 38px Caveat;color:#5B463F;margin:4px 0 8px}
+#sol .n{display:inline-block;margin:4px 3px;padding:6px 12px;border-radius:20px;background:#F8F2EC;font:800 14px Nunito;color:#5B463F}
+#sol .c{margin-top:12px;font:900 15px Nunito;color:#fff;background:#5B463F;padding:10px;border-radius:12px}
+#sol p{font:600 13px Nunito;color:#8a7a72;margin-top:10px}
+.series{position:absolute;left:0;right:0;bottom:22px;text-align:center}
+.series span{background:#3B4A7A;color:#fff;font:700 11px Nunito;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="hdr"><b>PLANO DE MESAS</b><span id="cnt">8 / 8 puestos</span></div>
+<div id="stage">
+  <div id="table"><small>MESA</small><b>7</b><small>PRIMOS</small></div>
+  <svg id="crack" viewBox="0 0 150 150"><path d="M75 4 L68 40 L84 62 L70 88 L86 112 L76 146" fill="none" stroke="#E5484D" stroke-width="4" stroke-linejoin="round"/><path d="M84 62 L112 70 M70 88 L44 98" stroke="#E5484D" stroke-width="3"/></svg>
+</div>
+<div id="toast"></div>
+<div id="big"></div>
+<div id="sol"><small>LA INVITACIÓN DICE</small><h3>¡Te esperamos!</h3>
+  <div><span class="n">👤 Kevin</span><span class="n">👤 Laura</span></div>
+  <div class="c">2 cupos a su nombre 💌</div><p>Confirma con un toque · sin “+1” sorpresa</p></div>
+<div class="series" id="ser"><span>😂 Cosas que pasan en toda fiesta · parte 4</span></div>
+<script>
+const st = document.getElementById('stage'), cap = 8;
+let chairs = [];
+function layout(){ const n = chairs.length, R = 108 + Math.max(0, n-8)*3;
+  chairs.forEach((c,i) => { const a = -Math.PI/2 + i*2*Math.PI/n; c.style.transform = `translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px)`; });
+  const cnt = document.getElementById('cnt'); cnt.textContent = n + ' / ' + cap + ' puestos'; cnt.classList.toggle('bad', n > cap);
+  document.getElementById('table').classList.toggle('bad', n > cap); }
+function chair(emo, name, isNew){ const c = document.createElement('div'); c.className = 'ch' + (isNew ? ' new' : '');
+  c.innerHTML = emo + `<i>${name}</i>`; st.appendChild(c); chairs.push(c); return c; }
+[['🧑🏽','Kevin'],['👩🏻','Yuli'],['🧔🏾','Jair'],['👩🏽','Dani'],['👨🏻','Toño'],['👩🏾','Kari'],['🧑🏻','Mafe'],['👦🏽','Santi']].forEach(([e,n]) => chair(e,n));
+layout();
+window.ask = (who, emo, txt, add) => { const t = document.getElementById('toast');
+  const d = document.createElement('div'); d.className = 't'; d.innerHTML = `<div class="a">${emo}</div><div><small>${who.toUpperCase()}</small>${txt}</div>`;
+  t.appendChild(d); while (t.children.length > 2) t.removeChild(t.firstChild);
+  (add || []).forEach(([e,n]) => chair(e,n,true)); setTimeout(layout, 30);
+  const tb = document.getElementById('table'); tb.classList.remove('shake'); void tb.offsetWidth; if (chairs.length > cap) tb.classList.add('shake'); };
+window.crack = () => { document.getElementById('crack').classList.add('on'); document.getElementById('table').classList.add('shake'); };
+window.big = t => { const b = document.getElementById('big'); if (!t){ b.classList.remove('on'); return; } b.innerHTML = t; b.classList.add('on'); };
+window.sol = () => { document.getElementById('toast').innerHTML = ''; st.style.transition = 'opacity .4s'; st.style.opacity = .15; document.getElementById('sol').classList.add('on'); };
+</script>
+</body>
+</html>
