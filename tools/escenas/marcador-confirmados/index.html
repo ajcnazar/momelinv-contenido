@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena: marcador confirmados vs llegaron</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Barlow,sans-serif;color:#fff}
+body{background:radial-gradient(120% 70% at 50% 0%,#1f3b2a 0%,#0d1a12 55%,#070d09 100%)}
+/* luces de estadio */
+.lights{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px}
+.lights i{width:58px;height:16px;border-radius:4px;background:repeating-linear-gradient(90deg,#fffbe0 0 6px,#ccc59a 6px 8px);box-shadow:0 0 22px 6px rgba(255,250,200,.35)}
+#board{position:absolute;left:14px;right:14px;top:128px;background:#121212;border:4px solid #2b2b2b;border-radius:14px;padding:10px 10px 12px;
+  box-shadow:0 0 0 2px #444 inset,0 16px 40px rgba(0,0,0,.6)}
+#board .ttl{text-align:center;font:700 12px 'Barlow Condensed';letter-spacing:.3em;color:#9a9a9a}
+#board .ev{text-align:center;font:800 17px 'Barlow Condensed';letter-spacing:.08em;color:#FFC94A;margin:2px 0 8px}
+.cols{display:flex;gap:8px}
+.col{flex:1;background:#050505;border-radius:8px;padding:8px 4px 6px;text-align:center;border:1px solid #222}
+.col small{display:block;font:700 13px 'Barlow Condensed';letter-spacing:.14em;color:#bbb}
+.dig{font:800 76px/1 'Barlow Condensed';color:#FFB020;text-shadow:0 0 14px rgba(255,176,32,.7);letter-spacing:.02em;
+  background-image:radial-gradient(circle,rgba(0,0,0,.55) 1px,transparent 1.4px);background-size:4px 4px;-webkit-background-clip:text}
+.col.l .dig{color:#3EE07A;text-shadow:0 0 14px rgba(62,224,122,.7)}
+.dig.bump{animation:bump .45s}
+@keyframes bump{30%{transform:scale(1.25)}}
+#clock{margin:8px auto 0;width:max-content;background:#050505;border:1px solid #222;border-radius:6px;padding:2px 12px;font:700 20px 'Barlow Condensed';color:#ff5a4a;letter-spacing:.1em}
+#feed{position:absolute;left:14px;right:14px;top:370px;display:flex;flex-direction:column;gap:7px}
+.f{display:flex;gap:9px;align-items:center;background:rgba(255,255,255,.95);color:#111;border-radius:10px;padding:8px 10px;font:600 14px/1.25 Barlow;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);animation:in .4s cubic-bezier(.2,1.5,.5,1)}
+.f time{flex:none;font:800 12px 'Barlow Condensed';background:#111;color:#FFC94A;padding:3px 6px;border-radius:5px}
+.f em{font-style:normal;font-size:20px;flex:none}
+@keyframes in{from{transform:translateX(30px);opacity:0}}
+#card{position:absolute;left:50%;top:250px;width:120px;height:168px;margin-left:-60px;border-radius:12px;background:#E5352B;z-index:8;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);opacity:0;transform:rotate(-30deg) scale(.3);transition:all .45s cubic-bezier(.3,1.6,.5,1)}
+#card.y{background:#FFD23F}
+#card.on{opacity:1;transform:rotate(-8deg) scale(1)}
+#cardtx{position:absolute;left:20px;right:20px;top:432px;text-align:center;font:800 22px/1.15 'Barlow Condensed';z-index:9;opacity:0;transition:opacity .3s;
+  text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#cardtx.on{opacity:1}
+#big{position:absolute;left:0;right:0;top:250px;text-align:center;font:800 54px/1 'Barlow Condensed';color:#FFC94A;opacity:0;transform:scale(.3);
+  transition:all .3s cubic-bezier(.3,1.6,.5,1);z-index:9;text-shadow:0 4px 0 #000,0 8px 24px rgba(0,0,0,.6)}
+#big.on{opacity:1;transform:scale(1)}
+#dim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s;z-index:7}
+#dim.on{opacity:1}
+#sol{position:absolute;left:18px;right:18px;top:150px;background:#F8F2EC;color:#5B463F;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:10;
+  opacity:0;transform:translateY(30px) scale(.9);transition:all .5s cubic-bezier(.2,1.4,.5,1)}
+#sol.on{opacity:1;transform:none}
+#sol .h{padding:16px;text-align:center;border-bottom:3px solid #C9A36B}
+#sol .h small{font:700 10px Barlow;letter-spacing:.24em;color:#C9A36B}
+#sol .h b{display:block;font:700 21px Barlow;margin-top:3px}
+#sol .n{display:flex;justify-content:center;align-items:baseline;gap:6px;padding:12px 0 2px;font:800 44px 'Barlow Condensed'}
+#sol .n small{font:600 14px Barlow;color:#9b8378}
+#sol .it{display:flex;gap:10px;padding:9px 16px;font:600 14px Barlow;border-top:1px solid #efe4da}
+#sol .it b{flex:none;color:#3E9B5F}
+#sol .go{margin:12px 16px 16px;text-align:center;background:#5B463F;color:#fff;font:700 14px Barlow;padding:10px;border-radius:12px}
+.series{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:5}
+.series span{background:#FFC94A;color:#111;font:700 11px Barlow;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="lights"><i></i><i></i><i></i><i></i></div>
+<div id="board">
+  <div class="ttl">ESTADIO LA TERRAZA · EN VIVO</div>
+  <div class="ev">FIESTA DE LOS 40 DE LUCHO 🎉</div>
+  <div class="cols">
+    <div class="col"><small>CONFIRMARON</small><div class="dig" id="c">40</div></div>
+    <div class="col l"><small>LLEGARON</small><div class="dig" id="l">0</div></div>
+  </div>
+  <div id="clock">7:00 P.M.</div>
+</div>
+<div id="feed"></div>
+<div id="dim"></div>
+<div id="card"></div><div id="cardtx"></div>
+<div id="big"></div>
+<div id="sol"><div class="h"><small>CON LA INVITACIÓN DIGITAL</small><b>Sabes quién va, antes de la fiesta</b></div>
+  <div class="n">38 <small>de 40 confirmados ✅</small></div>
+  <div class="it"><b>✔</b>Cupos por familia: “Familia Pérez · 4”</div>
+  <div class="it"><b>✔</b>Confirman con un toque (y tú ves la lista)</div>
+  <div class="it"><b>✔</b>Recordatorio con el mismo link</div>
+  <div class="go">Confirmar asistencia ✅</div></div>
+<div class="series" id="ser"><span>😂 Cosas que pasan en toda fiesta · parte 7</span></div>
+<script>
+const $ = id => document.getElementById(id);
+const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
+window.score = (c, l) => { if (c != null && $('c').textContent != String(c)) { $('c').textContent = c; bump($('c')); }
+  if (l != null && $('l').textContent != String(l)) { $('l').textContent = l; bump($('l')); } };
+window.clock = t => { $('clock').textContent = t; };
+window.feed = (icon, time, txt) => { const f = $('feed'); const d = document.createElement('div'); d.className = 'f';
+  d.innerHTML = `<time>${time}</time><em>${icon}</em><span>${txt}</span>`; f.appendChild(d); while (f.children.length > 4) f.removeChild(f.firstChild); };
+window.card = (kind, txt) => { if (!kind) { ['card','cardtx','dim'].forEach(i => $(i).classList.remove('on')); return; }
+  $('card').className = kind === 'y' ? 'y' : ''; $('cardtx').innerHTML = txt; requestAnimationFrame(() => ['card','cardtx','dim'].forEach(i => $(i).classList.add('on'))); };
+window.big = t => { const b = $('big'); if (!t) { b.classList.remove('on'); $('dim').classList.remove('on'); return; } b.innerHTML = t; b.classList.add('on'); $('dim').classList.add('on'); };
+window.sol = () => { $('sol').classList.add('on'); $('ser').style.opacity = 0; $('dim').classList.add('on'); };
+</script>
+</body>
+</html>

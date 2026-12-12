@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena: cámara de la portería (el que llega antes que el DJ)</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Rubik,sans-serif;color:#fff;background:#0b0f0c}
+#cam{position:absolute;left:0;right:0;top:100px;height:400px;overflow:hidden;filter:saturate(.35) contrast(1.1) brightness(.95)}
+#room{position:absolute;inset:0;background:linear-gradient(#5a6a5f 0 58%,#3f4a42 58% 100%)}
+.door{position:absolute;left:24px;top:70px;width:84px;height:162px;background:#2e3530;border:5px solid #8a8f7a;border-bottom:0}
+.door:after{content:"";position:absolute;right:10px;top:80px;width:8px;height:8px;border-radius:50%;background:#c9c08a}
+.win{position:absolute;right:30px;top:60px;width:96px;height:70px;background:#9fb3b0;border:5px solid #8a8f7a}
+.tbl{position:absolute;left:150px;top:250px;width:150px;height:14px;background:#7a6650;border-radius:4px}
+.tbl:before,.tbl:after{content:"";position:absolute;top:14px;width:8px;height:60px;background:#5c4c3c}
+.tbl:before{left:12px}.tbl:after{right:12px}
+.banner{position:absolute;left:140px;top:44px;font:700 13px Rubik;color:#d9d4b8;letter-spacing:.1em;opacity:0;transition:opacity .4s}
+.banner.on{opacity:1}
+.a{position:absolute;font-size:58px;line-height:1;transform:translate(-50%,-100%);transition:left 1s ease-in-out,top 1s ease-in-out,opacity .35s;opacity:0;text-align:center}
+.a.on{opacity:1}
+.a i{display:block;font:700 10px Rubik;font-style:normal;background:rgba(0,0,0,.65);padding:2px 6px;border-radius:6px;margin-top:2px;white-space:nowrap}
+.prop{position:absolute;font-size:34px;transition:opacity .35s;opacity:0}
+.prop.on{opacity:1}
+#noise{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:nz .25s steps(3) infinite}
+@keyframes nz{33%{background-position:40px 70px}66%{background-position:-60px 20px}}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.18) 3px 4px)}
+.hud{position:absolute;font:24px/1 VT323;color:#e8f5e8;text-shadow:0 0 6px rgba(160,255,160,.5);z-index:3}
+#rec{left:12px;top:110px}#rec b{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff3b30;margin-right:6px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#camn{right:12px;top:110px}
+#ts{right:12px;top:470px;font-size:28px}
+#date{left:12px;top:470px;font-size:22px}
+#sub{position:absolute;left:14px;right:14px;top:514px;background:#000;border:1px solid #2d3a2f;border-radius:10px;padding:10px 12px;min-height:58px;font:24px/1.05 VT323;color:#c7ffc7;letter-spacing:.02em}
+#sub b{color:#FFD24A;font-weight:400}
+#zoom{position:absolute;inset:0;transition:transform .8s ease;transform-origin:60% 60%}
+#zoom.z{transform:scale(1.35)}
+#big{position:absolute;left:0;right:0;top:230px;text-align:center;font:800 40px/1.1 Rubik;color:#FFD24A;opacity:0;transform:scale(.3);transition:all .3s cubic-bezier(.3,1.6,.5,1);z-index:9;
+  text-shadow:0 4px 0 #000,0 8px 24px rgba(0,0,0,.7)}
+#big.on{opacity:1;transform:scale(1)}
+#dim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s;z-index:7}
+#dim.on{opacity:1}
+#sol{position:absolute;left:18px;right:18px;top:150px;background:#F8F2EC;color:#5B463F;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:10;
+  opacity:0;transform:translateY(30px) scale(.9);transition:all .5s cubic-bezier(.2,1.4,.5,1)}
+#sol.on{opacity:1;transform:none}
+#sol .h{padding:16px;text-align:center;border-bottom:3px solid #C9A36B}
+#sol .h small{font:700 10px Rubik;letter-spacing:.22em;color:#C9A36B}
+#sol .h b{display:block;font:800 20px Rubik;margin-top:4px}
+#sol .it{display:flex;gap:12px;padding:10px 16px;font:500 15px Rubik;border-bottom:1px solid #efe4da}
+#sol .it b{flex:none;width:52px;color:#C9A36B;font-weight:800}
+#sol .go{margin:12px 16px 16px;text-align:center;background:#5B463F;color:#fff;font:700 14px Rubik;padding:10px;border-radius:12px}
+.series{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:5}
+.series span{background:#c7ffc7;color:#0b0f0c;font:700 11px Rubik;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div id="cam"><div id="zoom">
+  <div id="room"></div>
+  <div class="door"></div><div class="win"></div><div class="tbl"></div>
+  <div class="banner" id="ban">🎈 FELIZ CUMPLE 🎈</div>
+  <div class="prop" id="p1" style="left:170px;top:200px">🎈🎈</div>
+  <div class="prop" id="p2" style="left:240px;top:206px">🔊</div>
+  <div class="prop" id="p3" style="left:196px;top:212px">🍗</div>
+  <div class="a" id="host" style="left:300px;top:330px">🧖🏻‍♀️<i>Kari (la cumpleañera)</i></div>
+  <div class="a" id="tio" style="left:66px;top:236px">🧓🏽<i>Tío Gustavo</i></div>
+  <div class="a" id="dj" style="left:66px;top:236px">🎧<i>El DJ</i></div>
+  <div id="noise"></div><div id="scan"></div>
+</div></div>
+<div class="hud" id="rec"><b></b>REC</div>
+<div class="hud" id="camn">CAM 02 · SALA</div>
+<div class="hud" id="date">SÁB 19-12-2026</div>
+<div class="hud" id="ts">17:12:04</div>
+<div id="sub"></div>
+<div id="dim"></div>
+<div id="big"></div>
+<div id="sol"><div class="h"><small>LA INVITACIÓN LO DICE CLARITO</small><b>El horario de la noche ⏰</b></div>
+  <div class="it"><b>8:00</b>Recepción (antes no, tío 🙏)</div>
+  <div class="it"><b>8:30</b>Llega el DJ y empieza la fiesta</div>
+  <div class="it"><b>10:00</b>Ponqué y sorpresa 🎂</div>
+  <div class="go">Ver el horario y confirmar ✅</div></div>
+<div class="series" id="ser"><span>😂 Cosas que pasan en toda fiesta · parte 9</span></div>
+<script>
+const $ = id => document.getElementById(id);
+let tsec = 17 * 3600 + 12 * 60 + 4, tgt = tsec, raf;
+const pad = n => String(n).padStart(2, '0');
+const paint = () => { const s = Math.round(tsec); $('ts').textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`; };
+setInterval(() => { if (tsec < tgt) return; tsec += 1; tgt = tsec; paint(); }, 1000);
+window.clock = (h, m, ms = 700) => { const to = h * 3600 + m * 60 + 4, from = tsec, t0 = performance.now(); tgt = to; cancelAnimationFrame(raf);
+  const st = now => { const k = Math.min(1, (now - t0) / ms); tsec = from + (to - from) * k; paint(); if (k < 1) raf = requestAnimationFrame(st); }; raf = requestAnimationFrame(st); };
+window.who = (id, x, y, on = true, label) => { const a = $(id); if (x != null) { a.style.left = x + 'px'; a.style.top = y + 'px'; } a.classList.toggle('on', on);
+  if (label) a.querySelector('i').innerHTML = label; };
+window.emo = (id, e) => { const a = $(id); a.firstChild.textContent = e; };
+window.prop = (id, on = true) => $(id).classList.toggle('on', on);
+window.banner = () => $('ban').classList.add('on');
+window.sub = t => { $('sub').innerHTML = t; };
+window.zoom = on => $('zoom').classList.toggle('z', on);
+window.big = t => { const b = $('big'); if (!t) { b.classList.remove('on'); $('dim').classList.remove('on'); return; } b.innerHTML = t; b.classList.add('on'); $('dim').classList.add('on'); };
+window.sol = () => { $('sol').classList.add('on'); $('ser').style.opacity = 0; $('dim').classList.add('on'); };
+</script>
+</body>
+</html>

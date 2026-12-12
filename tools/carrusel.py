@@ -260,6 +260,47 @@ CARRUSELES.update({
 })
 
 
+def noches(rows):
+    h = "".join(f'<div><b>{n}</b><span>{d}</span><i>{w}</i></div>' for n, d, w in rows)
+    return f"""<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;margin-top:10px">{h}</div>
+<style>.wrap div[style*=grid] div{{background:#fff;border:2px solid #E8D6C4;border-radius:22px;padding:16px 20px}}
+.wrap div[style*=grid] b{{display:block;font:600 24px Jost;letter-spacing:.2em;color:#C9A36B}}
+.wrap div[style*=grid] span{{display:block;font:600 40px/1.1 'Cormorant Garamond'}}
+.wrap div[style*=grid] i{{font:300 26px Jost;font-style:normal}}</style>"""
+
+
+CARRUSELES.update({
+    "novena-9-noches": [
+        """<div class=kick>Novena en casa · 16 al 24 de diciembre</div><h1>Cómo repartir<br>las <em>9 noches</em><br>de novena 🎄</h1>
+<p class=sub>(sin pelear con la familia<br>y sin que nadie diga “no sabía”)</p><div><span class=pill>Guárdalo 📌</span></div>""",
+        step("Antes del 16", "Primero, el <em>calendario</em>", "Una noche por casa o por familia. Escríbelo y compártelo <strong>antes de que empiece</strong>: así cada uno sabe cuándo le toca recibir."),
+        """<div class=kick>Así se ve repartido (ejemplo)</div><h2 style="margin-bottom:20px">Una noche, <em>una casa</em></h2>""" + noches([
+            ("NOCHE 1", "16 dic", "Casa de la abuela"), ("NOCHE 2", "17 dic", "Los primos"), ("NOCHE 3", "18 dic", "Tía Marta"),
+            ("NOCHE 4", "19 dic", "Los vecinos"), ("NOCHE 5", "20 dic", "Mi casa 🙋"), ("NOCHE 6", "21 dic", "Los padrinos"),
+            ("NOCHE 7", "22 dic", "Tío Rafa"), ("NOCHE 8", "23 dic", "Los del trabajo"), ("NOCHE 9", "24 dic", "Cena de Navidad 🎁")]),
+        step("Cada anfitrión", "Qué pone <em>cada casa</em>", "El rezo y los villancicos, la natilla y los buñuelos (o lo que toque esa noche) y, si hay niños, quién lleva los aguinaldos 🍬"),
+        """<div class=kick>La invitación de tu noche</div><h2>Lo que <em>no puede faltar</em></h2><div class=rule></div>
+<ul class=list><li>La noche y la fecha (“Noche 5 · domingo 20”)</li><li>La hora del rezo: 7:30 p.m. puntual 🙏</li><li>La dirección con ubicación en un toque</li><li>Qué llevar: maracas, pandereta o un plato</li><li>Intercambio de regalos: valor y fecha</li></ul>""",
+        frase("Para el grupo de la familia", "Este año la novena viene con calendario 🎄 Toca el link, mira qué noche te toca y confirma si vas. ¡Hay natilla para todos!"),
+        step("Tip", "El <em>24</em> va aparte", "La última noche casi siempre se une con la cena de Navidad: ponle su propia invitación con hora de llegada, hora de la cena y si hay intercambio.", "Clave"),
+        close_q("¿Qué noche te toca? Comenta del 1 al 9 👇"),
+    ],
+    "bodas-2027": [
+        """<div class=kick>¿Te comprometiste en diciembre? 💍</div><h1>7 tendencias<br>de <em>bodas 2027</em></h1>
+<p class=sub>Lo que más están pidiendo las parejas<br>(guárdalo para cuando empieces a planear)</p><div><span class=pill>Desliza →</span></div>""",
+        step("Tendencia 1", "Menos invitados, <em>más fiesta</em>", "Bodas de 50 a 90 personas: se gasta mejor por invitado y la fiesta se siente de verdad. La lista corta es la nueva regla."),
+        step("Tendencia 2", "Ceremonia al <em>atardecer</em>", "Playa, finca o terraza a la hora dorada (5:00 – 6:00 p.m. en la Costa). Fotos increíbles y menos calor para los invitados 🌅"),
+        theme("3", "Colores <em>cálidos</em>", ["#C2603D", "#7C8B4E", "#F3DFA2", "#F8F2EC"], "Terracota, verde oliva y amarillo mantequilla en vez del blanco total. Combinan con flores secas y mesas de madera."),
+        step("Tendencia 4", "Invitación <em>digital</em> e interactiva", "Con cuenta regresiva, ubicación en un toque y confirmación por invitado. El papel queda solo para padrinos y abuelos 💌"),
+        step("Tendencia 5", "Una boda con <em>identidad</em>", "Comida de la región, la hora loca costeña, el playlist de la pareja y detalles que cuentan su historia. Menos “de catálogo”, más “de ellos”."),
+        step("Tendencias 6 y 7", "Video <em>save the date</em> y fin de semana de boda", "Un reel corto para anunciar la fecha y planes antes y después: pre-boda el viernes y brunch o tornaboda el domingo 🥂"),
+        """<div class=kick>Si tu boda es en 2027</div><h2>Haz esto <em>ya</em></h2><div class=rule></div>
+<ul class=list><li>Elige 2 o 3 fechas posibles</li><li>Haz una lista corta de invitados</li><li>Separa el lugar (los sábados se van primero)</li><li>Manda el save the date 6 a 8 meses antes</li></ul>""",
+        close_q("¿Para qué mes es tu boda? Comenta 👇"),
+    ],
+})
+
+
 def render(name, outdir):
     slides = CARRUSELES[name]
     os.makedirs(outdir, exist_ok=True)

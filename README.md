@@ -19,19 +19,23 @@ Los archivos de `reels/` y `carruseles/` se publican en Instagram desde su enlac
   - `raspa-fin-de-ano/` — fiesta de fin de año como boleto de raspa y gana: raspar casillas, tablero que voltea, deslizar para cobrar.
   - `menu-empresa/` — cena de fin de año de empresa como carta de restaurante: tapa que se abre, acordeón de tiempos, reloj de arena, servilleta con croquis, comanda que imprime tiquete.
   - `cine-50/` — cumpleaños de 50 como estreno de cine: telón, conteo 3-2-1, boleto que gira en 3D, letrero de neón, elegir butacas.
-- `tools/escenas/` — escenarios para reels de humor (chat de la tía, lista de mamá, notificaciones del grupo, expectativa vs realidad, llamada de la vecina, plano de mesas, rastreo “ya voy llegando”, encuestas ella vs él). Serie "Cosas que pasan en toda fiesta · parte N".
+  - `calendario-boda-2027/` — boda 2027 como taco de calendario de pared: los días vuelan hasta la fecha, se arrancan hojas, señal de carretera, círculo de marcador para confirmar.
+  - `nochebuena-recetario/` — cena de Nochebuena como recetario de la abuela: mantel que se quita, libro que pasa páginas, temporizador de horno, frasco con la dirección, sticker de lo que llevas.
+- `tools/escenas/` — escenarios para reels de humor (chat de la tía, lista de mamá, notificaciones del grupo, expectativa vs realidad, llamada de la vecina, plano de mesas, rastreo “ya voy llegando”, encuestas ella vs él, marcador confirmados vs llegaron, calculadora del presupuesto, cámara de la portería). Serie "Cosas que pasan en toda fiesta · parte N".
 - `tools/` — scripts de grabación:
   - `record4.py <boda|novena|cumple>`: graba las invitaciones de `invitaciones/` (DPR=2 OUT_W=720 OUT_H=1280).
   - `record5.py <tia|mama|periodico|grado>`: graba las invitaciones nuevas y las escenas de humor (grado se acelera x2).
   - `record7.py <grupo|versus|vecina>`: serie de humor partes 1-3 (escenas nuevas).
   - `record8.py <mesas|llegando|novios|raspa|vinilo>`: serie de humor partes 4-6 + reels de raspa-fin-de-ano y vinilo-boda.
+  - `record9.py <marcador|calculadora|camara|menu|raspa2>`: serie de humor partes 7-9 + reels de menu-empresa y raspa v2.
   - `navidad_music.py <salida.wav> [seg]`: música navideña original sintetizada.
   - `record.py` / `record2.py`: graban una invitación web en vertical con Playwright (Chrome headless),
     con textos en pantalla y registro de eventos (toques, sello, textos) para sincronizar efectos.
     Variables: `DPR=2 OUT_W=720 OUT_H=1280 TAG=<nombre>`; Chrome con `--force-device-scale-factor`.
   - `encode.py <tag>`: arma el MP4 (usar `OUT_W=1080 OUT_H=1920`).
-  - `mix.py <tag> <musica> <volumen> [offset]`: mezcla música + efectos sintetizados. `SFX=magia|burbujas|despegue|suave|retro|papel` elige el juego de efectos.
+  - `mix.py <tag> <musica> <volumen> [offset]`: mezcla música + efectos sintetizados. `SFX=magia|burbujas|despegue|suave|retro|papel|notif|llamada|raspa|vinilo|estadio|caja` elige el juego de efectos.
   - `musica.py` / `pista.sh <estilo> <semilla> <seg> <salida.wav>`: genera música original (tropical, lofi, dembow, infantil, synthwave, romantico, house, chiptune), normalizada.
+  - `carrusel.py <nombre> <carpeta>`: carruseles 1080×1350 (plantillas step, frase, bars, tipo, theme, noches, close_q).
   - Los scripts asumen rutas en /home/claude/reels: copiar `tools/*` allí y la música a `/home/claude/reels/audio/` (convertir mp3 a wav).
 
 ## Reglas de contenido

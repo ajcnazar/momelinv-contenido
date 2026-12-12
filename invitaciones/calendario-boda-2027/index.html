@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Sofía &amp; Andrés · 15.05.2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F1EA;--ink:#111;--red:#E63B2E;--kraft:#C8A27A;--grey:#8b877d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'IBM Plex Mono',monospace;color:var(--ink);background:#E9E5DC;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:22px 22px;
+  display:flex;align-items:center;justify-content:center}
+#wall{position:relative;width:322px;height:560px}
+/* tablero de cartón */
+#board{position:absolute;inset:0;background:var(--kraft);border-radius:6px;box-shadow:0 22px 40px rgba(60,40,20,.28),inset 0 0 0 1px rgba(0,0,0,.08);
+  background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1.2px);background-size:5px 5px}
+#nail{position:absolute;left:50%;top:-14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#333;box-shadow:0 2px 3px rgba(0,0,0,.5);z-index:30}
+#string{position:absolute;left:50%;top:-6px;width:120px;height:40px;margin-left:-60px;border:2px solid #5a4632;border-bottom:0;border-radius:60px 60px 0 0;z-index:1;transform:translateY(-6px)}
+#head{position:absolute;left:0;right:0;top:0;height:62px;background:var(--ink);color:var(--paper);border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:20}
+#head b{font:400 15px 'Archivo Black';letter-spacing:.06em}
+#head small{font:500 10px 'IBM Plex Mono';letter-spacing:.14em;text-align:right;line-height:1.35}
+#head small em{font-style:normal;color:var(--red);font-weight:700}
+.ring{position:absolute;top:52px;width:14px;height:24px;border-radius:7px;border:3px solid #9a9a9a;background:linear-gradient(#eee,#999);z-index:21}
+/* taco de hojas */
+#pad{position:absolute;left:12px;right:12px;top:66px;bottom:14px}
+.sheet{position:absolute;inset:0;background:var(--paper);border-radius:2px 2px 4px 4px;box-shadow:0 1px 0 #d8d3c6,0 2px 0 #cfc9bb,0 3px 0 #c6c0b1;overflow:hidden;
+  transform-origin:50% 0;will-change:transform}
+.sheet:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:radial-gradient(circle at 6px 5px,#cfc9bb 2px,transparent 2.6px) 0 0/12px 10px}
+.sheet.gone{animation:tear .75s cubic-bezier(.5,0,.75,0) forwards;pointer-events:none}
+@keyframes tear{0%{transform:none}25%{transform:rotate(-4deg) translateY(-4px)}100%{transform:translate(-40px,640px) rotate(-38deg);opacity:.9}}
+.sheet.fly{animation:fly .16s ease-in forwards}
+@keyframes fly{to{transform:translateY(-120%) rotate(8deg);opacity:0}}
+.pull{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:500 10px 'IBM Plex Mono';letter-spacing:.2em;color:var(--grey)}
+.pull b{color:var(--red)}
+/* hoja HOY */
+.day{position:absolute;inset:18px 16px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.day .m{font:700 15px 'IBM Plex Mono';letter-spacing:.3em}
+.day .n{font:400 168px/1 'Archivo Black';letter-spacing:-.04em;margin:6px 0}
+.day .w{font:500 14px 'IBM Plex Mono';letter-spacing:.3em;text-transform:uppercase}
+.day .note{font:400 22px/1.1 'Gochi Hand';color:var(--red);margin-top:14px;transform:rotate(-3deg)}
+#go{margin-top:18px;font:700 12px 'IBM Plex Mono';letter-spacing:.16em;background:var(--ink);color:var(--paper);border:0;padding:12px 18px;border-radius:2px;cursor:pointer}
+.red .n,.red .m,.red .w{color:var(--red)}
+/* contador de hojas que vuelan */
+#flipct{position:absolute;left:0;right:0;top:470px;text-align:center;font:700 12px 'IBM Plex Mono';letter-spacing:.2em;color:var(--grey);opacity:0;transition:opacity .2s;z-index:25}
+#flipct.on{opacity:1}
+/* hoja: el día */
+.big-d{position:absolute;left:16px;right:16px;top:22px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:6px}
+.big-d b{font:400 104px/0.8 'Archivo Black';color:var(--red);letter-spacing:-.05em}
+.big-d span{font:700 13px/1.3 'IBM Plex Mono';letter-spacing:.16em;text-align:right}
+.names{position:absolute;left:16px;right:16px;top:142px}
+.names small{font:500 10px 'IBM Plex Mono';letter-spacing:.24em;color:var(--grey)}
+.names h1{font:400 36px/0.95 'Archivo Black';letter-spacing:-.02em;margin-top:6px;text-transform:uppercase}
+.names h1 i{font-style:normal;color:var(--red)}
+.names p{font:400 12px/1.5 'IBM Plex Mono';margin-top:10px}
+.left{position:absolute;left:16px;right:16px;bottom:34px;display:flex;gap:6px}
+.left div{flex:1;border:2px solid var(--ink);padding:6px 4px;text-align:center}
+.left b{display:block;font:400 26px/1 'Archivo Black'}
+.left small{font:500 9px 'IBM Plex Mono';letter-spacing:.18em}
+/* hoja: agenda horaria */
+.ag{position:absolute;left:16px;right:16px;top:24px}
+.ag h2{font:400 22px 'Archivo Black';text-transform:uppercase;letter-spacing:-.01em}
+.ag h2 em{font-style:normal;color:var(--red)}
+.ag .sub{font:500 10px 'IBM Plex Mono';letter-spacing:.2em;color:var(--grey);margin:4px 0 12px}
+.hr{display:flex;border-top:1px solid #d6d0c3;min-height:44px}
+.hr time{flex:none;width:58px;font:700 13px 'IBM Plex Mono';padding-top:6px}
+.hr div{flex:1;padding:6px 0 8px;font:400 13px/1.4 'IBM Plex Mono'}
+.hr div b{display:block;font:400 15px 'Archivo Black';text-transform:uppercase}
+.hr.hl div b{color:var(--red)}
+.hr .ink{font:400 18px 'Gochi Hand';color:var(--red)}
+/* hoja: señal de carretera */
+.road{position:absolute;left:16px;right:16px;top:24px}
+.road h2{font:400 22px 'Archivo Black';text-transform:uppercase}
+.road .sub{font:500 10px 'IBM Plex Mono';letter-spacing:.2em;color:var(--grey);margin:4px 0 16px}
+.sign{background:#0E6B3A;border:4px solid #fff;outline:3px solid #0E6B3A;border-radius:10px;padding:14px 14px 12px;color:#fff;font-family:Arial,Helvetica,sans-serif;box-shadow:0 10px 18px rgba(0,0,0,.18)}
+.sign .rw{display:flex;gap:10px;align-items:center;font:700 17px/1.15 Arial,Helvetica,sans-serif;padding:7px 0}
+.sign .rw b{margin-left:auto;white-space:nowrap}
+.sign .rw+.rw{border-top:2px solid rgba(255,255,255,.5)}
+.sign .rw span{font-size:22px;flex:none;width:24px;text-align:center}
+.sign .rw.hl{color:#FFE14D}
+.post{width:12px;height:48px;margin:0 auto;background:linear-gradient(90deg,#888,#ddd,#888)}
+.addr{font:400 12px/1.5 'IBM Plex Mono';text-align:center;margin-top:6px}
+#route{display:block;margin:12px auto 0;font:700 12px 'IBM Plex Mono';letter-spacing:.14em;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red);width:max-content;padding-bottom:2px}
+/* hoja: marcar el día */
+.mk{position:absolute;left:16px;right:16px;top:24px}
+.mk h2{font:400 22px 'Archivo Black';text-transform:uppercase}
+.mk .sub{font:500 10px 'IBM Plex Mono';letter-spacing:.2em;color:var(--grey);margin:4px 0 10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font:500 12px 'IBM Plex Mono'}
+.cal i{font-style:normal;font-weight:700;color:var(--grey);font-size:10px;padding:4px 0}
+.cal span{padding:5px 0;position:relative}
+.cal span.w{font-weight:700}
+.cal span.dd{color:var(--red);font-weight:700}
+.opts{display:flex;gap:10px;margin-top:16px}
+.opt{flex:1;position:relative;border:2px dashed #bdb6a8;padding:14px 6px;text-align:center;font:400 15px 'Archivo Black';text-transform:uppercase;cursor:pointer;background:transparent}
+.opt small{display:block;font:500 10px 'IBM Plex Mono';letter-spacing:.1em;text-transform:none;margin-top:4px;color:var(--grey)}
+.circ{position:absolute;left:-12px;top:-10px;width:calc(100% + 24px);height:calc(100% + 20px);pointer-events:none;overflow:visible}
+.circ path{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+.on .circ path{transition:stroke-dashoffset .8s cubic-bezier(.6,0,.3,1);stroke-dashoffset:0}
+#dayc{position:absolute;width:34px;height:30px;left:50%;top:50%;margin:-15px 0 0 -17px;overflow:visible;pointer-events:none}
+#dayc path{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:140;stroke-dashoffset:140}
+.mk.done #dayc path{transition:stroke-dashoffset .6s ease .3s;stroke-dashoffset:0}
+#note{margin-top:14px;font:400 23px/1.1 'Gochi Hand';color:var(--red);text-align:center;transform:rotate(-2deg);opacity:0;transition:opacity .4s .6s}
+.mk.done #note{opacity:1}
+#wa{display:block;margin:10px auto 0;font:700 11px 'IBM Plex Mono';letter-spacing:.14em;background:var(--ink);color:var(--paper);border:0;padding:10px 14px;opacity:0;transition:opacity .4s .9s;cursor:pointer}
+.mk.done #wa{opacity:1}
+</style>
+</head>
+<body>
+<div id="wall">
+  <div id="string"></div><div id="nail"></div>
+  <div id="board"></div>
+  <div id="head"><b>S&amp;A · 2027</b><small>FALTAN<br><em id="cdd">000</em> DÍAS · <em id="cdh">00:00:00</em></small></div>
+  <div class="ring" style="left:60px"></div><div class="ring" style="left:154px"></div><div class="ring" style="left:248px"></div>
+  <div id="pad">
+    <!-- hoja 4: marcar el día (confirmación) -->
+    <div class="sheet" data-s="4"><div class="mk" id="mk">
+      <h2>Marca <em style="color:var(--red);font-style:normal">el día</em></h2><div class="sub">CONFIRMA ANTES DEL 15 DE ABRIL</div>
+      <div class="cal" id="cal"></div>
+      <div class="opts">
+        <button class="opt" id="yes">Ahí estaré<small>(somos 2 · cupos)</small><svg class="circ" viewBox="0 0 160 80" preserveAspectRatio="none"><path d="M18 40 C 14 12, 140 6, 148 34 C 156 64, 40 78, 16 50 C 8 40, 30 22, 60 18"/></svg></button>
+        <button class="opt" id="no">No puedo<small>(con dolor 💔)</small><svg class="circ" viewBox="0 0 160 80" preserveAspectRatio="none"><path d="M18 40 C 14 12, 140 6, 148 34 C 156 64, 40 78, 16 50 C 8 40, 30 22, 60 18"/></svg></button>
+      </div>
+      <div id="note">¡Anotado en el calendario! ❤</div>
+      <button id="wa">ENVIAR CONFIRMACIÓN →</button>
+    </div></div>
+    <!-- hoja 3: señal de carretera -->
+    <div class="sheet" data-s="3"><div class="road">
+      <h2>Cómo llegar</h2><div class="sub">VÍA AL MAR · SALIDA DE BARRANQUILLA</div>
+      <div class="sign">
+        <div class="rw"><span>↑</span>Puerto Colombia<b>14 km</b></div>
+        <div class="rw hl"><span>↗</span>Hacienda El Rocío<b>2 km</b></div>
+        <div class="rw"><span>⛪</span>Ceremonia en el jardín<b>4:30</b></div>
+      </div><div class="post"></div>
+      <div class="addr">Km 00 Vía al Mar · Hacienda El Rocío<br>Parqueadero dentro de la finca</div>
+      <a id="route" href="https://maps.google.com/?q=Barranquilla" target="_blank">ABRIR LA RUTA ↗</a>
+    </div><div class="pull">ARRANCA LA HOJA <b>↑</b></div></div>
+    <!-- hoja 2: agenda -->
+    <div class="sheet" data-s="2"><div class="ag">
+      <h2>Agenda del <em>sábado</em></h2><div class="sub">15 · 05 · 2027 — BLOQUEADO TODO EL DÍA</div>
+      <div class="hr"><time>4:00</time><div><b>Llegada</b>Limonada de coco a la sombra</div></div>
+      <div class="hr hl"><time>4:30</time><div><b>Ceremonia</b>En el jardín, a la hora dorada 🌅</div></div>
+      <div class="hr"><time>6:00</time><div><b>Cóctel y fotos</b><span class="ink">¡ven con zapatos cómodos!</span></div></div>
+      <div class="hr"><time>8:00</time><div><b>Cena y fiesta</b>Hasta que el cuerpo aguante</div></div>
+      <div class="hr"><time>—</time><div><b>Vestido</b>Formal · tonos tierra y verde oliva</div></div>
+    </div><div class="pull">ARRANCA LA HOJA <b>↑</b></div></div>
+    <!-- hoja 1: el día -->
+    <div class="sheet" data-s="1">
+      <div class="big-d"><b>15</b><span>MAYO<br>2027<br>SÁBADO</span></div>
+      <div class="names"><small>ESTE DÍA YA TIENE PLANES</small><h1>Sofía <i>&amp;</i><br>Andrés<br>se casan</h1>
+        <p>Y queremos que estés. Arranca las hojas para ver la agenda, el camino y tu respuesta.</p></div>
+      <div class="left" id="left"><div><b id="ld">000</b><small>DÍAS</small></div><div><b id="lh">00</b><small>HORAS</small></div><div><b id="lm">00</b><small>MIN</small></div></div>
+      <div class="pull">ARRANCA LA HOJA <b>↑</b></div>
+    </div>
+    <!-- hojas de relleno (vuelan) -->
+    <div id="filler"></div>
+    <!-- hoja 0: HOY -->
+    <div class="sheet" data-s="0"><div class="day" id="today">
+      <div class="m" id="tm">DICIEMBRE</div><div class="n" id="tn">12</div><div class="w" id="tw">sábado</div>
+      <div class="note">hoy… pero guarda otra fecha 👇</div>
+      <button id="go">PASAR LOS DÍAS →</button></div></div>
+  </div>
+  <div id="flipct"></div>
+</div>
+<script>
+const EVENT = new Date('2027-05-15T16:30:00-05:00');
+const $ = id => document.getElementById(id);
+const p2 = n => String(n).padStart(2, '0');
+const MES = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+const DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const now0 = new Date(); $('tm').textContent = MES[now0.getMonth()]; $('tn').textContent = now0.getDate(); $('tw').textContent = DIA[now0.getDay()];
+function tick(){ const ms = Math.max(0, EVENT - new Date()); const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+  $('cdd').textContent = d; $('cdh').textContent = `${p2(h)}:${p2(m)}:${p2(s)}`; $('ld').textContent = d; $('lh').textContent = p2(h); $('lm').textContent = p2(m); }
+tick(); setInterval(tick, 1000);
+// mini calendario de mayo 2027 (empieza sábado)
+(() => { const c = $('cal'); c.innerHTML = 'DLMMJVS'.split('').map(x => `<i>${x}</i>`).join('');
+  for (let i = 0; i < 6; i++) c.innerHTML += '<span></span>';
+  for (let d = 1; d <= 31; d++) c.innerHTML += d === 15 ? `<span class="dd">15<svg id="dayc" viewBox="0 0 34 30"><path d="M5 15 C 4 4, 30 3, 30 15 C 30 27, 6 28, 4 16 C 3 9, 12 5, 20 5"/></svg></span>` : `<span${(d + 6) % 7 === 6 || (d + 6) % 7 === 0 ? ' class="w"' : ''}>${d}</span>`; })();
+// hojas que vuelan: de hoy hasta el 15 de mayo
+let step = 0, busy = false;
+const sheets = () => [...document.querySelectorAll('.sheet:not(.gone):not(.fly)')];
+const topSheet = () => { const s = sheets(); return s[s.length - 1]; };
+window.flipDays = (ms = 2200) => new Promise(res => { if (busy) return res(); busy = true;
+  const today = document.querySelector('.sheet[data-s="0"]'); today.classList.add('gone');
+  const total = Math.max(1, Math.ceil((EVENT - now0) / 864e5)); const n = 22, ct = $('flipct'); ct.classList.add('on');
+  const fill = $('filler'); const made = [];
+  for (let k = n; k >= 1; k--) { const d = new Date(now0.getTime() + Math.round(k / (n + 1) * total) * 864e5);
+    const s = document.createElement('div'); s.className = 'sheet'; s.dataset.left = Math.round((1 - k / (n + 1)) * total);
+    s.innerHTML = `<div class="day ${d.getDay() === 0 ? 'red' : ''}"><div class="m">${MES[d.getMonth()]}</div><div class="n">${d.getDate()}</div><div class="w">${DIA[d.getDay()]}</div></div>`;
+    fill.appendChild(s); made.unshift(s); }
+  let i = 0;
+  const one = () => { if (i >= made.length) { ct.classList.remove('on'); busy = false; step = 1; return res(); }
+    const s = made[i]; ct.textContent = `— faltan ${s.dataset.left} días —`; s.classList.add('fly'); setTimeout(() => s.remove(), 200);
+    i++; setTimeout(one, ms / n); };
+  setTimeout(one, 650); });
+$('go').onclick = e => { e.stopPropagation(); flipDays(); };
+// arrancar hojas del día
+window.tearTop = () => { if (busy) return; const s = topSheet(); if (!s || +s.dataset.s >= 4 || +s.dataset.s === 0) return; s.classList.add('gone'); step = +s.dataset.s + 1; };
+document.querySelectorAll('.sheet[data-s="1"],.sheet[data-s="2"],.sheet[data-s="3"]').forEach(s => {
+  let y0 = null;
+  s.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; y0 = e.clientY; });
+  s.addEventListener('pointerup', e => { if (y0 == null) return; const dy = y0 - e.clientY; y0 = null; if (dy > 30 || Math.abs(dy) < 6) tearTop(); });
+});
+// marcar con círculo
+window.mark = which => { const b = $(which); b.classList.add('on'); $('mk').classList.add('done');
+  $('note').textContent = which === 'yes' ? '¡Anotado en el calendario! ❤' : 'Te vamos a extrañar 💔 gracias por avisar';
+  if (which === 'no') document.querySelector('#dayc').style.display = 'none'; };
+$('yes').onclick = () => mark('yes'); $('no').onclick = () => mark('no');
+$('wa').onclick = () => { const y = $('yes').classList.contains('on');
+  if (!window.__demo) window.open('https://wa.me/573000000000?text=' + encodeURIComponent(y ? '¡Marcado en el calendario! Confirmo para la boda de Sofía y Andrés el 15 de mayo 💍' : 'No podré ir a la boda de Sofía y Andrés 💔 ¡Felicidades!'), '_blank'); };
+</script>
+</body>
+</html>

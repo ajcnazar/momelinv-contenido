@@ -164,6 +164,26 @@ def kiss():
     return np.concatenate([click()[:int(.02 * SR)], bell(1568, .3, .08, .35)])
 
 
+def whistle():
+    """Pito de árbitro corto (trino) para el marcador."""
+    n = int(.42 * SR); t = np.arange(n) / SR
+    f = 2900 + 120 * np.sin(2 * np.pi * 28 * t)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.7 + 0.3 * np.sign(np.sin(2 * np.pi * 28 * t)))
+    return .5 * s * np.minimum(t / .01, 1) * np.minimum((t[-1] - t) / .05, 1)
+
+
+def keyclick():
+    """Tecla de calculadora: clic seco y corto."""
+    n = int(.035 * SR); t = np.arange(n) / SR
+    rng = np.random.default_rng(7)
+    return .5 * (rng.standard_normal(n) * np.exp(-t * 180) + np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 120))
+
+
+def register():
+    """Caja registradora: clic + campanita doble."""
+    return np.concatenate([keyclick(), np.zeros(int(.03 * SR)), bell(2093, .18, .06, .4) + 0, bell(2637, .5, .12, .45)])
+
+
 # Juegos de efectos: cambia SFX=<juego> en cada reel para no sonar siempre igual.
 SETS = {
     "magia":    {"tap": sparkle, "seal": seal, "tick": tick, "cap": whoosh},
@@ -176,6 +196,8 @@ SETS = {
     "llamada":  {"tap": click, "seal": pluck_up, "tick": ringer, "cap": whoosh},
     "raspa":    {"tap": scratch, "seal": chime, "tick": click, "cap": swish},
     "vinilo":   {"tap": kiss, "seal": riser, "tick": wood, "cap": whoosh},
+    "estadio":  {"tap": pop, "seal": whistle, "tick": tick, "cap": swish},
+    "caja":     {"tap": keyclick, "seal": register, "tick": keyclick, "cap": swish},
 }
 SFX = SETS[os.environ.get("SFX", "magia")]
 
