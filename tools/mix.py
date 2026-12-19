@@ -184,6 +184,29 @@ def register():
     return np.concatenate([keyclick(), np.zeros(int(.03 * SR)), bell(2093, .18, .06, .4) + 0, bell(2637, .5, .12, .45)])
 
 
+def shutter():
+    """Obturador de cámara: dos clics secos con ruido filtrado."""
+    out = np.zeros(int(.16 * SR))
+    for o, a in ((0, .6), (int(.07 * SR), .45)):
+        k = int(.03 * SR); n = rng.standard_normal(k) * env(k, .0005, .006) * a
+        out[o:o + k] += n + bell(3200, .03, .004, .1)[:k]
+    return out
+
+
+def buzzer():
+    """Chicharra de concurso (respuesta incorrecta)."""
+    n = int(.32 * SR); t = np.arange(n) / SR
+    s = np.sign(np.sin(2 * np.pi * 110 * t)) * .5 + np.sign(np.sin(2 * np.pi * 116 * t)) * .5
+    return s * np.minimum(t / .005, 1) * np.minimum((t[-1] - t) / .03, 1) * .22
+
+
+def ding():
+    """Timbre de acierto de concurso (dos campanas)."""
+    a = bell(1568, .9, .3, .45); b = bell(2093, .9, .3, .45); o = int(.09 * SR)
+    out = np.zeros(len(b) + o); out[:len(a)] += a; out[o:] += b
+    return out
+
+
 # Juegos de efectos: cambia SFX=<juego> en cada reel para no sonar siempre igual.
 SETS = {
     "magia":    {"tap": sparkle, "seal": seal, "tick": tick, "cap": whoosh},
@@ -198,6 +221,9 @@ SETS = {
     "vinilo":   {"tap": kiss, "seal": riser, "tick": wood, "cap": whoosh},
     "estadio":  {"tap": pop, "seal": whistle, "tick": tick, "cap": swish},
     "caja":     {"tap": keyclick, "seal": register, "tick": keyclick, "cap": swish},
+    "teclado":  {"tap": keyclick, "seal": chime, "tick": pop, "cap": swish},
+    "camara":   {"tap": shutter, "seal": pluck_up, "tick": blip, "cap": whoosh},
+    "concurso": {"tap": pop, "seal": ding, "tick": buzzer, "cap": swish},
 }
 SFX = SETS[os.environ.get("SFX", "magia")]
 

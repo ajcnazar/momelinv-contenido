@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena: tablero de votación “¿Dónde es el 31?”</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Archivo,sans-serif;color:#fff;background:radial-gradient(circle at 50% 30%,#3b1a8a,#140934 70%)}
+#bgw{position:fixed;inset:0;overflow:hidden}
+#rays{position:absolute;left:-50%;top:-25%;width:200%;height:150%;background:repeating-conic-gradient(rgba(255,255,255,.05) 0 10deg,transparent 10deg 20deg);animation:sp 30s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#title{position:absolute;left:0;right:0;top:120px;text-align:center}
+#title small{font:800 11px Archivo;letter-spacing:.3em;color:#ffcf3f}
+#title h1{font:400 30px/1 'Bowlby One';text-shadow:0 3px 0 #e11d74;margin-top:4px}
+.bulbs{position:absolute;left:14px;right:14px;top:176px;height:8px;background:radial-gradient(circle,#ffe58a 2.5px,transparent 3px) 0 0/16px 8px;animation:bl .6s steps(2) infinite}
+@keyframes bl{50%{filter:brightness(.4)}}
+#board{position:absolute;left:14px;right:14px;top:192px}
+.op{position:relative;height:60px;margin-bottom:10px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden;transition:all .35s}
+.op .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#e11d74,#ff6aa8);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.op .tx{position:absolute;left:12px;top:0;bottom:0;display:flex;align-items:center;gap:10px;font:800 16px Archivo}
+.op .tx span{font-size:28px}
+.op .vt{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:400 26px 'Bowlby One'}
+.op.dead{opacity:.45;filter:grayscale(1)}
+.op.dead:after{content:"✕";position:absolute;right:52px;top:50%;transform:translateY(-50%);font:400 40px 'Bowlby One';color:#ff3b3b;filter:none}
+.op.win{border-color:#ffcf3f;box-shadow:0 0 0 3px rgba(255,207,63,.35),0 0 30px rgba(255,207,63,.5)}
+.op.win .fill{background:linear-gradient(90deg,#f59e0b,#ffcf3f)}
+.op.new{animation:nw .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nw{from{transform:scale(.4);opacity:0}}
+#feed{position:absolute;left:14px;right:14px;top:470px}
+.f{display:flex;gap:9px;align-items:flex-start;background:#fff;color:#22163f;border-radius:12px;padding:8px 11px;margin-top:8px;font:500 13px/1.25 Archivo;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:fi .3s ease}
+@keyframes fi{from{transform:translateY(10px);opacity:0}}
+.f span{font-size:22px}.f b{display:block;font:800 11px Archivo;color:#e11d74}
+#big{position:absolute;left:0;right:0;top:250px;text-align:center;font:400 29px/1.15 'Bowlby One';color:#ffcf3f;opacity:0;transform:scale(.3);transition:all .3s cubic-bezier(.3,1.6,.5,1);z-index:9;text-shadow:0 4px 0 #e11d74,0 8px 24px rgba(0,0,0,.7)}
+#big.on{opacity:1;transform:scale(1)}
+#dim{position:absolute;inset:0;background:rgba(10,4,30,.62);opacity:0;transition:opacity .3s;z-index:7}
+#dim.on{opacity:1}
+#sol{position:absolute;left:18px;right:18px;top:150px;background:#F8F2EC;color:#5B463F;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:10;opacity:0;transform:translateY(30px) scale(.9);transition:all .5s cubic-bezier(.2,1.4,.5,1)}
+#sol.on{opacity:1;transform:none}
+#sol .h{padding:16px;text-align:center;border-bottom:3px solid #C9A36B}
+#sol .h small{font:800 10px Archivo;letter-spacing:.22em;color:#C9A36B}
+#sol .h b{display:block;font:800 20px Archivo;margin-top:4px}
+#sol .it{display:flex;gap:12px;padding:10px 16px;font:500 14px Archivo;border-bottom:1px solid #efe4da}
+#sol .it b{flex:none;width:26px}
+#sol .go{margin:12px 16px 16px;text-align:center;background:#5B463F;color:#fff;font:800 14px Archivo;padding:10px;border-radius:12px}
+.series{position:absolute;left:0;right:0;bottom:14px;text-align:center;z-index:5}
+.series span{background:#ffcf3f;color:#22163f;font:800 11px Archivo;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div id="bgw"><div id="rays"></div></div>
+<div id="title"><small>GRAN VOTACIÓN FAMILIAR</small><h1>¿DÓNDE ES EL 31? 🎆</h1></div>
+<div class="bulbs"></div>
+<div id="board"></div>
+<div id="feed"></div>
+<div id="dim"></div>
+<div id="big"></div>
+<div id="sol"><div class="h"><small>SI ES EN TU CASA, QUE SEA ASÍ</small><b>Invitación del 31 🥂</b></div>
+  <div class="it"><b>🕘</b>Llegada 9:00 p.m. · cena 10:00</div>
+  <div class="it"><b>🍲</b>Cada familia lleva un plato (ya está repartido)</div>
+  <div class="it"><b>🍇</b>Las 12 uvas y la maleta, cada quien las suyas</div>
+  <div class="go">Confirmar y elegir mi plato ✅</div></div>
+<div class="series" id="ser"><span>😂 Cosas que pasan en toda fiesta · parte 12</span></div>
+<script>
+const $ = id => document.getElementById(id);
+const ops = {}; const TOTAL = 12;
+window.add = (id, emo, txt) => { const d = document.createElement('div'); d.className = 'op new'; d.id = 'o_' + id;
+  d.innerHTML = `<div class="fill"></div><div class="tx"><span>${emo}</span>${txt}</div><div class="vt">0</div>`; $('board').appendChild(d); ops[id] = 0; };
+window.vote = (id, n) => { ops[id] = n; const d = $('o_' + id); d.querySelector('.vt').textContent = n; d.querySelector('.fill').style.width = (n / TOTAL * 100) + '%'; };
+window.kill = id => { const d = $('o_' + id); d.classList.add('dead'); vote(id, 0); };
+window.win = id => $('o_' + id).classList.add('win');
+window.say = (e, who, t) => { const f = $('feed'); const d = document.createElement('div'); d.className = 'f'; d.innerHTML = `<span>${e}</span><div><b>${who}</b>${t}</div>`;
+  f.appendChild(d); while (f.children.length > 2) f.firstChild.remove(); };
+window.big = t => { const b = $('big'); if (!t) { b.classList.remove('on'); $('dim').classList.remove('on'); return; } b.innerHTML = t; b.classList.add('on'); $('dim').classList.add('on'); };
+window.sol = () => { $('sol').classList.add('on'); $('ser').style.opacity = 0; $('dim').classList.add('on'); $('feed').style.opacity = 0; };
+</script>
+</body>
+</html>

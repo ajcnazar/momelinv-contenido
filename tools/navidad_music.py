@@ -1,10 +1,12 @@
-"""Música navideña original sintetizada (campanas + pad + cascabel), libre de derechos. Salida: wav 48k."""
+"""Uso: navidad_music.py <salida.wav> [seg] [variante]. Música navideña original sintetizada (campanas + pad + cascabel), libre de derechos. Salida: wav 48k."""
 import sys, numpy as np
 from scipy.io import wavfile
-SR=48000; rng=np.random.default_rng(3)
-bpm=112; beat=60/bpm; dur=float(sys.argv[2]) if len(sys.argv)>2 else 26
+SEED=int(sys.argv[3]) if len(sys.argv)>3 else 0  # variante: transpone, cambia tempo y orden de frases
+SR=48000; rng=np.random.default_rng(3+SEED)
+TR=(SEED%7)-3 if SEED else 0
+bpm=112+(SEED%5)*7 if SEED else 112; beat=60/bpm; dur=float(sys.argv[2]) if len(sys.argv)>2 else 26
 N=int(dur*SR); out=np.zeros(N+SR*3)
-def note(m): return 440*2**((m-69)/12)
+def note(m): return 440*2**((m-69+TR)/12)
 def bell(f,d,amp):
     n=int(d*SR);t=np.arange(n)/SR
     s=np.sin(2*np.pi*f*t)+.4*np.sin(2*np.pi*f*2.0*t)*np.exp(-t*3)+.25*np.sin(2*np.pi*f*3.01*t)*np.exp(-t*6)
@@ -23,6 +25,9 @@ mel=[ # (tiempo en beats, midi, dur)
  (8,71,1),(9,73,.5),(9.5,74,.5),(10,78,1.5),(11.5,76,.5),(12,74,1),(13,71,1),(14,69,2),
  (16,67,1),(17,69,.5),(17.5,71,.5),(18,74,1.5),(19.5,71,.5),(20,69,1),(21,67,1),(22,66,2),
  (24,69,1),(25,73,.5),(25.5,76,.5),(26,79,1),(27,78,1),(28,76,1),(29,73,1),(30,74,2)]
+if SEED:  # reordena las 4 frases de la melodía
+    ph=[mel[i*8:(i+1)*8] for i in range(4)]; order=rng.permutation(4)
+    mel=[(b-ph[o][0][0]+k*8,m,d) for k,o in enumerate(order) for (b,m,d) in ph[o]]
 bar=32*beat; t=0
 while t<dur:
     for i,c in enumerate(chords):

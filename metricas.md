@@ -6,6 +6,7 @@
 | 2026-11-28 | 6 (+1) | 319 | 3 (antes 0) | POV lista de mamá: 142 · 41 % (tía dirección ya va en 157 · 46 %) | 0 (ningún post con comentarios) |
 | 2026-12-05 | 6 (=) | 254 (28 nov–5 dic) | 0 | Grado videojuego x2: 124 · 48 % (humor parte 2 expectativa vs realidad: 123 · 46 % en 1 día) | 0 (ningún post con comentarios; tampoco participaciones en el sorteo) |
 | 2026-12-12 | 6 (=) | 147 (5–12 dic, antes 254) | 1 (toques en enlaces: 0) | Humor parte 5 “ya voy llegando”: 95 · 43 % (alcance 77) | 0 (ningún post con comentarios; sorteo sin participaciones) |
+| 2026-12-19 | 6 (=) | no disponible (sin créditos vidIQ) | no disponible | Humor parte 6 “ella vs él”: 54 · 22 % (13 dic); mejor % de la semana: parte 7 confirmados vs llegaron 10 · 58 % | 0 (ningún post con comentarios) |
 
 Notas 2026-11-24: el humor rinde el doble que los reels de invitaciones (154 vs 45–68 vistas; 47 % vs ~20 % visto). Nadie visita el perfil: cada post debe dar una razón para seguir (serie "parte N", sorteo).
 
@@ -24,3 +25,8 @@ Notas 2026-12-12:
 - **Instagram no distribuyó los reels de invitaciones**: raspa y gana (8 dic) 0 vistas y 0 alcance después de 3 días; vinilo (11 dic) 0 vistas a las 18 h. Se rehízo el de raspa con otro gancho (“Cuando el 31 es en tu casa”), otro orden y otra música (synthwave 63) para el 18 dic. Los reels de invitación ahora abren con una situación reconocible y cierran con “Síguenos: 1 diseño al día”.
 - El humor es lo único que sale de la cuenta: “ya voy llegando” 95 vistas · 43 % (alcance 77), vecina 39 · 25 %, “¿puedo llevar a alguien?” 19 vistas pero 61 % visto (el mejor % del mes: buen contenido, poca distribución). Ganchos con la situación escrita en 1 s (“Confirmaron 40… ¿cuántos llegaron?”).
 - Alcance bajó de 254 a 147 porque 2 de los 3 reels de invitación no se mostraron. Carruseles: 0–2 de alcance; el sorteo cierra el 13 sin participaciones. Esta semana los carruseles son de temporada (novena desde el 16, tendencias de bodas 2027 para los que se comprometen en diciembre) para que se compartan por WhatsApp.
+
+Notas 2026-12-19:
+- **Instagram casi dejó de mostrar los reels desde el 16 dic**: confirmados vs llegaron 10 vistas (pero 58 % visto, el mejor %), cena de empresa 2, presupuesto (humor parte 8) 2, raspa v2 2. Antes del 14 dic el humor llegaba a 54–124. Es una caída de distribución de la cuenta, no del contenido (el % visto sigue alto cuando alguien lo ve).
+- vidIQ se quedó sin créditos (quedan 2): no se pudo leer alcance, visitas al perfil ni las métricas por post de carruseles de esta semana. Los comentarios siguen en 0 en todos los posts (no hizo falta leerlos).
+- Seguidores estancados en 6 desde el 28 nov. Ajustes de la semana 21-27 dic: (1) los 2 reels de invitaciones salen como **reels de prueba (Trial Reels)**, que Instagram muestra primero a no seguidores; (2) humor con temas de la semana exacta (quién lleva qué el 24, las fotos de la fiesta, dónde es el 31) para que se compartan en los grupos de familia; (3) el 24 se publica a las 11 a.m. (de noche nadie mira); (4) Alberto debe empujar con estados de WhatsApp, porque sin un primer empujón Instagram no los reparte.

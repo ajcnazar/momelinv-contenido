@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena: hoja compartida “¿Quién lleva qué el 24?”</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Inter,sans-serif;background:#eef1f0;color:#1d2b25}
+#app{position:absolute;left:10px;right:10px;top:120px;bottom:42px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1f7a4d;color:#fff}
+.bar .ic{width:26px;height:30px;border-radius:4px;background:#fff;position:relative}
+.bar .ic:after{content:"";position:absolute;left:5px;right:5px;top:8px;bottom:6px;background:repeating-linear-gradient(#1f7a4d 0 2px,transparent 2px 6px),repeating-linear-gradient(90deg,#1f7a4d 0 2px,transparent 2px 8px)}
+.bar b{font:700 14px Inter;display:block}.bar small{font:500 10px Inter;opacity:.85}
+.bar .who{margin-left:auto;display:flex}
+.bar .who span{width:22px;height:22px;border-radius:50%;border:2px solid #1f7a4d;margin-left:-6px;font:700 10px/18px Inter;text-align:center;color:#fff}
+.fx{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid #dfe5e2;font:500 11px 'Roboto Mono';color:#57655e}
+.fx i{font-style:normal;color:#1f7a4d;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#f3f6f4;color:#6b7a73;font:600 10px Inter;height:20px;border:1px solid #e3e8e5}
+td{border:1px solid #e3e8e5;height:27px;padding:0 7px;white-space:nowrap;position:relative}
+td.n{width:24px;background:#f3f6f4;color:#8a978f;font:600 10px Inter;text-align:center;padding:0}
+td.h{font-weight:800;background:#e7f4ec;color:#1f5e3d}
+td.nm{width:108px;font-weight:600}
+td.v{transition:background .3s}
+td.v.dup{background:#fff4d6}
+td.v.need{background:#ffe1df;color:#c0362c;font-weight:700}
+td.v.ok{background:#dcf5e5}
+.cur{position:absolute;inset:-1px;border:2px solid var(--c);pointer-events:none}
+.cur:after{content:attr(data-n);position:absolute;right:-2px;top:-15px;background:var(--c);color:#fff;font:700 9px Inter;padding:1px 5px;border-radius:3px 3px 0 0}
+.caret{display:inline-block;width:1.5px;height:14px;background:#1d2b25;vertical-align:-2px;animation:bk .7s steps(2) infinite}
+@keyframes bk{50%{opacity:0}}
+#sum{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:#f7faf8;border-top:1px solid #dfe5e2;display:flex;gap:8px;flex-wrap:wrap}
+#sum span{font:700 12px Inter;padding:6px 9px;border-radius:8px;background:#fff;border:1px solid #dfe5e2;transition:transform .25s}
+#sum span.pop{transform:scale(1.18)}
+#sum span.bad{background:#ffe1df;border-color:#f3b3ad;color:#c0362c}
+#sum span.warn{background:#fff4d6;border-color:#f2d27a}
+#cmt{position:absolute;right:16px;left:58px;top:360px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px 12px;font:500 13px/1.3 Inter;opacity:0;transform:translateY(10px);transition:all .3s;z-index:4}
+#cmt.on{opacity:1;transform:none}
+#cmt b{display:block;font:700 11px Inter;color:var(--c,#1f7a4d);margin-bottom:2px}
+#big{position:absolute;left:0;right:0;top:250px;text-align:center;font:800 38px/1.1 Inter;color:#fff;opacity:0;transform:scale(.3);transition:all .3s cubic-bezier(.3,1.6,.5,1);z-index:9;text-shadow:0 4px 0 #1f5e3d,0 8px 24px rgba(0,0,0,.5)}
+#big.on{opacity:1;transform:scale(1)}
+#dim{position:absolute;inset:0;background:rgba(14,30,22,.6);opacity:0;transition:opacity .3s;z-index:7}
+#dim.on{opacity:1}
+#sol{position:absolute;left:18px;right:18px;top:150px;background:#F8F2EC;color:#5B463F;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:10;opacity:0;transform:translateY(30px) scale(.9);transition:all .5s cubic-bezier(.2,1.4,.5,1)}
+#sol.on{opacity:1;transform:none}
+#sol .h{padding:16px;text-align:center;border-bottom:3px solid #C9A36B}
+#sol .h small{font:700 10px Inter;letter-spacing:.22em;color:#C9A36B}
+#sol .h b{display:block;font:800 19px Inter;margin-top:4px}
+#sol .it{display:flex;align-items:center;gap:10px;padding:10px 16px;font:500 14px Inter;border-bottom:1px solid #efe4da}
+#sol .it em{margin-left:auto;font:700 11px Inter;font-style:normal;padding:3px 8px;border-radius:20px;background:#efe4da}
+#sol .it em.full{background:#5B463F;color:#fff}
+#sol .go{margin:12px 16px 16px;text-align:center;background:#5B463F;color:#fff;font:700 14px Inter;padding:10px;border-radius:12px}
+.series{position:absolute;left:0;right:0;bottom:12px;text-align:center;z-index:5}
+.series span{background:#1f7a4d;color:#fff;font:700 11px Inter;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bar"><div class="ic"></div><div><b>¿Quién lleva qué el 24? 🎄</b><small>Familia Ospino · compartida con 12 personas</small></div>
+    <div class="who"><span style="background:#e0517a">N</span><span style="background:#3b82f6">J</span><span style="background:#f59e0b">Y</span><span style="background:#8b5cf6">+9</span></div></div>
+  <div class="fx"><i>fx</i><span id="fxv">Lleva</span></div>
+  <table><tr><th></th><th>A</th><th>B</th></tr>
+    <tr><td class="n">1</td><td class="h nm">Nombre</td><td class="h">Lleva 🎁</td></tr>
+    <tbody id="rows"></tbody></table>
+  <div id="sum"></div>
+</div>
+<div id="cmt"></div>
+<div id="dim"></div>
+<div id="big"></div>
+<div id="sol"><div class="h"><small>LA INVITACIÓN TRAE LA LISTA</small><b>Elige qué llevas 🎄</b></div>
+  <div class="it">🍖 El pernil <em class="full">Tía Nora ✓</em></div>
+  <div class="it">🥗 Ensalada <em class="full">Jair ✓</em></div>
+  <div class="it">🥤 Gaseosa <em class="full">1 de 1 · lleno</em></div>
+  <div class="it">🍮 Natilla y buñuelos <em>libre</em></div>
+  <div class="go">Escoger lo mío y confirmar ✅</div></div>
+<div class="series" id="ser"><span>😂 Cosas que pasan en toda fiesta · parte 10</span></div>
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = ['Tía Nora','Primo Jair','Yuli','Abuela Chela','Tío Rafa','Kevin','Mayra','Wilmer','La comadre'];
+const COLS = ['#e0517a','#3b82f6','#f59e0b','#10b981','#8b5cf6','#ef4444','#0ea5e9','#a16207','#db2777','#1f7a4d'];
+const rows = $('rows');
+NAMES.forEach((n, i) => { rows.innerHTML += `<tr><td class="n">${i + 2}</td><td class="nm">${n}</td><td class="v" id="v${i}"></td></tr>`; });
+const tally = {};
+function drawSum(popKey){ const s = $('sum'); s.innerHTML = '';
+  const order = [['🥤 Gaseosa','g'],['🧊 Hielo','h'],['🍖 Pernil','p'],['🥗 Ensalada','e']];
+  order.forEach(([lbl, k]) => { const n = tally[k] || 0; const sp = document.createElement('span'); sp.textContent = `${lbl}: ${n}`;
+    if (k === 'p' && n === 0) sp.classList.add('bad'); if (k === 'g' && n >= 3) sp.classList.add('warn'); if (k === popKey) sp.classList.add('pop'); s.appendChild(sp); });
+  if (popKey) setTimeout(() => s.querySelectorAll('.pop').forEach(x => x.classList.remove('pop')), 300); }
+drawSum();
+// escribe en la celda i el texto t (key = categoría para el conteo)
+window.put = (i, t, key, ms = 520) => { const c = $('v' + i); c.innerHTML = `<div class="cur" style="--c:${COLS[i]}" data-n="${NAMES[i]}"></div><span></span><i class="caret"></i>`;
+  const sp = c.querySelector('span'); let k = 0; $('fxv').textContent = '';
+  const step = () => { k++; sp.textContent = t.slice(0, k); $('fxv').textContent = t.slice(0, k); if (k < t.length) setTimeout(step, ms / t.length); else {
+      c.querySelector('.caret').remove(); setTimeout(() => { const cu = c.querySelector('.cur'); cu && cu.remove(); }, 450);
+      if (key) { tally[key] = (tally[key] || 0) + 1; if (key === 'g' && tally.g >= 2) document.querySelectorAll('td.v').forEach(x => { if (/aseosa/.test(x.textContent)) x.classList.add('dup'); }); drawSum(key); } } };
+  step(); };
+window.cmt = (who, t, i) => { const c = $('cmt'); if (!t) return c.classList.remove('on'); c.style.setProperty('--c', COLS[i] || '#1f7a4d'); c.innerHTML = `<b>💬 ${who}</b>${t}`; c.classList.add('on'); };
+window.need = () => { document.querySelector('#sum .bad').textContent = '🍖 Pernil: 0 😰'; document.querySelector('#sum .bad').classList.add('pop'); };
+window.big = t => { const b = $('big'); if (!t) { b.classList.remove('on'); $('dim').classList.remove('on'); return; } b.innerHTML = t; b.classList.add('on'); $('dim').classList.add('on'); };
+window.sol = () => { $('sol').classList.add('on'); $('ser').style.opacity = 0; $('dim').classList.add('on'); $('cmt').classList.remove('on'); };
+</script>
+</body>
+</html>

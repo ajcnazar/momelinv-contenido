@@ -301,6 +301,56 @@ CARRUSELES.update({
 })
 
 
+def luz(color, kick, title, items):
+    lis = "".join(f"<li>{x}</li>" for x in items)
+    return f"""<div style="display:flex;align-items:center;gap:34px;margin-bottom:26px"><div style="flex:none;width:150px;height:150px;border-radius:50%;background:{color};
+box-shadow:0 0 0 14px #5B463F,0 0 60px {color}"></div><div><div class=kick style="margin-bottom:10px">{kick}</div><h2 style="margin:0">{title}</h2></div></div>
+<ul class=list>{lis}</ul>"""
+
+
+def fechas(rows, nota=None):
+    h = "".join(f'<div><b>{d}</b><span>{n}</span><i>{t}</i></div>' for d, n, t in rows)
+    extra = f'<div class=sol style="margin-top:26px"><b>OJO</b>{nota}</div>' if nota else ""
+    return f"""<div class=fch>{h}</div>{extra}
+<style>.fch div{{display:flex;align-items:baseline;gap:22px;background:#fff;border:2px solid #E8D6C4;border-radius:22px;padding:20px 28px;margin:14px 0}}
+.fch b{{flex:none;width:300px;font:600 50px/1 'Cormorant Garamond';color:#5B463F}}.fch span{{font:400 32px Jost;flex:1}}
+.fch i{{font:600 22px Jost;font-style:normal;letter-spacing:.12em;color:#C9A36B;text-transform:uppercase}}</style>"""
+
+
+CARRUSELES.update({
+    "semaforo-invitados": [
+        """<div class=kick>Bodas · Cumpleaños · Grados · Fin de año</div><h1>El <em>semáforo</em><br>de tu lista de<br>invitados 🚦</h1>
+<p class=sub>Para que la lista no se te salga de las manos<br>(ni del presupuesto)</p><div><span class=pill>Guárdalo 📌</span></div>""",
+        step("Paso 1", "Escribe a <em>todos</em>, sin filtro", "Familia, amigos, trabajo, vecinos, “los que me invitaron”. Todos en una sola lista. El filtro viene después… con colores."),
+        luz("#7DBF6B", "Verde", "Van <em>sí o sí</em>", ["Familia cercana (la que te llama sin motivo)", "Los amigos que ves seguido", "Los que te invitaron a su fiesta este año", "Padrinos y quienes te ayudan a organizar"]),
+        luz("#E9C45A", "Amarillo", "Depende del <em>espacio</em>", ["Compañeros de trabajo o de estudio", "Primos y tíos que ves una vez al año", "Amigos de hace años con los que perdiste contacto", "Hijos de los invitados (decide una sola regla)"]),
+        luz("#D9614B", "Rojo", "Mejor <em>no</em>", ["El que conociste hace dos semanas", "“Por compromiso” que no te habla en todo el año", "Los ex (sí, aunque “quedaron bien”)", "El amigo del amigo que nadie sabe quién es 👀"]),
+        step("Acompañantes", "El “+1” con <em>una regla</em>", "Solo para parejas estables o para quien no va a conocer a nadie. Y dilo en la invitación: <strong>“Pase para 1”</strong> o <strong>“Pase para 2”</strong>, con nombre. Así nadie llega con tres más.", "Clave"),
+        """<div class=kick>¿Verde o amarillo? Hazte estas 4 preguntas</div><h2>El test <em>rápido</em></h2><div class=rule></div>
+<ul class=list><li>¿Le hablé este año (más allá de un like)?</li><li>¿Lo invitaría si pagara yo su plato?</li><li>¿Me invitó a su fiesta?</li><li>¿Lo voy a extrañar si no está?</li></ul>
+<p style="margin-top:30px;font-size:34px">3 o 4 “sí” = verde 🟢 · 2 = amarillo 🟡 · 0 o 1 = rojo 🔴</p>""",
+        close_q("¿De qué color es tu primo Kevin? 🟢🟡🔴 Comenta 👇"),
+    ],
+    "puentes-2027": [
+        """<div class=kick>Colombia · calendario 2027 🇨🇴</div><h1>Puentes<br>festivos <em>2027</em><br>para tu evento</h1>
+<p class=sub>11 puentes + Semana Santa.<br>Guárdalo antes de escoger fecha 📌</p><div><span class=pill>Desliza →</span></div>""",
+        step("Antes de escoger fecha", "¿Puente: <em>sí o no</em>?", "<strong>Sí</strong> si tienes invitados que viajan: tienen un día extra para llegar y volver. <strong>No</strong> si casi todos son de tu ciudad: muchos se van de paseo y los lugares suben de precio."),
+        """<div class=kick>Enero a marzo</div><h2 style="margin-bottom:10px">Primeros <em>puentes</em></h2>""" + fechas([
+            ("1 – 3 ene", "Año Nuevo", "Puente"), ("9 – 11 ene", "Reyes Magos", "Puente"), ("20 – 22 mar", "San José", "Puente"), ("25 – 28 mar", "Semana Santa", "Jue y vie")],
+            "Carnaval de Barranquilla: sábado 6 a martes 9 de febrero. No es festivo nacional, pero en Barranquilla esa semana nadie va a tu fiesta 😅💃"),
+        """<div class=kick>Mayo y junio</div><h2 style="margin-bottom:10px">Temporada de <em>puentes seguidos</em></h2>""" + fechas([
+            ("1 may", "Día del Trabajo", "Sábado"), ("8 – 10 may", "Ascensión", "Puente"), ("29 – 31 may", "Corpus Christi", "Puente"), ("5 – 7 jun", "Sagrado Corazón", "Puente")],
+            "Tres puentes en cinco semanas: si tu boda es en mayo o junio, separa el lugar ya."),
+        """<div class=kick>Julio y agosto</div><h2 style="margin-bottom:10px">Mitad de <em>año</em></h2>""" + fechas([
+            ("3 – 5 jul", "San Pedro y San Pablo", "Puente"), ("20 jul", "Independencia", "Martes"), ("7 ago", "Batalla de Boyacá", "Sábado"), ("14 – 16 ago", "La Asunción", "Puente")]),
+        """<div class=kick>Octubre a diciembre</div><h2 style="margin-bottom:10px">Cierre del <em>año</em></h2>""" + fechas([
+            ("16 – 18 oct", "Día de la Raza", "Puente"), ("30 oct – 1 nov", "Todos los Santos", "Puente"), ("13 – 15 nov", "Indep. de Cartagena", "Puente"), ("8 dic", "La Inmaculada", "Miércoles"), ("25 dic", "Navidad", "Sábado")]),
+        step("Tip", "El sábado de puente es <em>oro</em>", "Nadie madruga el domingo ni el lunes: ideal para bodas y fiestas grandes. Por eso se reserva primero. Si escoges uno, manda el <strong>save the date</strong> con 6 a 8 meses.", "Bodas 2027"),
+        close_q("¿Qué mes escogerías para tu evento? Comenta 👇"),
+    ],
+})
+
+
 def render(name, outdir):
     slides = CARRUSELES[name]
     os.makedirs(outdir, exist_ok=True)

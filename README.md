@@ -21,14 +21,18 @@ Los archivos de `reels/` y `carruseles/` se publican en Instagram desde su enlac
   - `cine-50/` — cumpleaños de 50 como estreno de cine: telón, conteo 3-2-1, boleto que gira en 3D, letrero de neón, elegir butacas.
   - `calendario-boda-2027/` — boda 2027 como taco de calendario de pared: los días vuelan hasta la fecha, se arrancan hojas, señal de carretera, círculo de marcador para confirmar.
   - `nochebuena-recetario/` — cena de Nochebuena como recetario de la abuela: mantel que se quita, libro que pasa páginas, temporizador de horno, frasco con la dirección, sticker de lo que llevas.
-- `tools/escenas/` — escenarios para reels de humor (chat de la tía, lista de mamá, notificaciones del grupo, expectativa vs realidad, llamada de la vecina, plano de mesas, rastreo “ya voy llegando”, encuestas ella vs él, marcador confirmados vs llegaron, calculadora del presupuesto, cámara de la portería). Serie "Cosas que pasan en toda fiesta · parte N".
+  - `tarot-30/` — cumpleaños de 30 como lectura de tarot: barajar, elegir cartas del abanico, luna con números romanos, constelación hasta el lugar, llevar la carta al círculo de velas.
+  - `mapa-tesoro/` — cumpleaños infantil como mapa del tesoro: botella con mensaje, mapa de isla en isla, barco que cuenta los días, cavar en la X, izar la bandera.
+- `tools/escenas/` — escenarios para reels de humor (chat de la tía, lista de mamá, notificaciones del grupo, expectativa vs realidad, llamada de la vecina, plano de mesas, rastreo “ya voy llegando”, encuestas ella vs él, marcador confirmados vs llegaron, calculadora del presupuesto, cámara de la portería, hoja “quién lleva qué”, galería de fotos, votación del 31). Serie "Cosas que pasan en toda fiesta · parte N".
 - `tools/` — scripts de grabación:
   - `record4.py <boda|novena|cumple>`: graba las invitaciones de `invitaciones/` (DPR=2 OUT_W=720 OUT_H=1280).
   - `record5.py <tia|mama|periodico|grado>`: graba las invitaciones nuevas y las escenas de humor (grado se acelera x2).
   - `record7.py <grupo|versus|vecina>`: serie de humor partes 1-3 (escenas nuevas).
   - `record8.py <mesas|llegando|novios|raspa|vinilo>`: serie de humor partes 4-6 + reels de raspa-fin-de-ano y vinilo-boda.
   - `record9.py <marcador|calculadora|camara|menu|raspa2>`: serie de humor partes 7-9 + reels de menu-empresa y raspa v2.
-  - `navidad_music.py <salida.wav> [seg]`: música navideña original sintetizada.
+  - `record10.py <hoja|galeria|votacion|nochebuena|calendario|tarot|tesoro>`: serie de humor partes 10-12 + reels de nochebuena, calendario-boda-2027, tarot-30 y mapa-tesoro. `FAKE_NOW=<fecha ISO>` adelanta el reloj de la página para que la cuenta regresiva muestre lo del día de publicación.
+  - `navidad_music.py <salida.wav> [seg] [variante]`: música navideña original sintetizada (cada variante suena distinta).
+  - `reels/pendientes/`: reels ya listos que aún no se han publicado (se publican la semana siguiente y se mueven a `reels/AAAA-MM-DD-tema.mp4`).
   - `record.py` / `record2.py`: graban una invitación web en vertical con Playwright (Chrome headless),
     con textos en pantalla y registro de eventos (toques, sello, textos) para sincronizar efectos.
     Variables: `DPR=2 OUT_W=720 OUT_H=1280 TAG=<nombre>`; Chrome con `--force-device-scale-factor`.

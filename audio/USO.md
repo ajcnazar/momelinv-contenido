@@ -3,7 +3,7 @@
 Regla (pedida por Alberto): **cada reel lleva un sonido distinto**. No repetir la misma pista (estilo + semilla) ni usar el mismo estilo dos reels seguidos; alternar también el juego de efectos (`SFX=` en mix.py: magia, burbujas, despegue, suave, retro, papel, notif, llamada).
 Generar pistas nuevas con `tools/pista.sh <estilo> <semilla> <segundos> <salida.wav>`.
 Estilos de tools/musica.py: tropical (cumbia), lofi, dembow, infantil (ukelele), synthwave, romantico (guitarra), house, chiptune (8 bits).
-Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel, notif, llamada, raspa, vinilo, estadio (pito de árbitro), caja (teclas + caja registradora). Navideña: tools/navidad_music.py.
+Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel, notif, llamada, raspa, vinilo, estadio (pito de árbitro), caja (teclas + caja registradora), teclado (teclas + campanita), camara (obturador), concurso (chicharra + timbre de acierto). Navideña: `tools/navidad_music.py <salida> [seg] [variante]` (la variante transpone, cambia tempo y orden de frases: usar un número nuevo cada vez; la 0 ya se usó el 20 nov).
 
 | Reel | Música | Efectos |
 |---|---|---|
@@ -37,5 +37,12 @@ Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel, not
 | 2026-12-17-presupuesto-calculadora (humor parte 8) | musica.py chiptune semilla 62 | caja (nuevo: teclas + caja registradora) |
 | 2026-12-18-raspa-fin-de-ano-v2 (reemplaza 2026-12-08, que Instagram no distribuyó: 0 vistas) | musica.py synthwave semilla 63 | raspa |
 | 2026-12-20-tio-madrugador (humor parte 9) | musica.py tropical semilla 64 | suave |
+| 2026-12-21-nochebuena-recetario | navidad_music.py variante 5 | papel |
+| 2026-12-22-quien-lleva-que (humor parte 10) | musica.py dembow semilla 71 | teclado (nuevo) |
+| 2026-12-23-calendario-boda-2027 | musica.py romantico semilla 72 | despegue |
+| 2026-12-25-desconocido-fotos (humor parte 11) | musica.py house semilla 75 | camara (nuevo: obturador) |
+| 2026-12-27-donde-es-el-31 (humor parte 12) | musica.py synthwave semilla 77 | concurso (nuevo: chicharra + timbre) |
+| pendientes/tarot-30 (para la semana del 28 dic) | musica.py lofi semilla 81 | suave |
+| pendientes/mapa-tesoro (para la semana del 28 dic) | musica.py infantil semilla 82 | burbujas |
 
 Ya muy usadas (evitar por ahora): vals.mp3, pop.mp3, juego de efectos "magia".

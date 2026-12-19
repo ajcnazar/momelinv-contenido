@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Tomás cumple 6 · La isla del tesoro</title>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Gaegu:wght@400;700&family=Alegreya+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#f1dfb6;--p2:#e4c993;--ink:#4a2f1b;--sea:#2bb3b1;--sea2:#17807f;--red:#d9443b;--sand:#e9c77b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--sea2);font-family:'Alegreya Sans',sans-serif;color:var(--ink)}
+/* intro: botella */
+#intro{position:fixed;inset:0;z-index:20;background:linear-gradient(#7fd6e0 0 46%,#2bb3b1 46%,#17807f);transition:opacity .6s}
+#intro.off{opacity:0;pointer-events:none}
+#intro h3{position:absolute;left:0;right:0;top:118px;text-align:center;font:400 30px 'Pirata One';color:#fff;text-shadow:0 3px 0 var(--sea2)}
+#intro p{position:absolute;left:0;right:0;top:158px;text-align:center;font:700 20px Gaegu;color:#fff}
+.wave{position:absolute;left:-20%;right:-20%;height:30px;background:radial-gradient(circle at 20px -6px,transparent 18px,rgba(255,255,255,.35) 19px,rgba(255,255,255,.35) 22px,transparent 23px) 0 0/40px 30px;animation:wv 3s linear infinite}
+@keyframes wv{to{transform:translateX(40px)}}
+#bottle{position:absolute;left:50%;top:268px;width:200px;height:110px;margin-left:-100px;animation:bob 2.4s ease-in-out infinite;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-5deg)}}
+#bottle .gl{position:absolute;left:0;top:22px;width:150px;height:66px;border-radius:30px 40px 40px 30px;background:linear-gradient(rgba(190,255,230,.55),rgba(90,190,160,.45));border:3px solid rgba(255,255,255,.7)}
+#bottle .nk{position:absolute;left:146px;top:40px;width:36px;height:30px;background:rgba(170,240,210,.55);border:3px solid rgba(255,255,255,.7);border-left:0;border-radius:0 6px 6px 0}
+#cork{position:absolute;left:178px;top:42px;width:22px;height:26px;background:#b07a48;border-radius:4px;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+#bottle.pop #cork{transform:translate(70px,-160px) rotate(260deg);opacity:0}
+#bottle .roll{position:absolute;left:24px;top:36px;width:110px;height:38px;background:var(--p);border-radius:6px;box-shadow:inset 0 0 0 2px var(--p2)}
+#bottle .roll:after{content:"";position:absolute;left:44px;top:0;bottom:0;width:10px;background:var(--red)}
+#tap{position:absolute;left:0;right:0;top:420px;text-align:center;font:700 19px Gaegu;color:#fff;animation:pl 1.5s ease-in-out infinite}
+@keyframes pl{50%{opacity:.35}}
+/* pergamino que se desenrolla */
+#scroll{position:fixed;left:14px;right:14px;top:108px;bottom:22px;z-index:19;pointer-events:none}
+#scroll .rod{position:absolute;top:-6px;bottom:-6px;width:16px;border-radius:8px;background:linear-gradient(90deg,#7b4a26,#c28b55,#7b4a26);left:50%;margin-left:-8px;transition:transform .9s cubic-bezier(.5,0,.3,1)}
+#scroll.op .l{transform:translateX(-158px)}
+#scroll.op .r{transform:translateX(158px)}
+#scroll.op{transition:opacity .4s .9s}
+#scroll.done{opacity:0}
+/* mapa */
+#view{position:fixed;left:14px;right:14px;top:108px;bottom:22px;overflow:hidden;border-radius:6px;clip-path:inset(0 50% 0 50%);transition:clip-path .9s cubic-bezier(.5,0,.3,1);touch-action:none}
+#view.op{clip-path:inset(0 0 0 0)}
+#map{position:absolute;left:0;top:0;width:820px;height:1080px;transition:transform 1.1s cubic-bezier(.55,0,.25,1);
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.25),transparent 40%),
+  repeating-radial-gradient(circle at 70% 60%,transparent 0 22px,rgba(43,179,177,.10) 22px 24px),linear-gradient(var(--p),var(--p2))}
+#map:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.isl{position:absolute;border-radius:48% 52% 45% 55%/55% 45% 55% 45%;background:radial-gradient(circle at 50% 45%,#9ccf6a 0 42%,var(--sand) 43% 62%,transparent 63%);}
+.isl:before{content:"";position:absolute;inset:-14px;border-radius:inherit;border:3px dashed rgba(43,179,177,.55)}
+.lbl{position:absolute;font:400 22px 'Pirata One';color:var(--ink);white-space:nowrap;transform:translateX(-50%)}
+#path{position:absolute;left:0;top:0;pointer-events:none}
+#path path{fill:none;stroke:var(--red);stroke-width:4;stroke-dasharray:10 9;stroke-linecap:round}
+#mask path{stroke:#fff;stroke-width:9;fill:none;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.1s cubic-bezier(.55,0,.25,1)}
+.note{position:absolute;width:236px;background:#fff8e6;border:2px solid var(--ink);border-radius:4px 14px 6px 12px;padding:12px 14px;box-shadow:5px 6px 0 rgba(74,47,27,.25);transform:rotate(-2deg)}
+.note h4{font:400 24px 'Pirata One';line-height:1}
+.note p{font:700 18px/1.15 Gaegu;margin-top:4px}
+.note .big{font:400 44px/1 'Pirata One';color:var(--red)}
+.deco{position:absolute;font-size:30px}
+/* barco y cuenta */
+#lane{position:absolute;left:400px;top:330px;width:300px;height:70px}
+#lane:before{content:"";position:absolute;left:0;right:0;top:44px;border-top:3px dotted var(--sea2)}
+#ship{position:absolute;top:0;font-size:40px;transition:left 1.4s ease-out;left:0;transform:scaleX(-1)}
+#lane b{position:absolute;top:52px;font:700 15px Gaegu}
+.plank{display:inline-block;background:#a46b3b;color:#fff3d6;font:700 20px Gaegu;padding:4px 10px;border-radius:4px;margin:4px 3px 0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+/* la X */
+#xs{position:absolute;left:230px;top:650px;width:90px;height:90px;cursor:pointer}
+#xs .x{position:absolute;inset:0;font:400 86px/90px 'Pirata One';color:var(--red);text-align:center;transition:opacity .3s,transform .2s}
+#xs.d1 .x{transform:scale(.85) rotate(8deg)}#xs.d2 .x{transform:scale(.65) rotate(-6deg);opacity:.6}
+#hole{position:absolute;left:5px;top:22px;width:80px;height:50px;border-radius:50%;background:radial-gradient(#5a3a1d,#7b5530 60%,transparent 62%);transform:scale(0);transition:transform .3s}
+#xs.d1 #hole{transform:scale(.5)}#xs.d2 #hole{transform:scale(.8)}#xs.d3 #hole{transform:scale(1)}
+#chest{position:absolute;left:18px;top:4px;font-size:52px;opacity:0;transform:translateY(30px);transition:all .5s cubic-bezier(.3,1.6,.5,1)}
+#xs.d3 #chest{opacity:1;transform:none}
+#xs.d3 .x{opacity:0}
+.sandp{position:absolute;width:7px;height:7px;border-radius:50%;background:#c79a52;pointer-events:none;animation:sp .6s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+#addr{opacity:0;transform:translateY(10px);transition:all .4s .3s}
+#addr.on{opacity:1;transform:rotate(1.5deg)}
+#addr a{display:inline-block;margin-top:6px;font:400 20px 'Pirata One';color:#fff;background:var(--red);padding:3px 12px;border-radius:6px;text-decoration:none}
+/* mástil */
+#mast{position:absolute;left:560px;top:596px;width:60px;height:250px}
+#pole{position:absolute;left:26px;top:0;bottom:0;width:8px;background:linear-gradient(90deg,#6d4322,#a46b3b);border-radius:4px}
+#flag{position:absolute;left:34px;top:196px;width:84px;height:54px;background:#1f1f1f;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,86% 50%,100% 100%,0 100%);transition:top .25s;touch-action:none;cursor:grab}
+#mast.up #flag{animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{to{clip-path:polygon(0 0,100% 6%,90% 50%,100% 94%,0 100%)}}
+#crew{display:flex;gap:6px;margin-top:6px}
+#crew button{flex:1;border:2px solid var(--ink);background:#fff;border-radius:10px;font:700 15px Gaegu;padding:4px 2px;color:var(--ink)}
+#crew button span{display:block;font-size:24px}
+#crew button.sel{background:var(--sea);color:#fff}
+#cnote p.small{font:700 15px Gaegu;opacity:.8}
+#yay{font:400 21px/1.05 'Pirata One';color:var(--red)}
+/* navegación */
+#nav{position:fixed;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:8px;z-index:6;opacity:0;transition:opacity .4s .8s}
+#view.op~#nav{opacity:1}
+#nav button{border:0;background:var(--ink);color:var(--p);font:400 20px 'Pirata One';padding:9px 18px;border-radius:30px;box-shadow:0 4px 0 #2b1a0e}
+#dots{position:fixed;left:0;right:0;top:118px;display:flex;justify-content:center;gap:6px;z-index:6}
+#dots i{width:9px;height:9px;border-radius:50%;background:rgba(74,47,27,.3)}
+#dots i.on{background:var(--red)}
+</style>
+</head>
+<body>
+<div id="view"><div id="map">
+  <svg id="path" width="820" height="1080"><defs><mask id="mask" maskUnits="userSpaceOnUse"><path id="mp" d="M150 230 C 260 300, 380 250, 520 300 S 560 470, 420 560 S 230 620, 275 700 S 470 760, 590 800"/></mask></defs>
+    <path d="M150 230 C 260 300, 380 250, 520 300 S 560 470, 420 560 S 230 620, 275 700 S 470 760, 590 800" mask="url(#mask)"/></svg>
+  <div class="isl" style="left:70px;top:140px;width:170px;height:150px"></div><div class="deco" style="left:120px;top:160px">🌴🎂</div>
+  <div class="note" style="left:30px;top:310px"><h4>Isla del Cumpleaños</h4><p>¡Ahoy, grumete! El capitán</p><div class="big">Tomás cumple 6</div><p>sábado 30 de enero · 3:00 p.m.<br>disfraz pirata (opcional, pero se nota 🏴‍☠️)</p></div>
+  <div class="deco" style="left:640px;top:130px;font-size:46px">🐙</div><div class="deco" style="left:330px;top:440px;font-size:36px">🦈</div>
+  <div class="isl" style="left:600px;top:250px;width:120px;height:100px"></div><div class="lbl" style="left:660px;top:228px">Fiesta</div>
+  <div id="lane"><div id="ship">⛵</div><b style="left:-8px">hoy</b><b style="right:-6px">🎉</b></div>
+  <div class="note" style="left:420px;top:420px;width:250px"><h4>Bahía del Barco</h4><p>El barco llega a la fiesta en…</p><div><span class="plank" id="cd">00 días</span><span class="plank" id="ch">00 h</span><span class="plank" id="cm">00 min</span></div></div>
+  <div class="isl" style="left:180px;top:610px;width:190px;height:170px"></div><div class="lbl" style="left:275px;top:590px">La X</div>
+  <div id="xs"><div id="hole"></div><div class="x">X</div><div id="chest">🧰</div></div>
+  <div class="note" id="addr" style="left:40px;top:790px;width:250px"><h4>¡Tesoro encontrado!</h4><p>Salón Los Corales · Calle 00 #00-00, Barranquilla</p><a id="maps" href="https://maps.google.com/?q=Barranquilla" target="_blank">Ir al tesoro ↗</a></div>
+  <div class="note" id="xhint" style="left:40px;top:800px;width:200px;transform:rotate(1deg)"><p>Toca la X 3 veces para cavar ⛏️</p></div>
+  <div id="mast"><div id="pole"></div><div id="flag">☠️</div></div>
+  <div class="note" id="cnote" style="left:520px;top:852px;width:270px;transform:rotate(-1deg)"><h4>Únete a la tripulación</h4><div id="yay"></div><div id="crew"><button data-c="loro"><span>🦜</span>Loro</button><button data-c="parche"><span>🏴‍☠️</span>Parche</button><button data-c="garfio"><span>🪝</span>Garfio</button></div>
+    <p class="small">…y sube la bandera ⬆️</p></div>
+  <div class="deco" style="left:690px;top:640px;font-size:40px">🦜</div><div class="deco" style="left:80px;top:920px;font-size:30px">🐚 🦀</div>
+</div></div>
+<div id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+<div id="nav"><button id="next">Siguiente isla ⛵</button></div>
+<div id="scroll"><div class="rod l"></div><div class="rod r"></div></div>
+<div id="intro"><h3>¡Llegó un mensaje!</h3><p>en una botella… 🌊</p>
+  <div class="wave" style="top:46%"></div><div class="wave" style="top:58%;animation-duration:4s"></div><div class="wave" style="top:72%;animation-duration:5s"></div>
+  <div id="bottle"><div class="gl"></div><div class="roll"></div><div class="nk"></div><div id="cork"></div></div><div id="tap">toca la botella</div></div>
+<script>
+const EVENT = new Date('2027-01-30T15:00:00-05:00');
+const $ = id => document.getElementById(id);
+const p2 = n => String(n).padStart(2, '0');
+// paradas de la cámara (x,y del mapa en el centro de la vista) y largo del camino dibujado
+const STOPS = [[150, 330, .0], [545, 400, .33], [210, 740, .7], [640, 900, 1]];
+let st = 0;
+const view = $('view');
+function go(i){ st = i; const W = view.clientWidth, H = view.clientHeight; const [x, y, k] = STOPS[i];
+  const tx = Math.min(0, Math.max(W - 820, W / 2 - x)), ty = Math.min(0, Math.max(H - 1080, H / 2 - y));
+  $('map').style.transform = `translate(${tx}px,${ty}px)`; $('mp').style.strokeDashoffset = 1400 * (1 - k);
+  document.querySelectorAll('#dots i').forEach((d, j) => d.classList.toggle('on', j === i));
+  $('next').textContent = i === 3 ? 'Volver al inicio 🏝️' : 'Siguiente isla ⛵';
+  if (i === 1) setTimeout(sail, 700); }
+window.go = go;
+window.next = () => go((st + 1) % 4);
+$('next').onclick = next;
+window.openBottle = () => { $('bottle').classList.add('pop'); setTimeout(() => { $('intro').classList.add('off'); view.classList.add('op'); $('scroll').classList.add('op');
+  setTimeout(() => $('scroll').classList.add('done'), 1000); go(0); }, 650); };
+$('bottle').onclick = openBottle;
+// barco: avanza según lo que falta (60 días = salida)
+function sail(){ const d = Math.max(0, (EVENT - new Date()) / 864e5); $('ship').style.left = (Math.max(0, Math.min(1, 1 - d / 60)) * 250) + 'px'; }
+function tick(){ const ms = Math.max(0, EVENT - new Date()); $('cd').textContent = Math.floor(ms / 864e5) + ' días'; $('ch').textContent = p2(Math.floor(ms / 36e5) % 24) + ' h'; $('cm').textContent = p2(Math.floor(ms / 6e4) % 60) + ' min'; }
+tick(); setInterval(tick, 1000);
+// cavar en la X
+let dug = 0;
+window.dig = () => { if (dug >= 3) return; dug++; const xs = $('xs'); xs.className = 'd' + dug;
+  for (let i = 0; i < 10; i++) { const s = document.createElement('i'); s.className = 'sandp'; s.style.left = '42px'; s.style.top = '44px';
+    s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); s.style.setProperty('--dy', (-Math.random() * 70 - 10) + 'px'); xs.appendChild(s); setTimeout(() => s.remove(), 650); }
+  if (dug === 3) { $('xhint').style.display = 'none'; $('addr').classList.add('on'); } };
+$('xs').onclick = dig;
+// tripulación + izar la bandera
+let crew = null;
+window.pickCrew = c => { crew = c; document.querySelectorAll('#crew button').forEach(b => b.classList.toggle('sel', b.dataset.c === c)); };
+document.querySelectorAll('#crew button').forEach(b => b.onclick = () => pickCrew(b.dataset.c));
+const flag = $('flag'); const TOP0 = 196;
+function raised(){ $('mast').classList.add('up'); $('yay').textContent = '¡Bandera izada! Nuevo grumete a bordo 🏴‍☠️';
+  if (!window.__demo) window.open('https://wa.me/573000000000?text=' + encodeURIComponent(`¡Me uno a la tripulación de Tomás! 🏴‍☠️ Voy de ${crew || 'pirata'}`), '_blank'); }
+window.hoist = (ms = 1000) => new Promise(res => { const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / ms); flag.style.top = (TOP0 * (1 - k * k * (3 - 2 * k))) + 'px';
+  if (k < 1) requestAnimationFrame(f); else { raised(); res(); } }; requestAnimationFrame(f); });
+let y0 = null;
+flag.onpointerdown = e => { y0 = e.clientY; flag.setPointerCapture(e.pointerId); flag.style.transition = 'none'; };
+flag.onpointermove = e => { if (y0 == null) return; flag.style.top = Math.max(0, Math.min(TOP0, TOP0 + (e.clientY - y0))) + 'px'; };
+flag.onpointerup = () => { y0 = null; flag.style.transition = ''; if (parseFloat(flag.style.top) < 40) { flag.style.top = '0px'; raised(); } else flag.style.top = TOP0 + 'px'; };
+// arrastrar el mapa con el dedo
+let pan = null;
+view.addEventListener('pointerdown', e => { if (e.target.closest('button,a,#xs,#flag')) return; const m = new DOMMatrix(getComputedStyle($('map')).transform); pan = [e.clientX, e.clientY, m.e, m.f]; $('map').style.transition = 'none'; });
+view.addEventListener('pointermove', e => { if (!pan) return; const W = view.clientWidth, H = view.clientHeight;
+  const tx = Math.min(0, Math.max(W - 820, pan[2] + e.clientX - pan[0])), ty = Math.min(0, Math.max(H - 1080, pan[3] + e.clientY - pan[1])); $('map').style.transform = `translate(${tx}px,${ty}px)`; });
+addEventListener('pointerup', () => { if (pan) { pan = null; $('map').style.transition = ''; } });
+</script>
+</body>
+</html>
