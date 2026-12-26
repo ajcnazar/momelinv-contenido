@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escena: lista de agüeros del 31 contra el reloj</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@600;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Nunito,sans-serif;background:#0b1530;color:#fff}
+#sky{position:fixed;inset:0;background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 40%,#ffe9a8,transparent),radial-gradient(1px 1px at 40% 8%,#fff,transparent),linear-gradient(#0b1530,#1b2459 60%,#2a1d4f)}
+#clock{position:absolute;left:14px;right:14px;top:118px;height:74px;border-radius:16px;background:#060b1c;border:2px solid #263266;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(255,200,60,.15) inset}
+#clock small{font:900 9px Nunito;letter-spacing:.3em;color:#ffcf4d}
+#clock b{font:900 36px Orbitron;color:#ffcf4d;text-shadow:0 0 14px rgba(255,190,40,.7);letter-spacing:.04em}
+#clock.red b{color:#ff5a5a;text-shadow:0 0 14px rgba(255,60,60,.8)}
+#list{position:absolute;left:14px;right:14px;top:204px;background:#fff8d8;color:#2b2140;border-radius:14px;padding:10px 12px 6px;box-shadow:0 10px 26px rgba(0,0,0,.45);background-image:repeating-linear-gradient(transparent 0 33px,#e7d9a5 33px 34px)}
+#list h3{font:700 19px Kalam;color:#c2410c;margin-bottom:2px}
+.it{display:flex;gap:9px;align-items:flex-start;min-height:34px;padding:5px 0;font:800 14px/1.2 Nunito;transition:opacity .3s}
+.it .bx{flex:none;width:20px;height:20px;border:2.5px solid #2b2140;border-radius:5px;margin-top:1px;position:relative}
+.it.ok .bx:after{content:"✓";position:absolute;left:1px;top:-8px;font:900 22px Nunito;color:#16a34a}
+.it.ko .bx:after{content:"✗";position:absolute;left:2px;top:-8px;font:900 22px Nunito;color:#dc2626}
+.it em{display:block;font:700 15px/1.15 Kalam;color:#7c3aed;font-style:normal;margin-top:1px;animation:pp .35s cubic-bezier(.3,1.6,.5,1)}
+.it.ko em{color:#dc2626}
+@keyframes pp{from{transform:scale(.5);opacity:0}}
+#fw{position:absolute;inset:0;pointer-events:none;z-index:6}
+.sp{position:absolute;width:6px;height:6px;border-radius:50%}
+#big{position:absolute;left:0;right:0;top:240px;text-align:center;font:900 27px/1.2 Nunito;color:#ffcf4d;opacity:0;transform:scale(.3);transition:all .3s cubic-bezier(.3,1.6,.5,1);z-index:9;text-shadow:0 4px 0 #7c3aed,0 8px 24px rgba(0,0,0,.7);padding:0 16px}
+#big.on{opacity:1;transform:scale(1)}
+#dim{position:absolute;inset:0;background:rgba(6,10,30,.64);opacity:0;transition:opacity .3s;z-index:7}
+#dim.on{opacity:1}
+#sol{position:absolute;left:18px;right:18px;top:150px;background:#F8F2EC;color:#5B463F;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:10;opacity:0;transform:translateY(30px) scale(.9);transition:all .5s cubic-bezier(.2,1.4,.5,1)}
+#sol.on{opacity:1;transform:none}
+#sol .h1{padding:15px;text-align:center;border-bottom:3px solid #C9A36B}
+#sol .h1 small{font:900 10px Nunito;letter-spacing:.22em;color:#C9A36B}
+#sol .h1 b{display:block;font:900 19px Nunito;margin-top:4px}
+#sol .itx{display:flex;gap:11px;padding:9px 16px;font:700 13.5px/1.3 Nunito;border-bottom:1px solid #efe4da}
+#sol .itx b{flex:none;width:24px}
+#sol .go{margin:12px 16px 16px;text-align:center;background:#5B463F;color:#fff;font:900 14px Nunito;padding:10px;border-radius:12px}
+.series{position:absolute;left:0;right:0;bottom:14px;text-align:center;z-index:5}
+.series span{background:#ffcf4d;color:#2b2140;font:900 11px Nunito;padding:6px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="clock"><small>31 DE DICIEMBRE · FALTAN</small><b id="t">00:05:00</b></div>
+<div id="list"><h3>Agüeros del 31 ✨</h3><div id="items"></div></div>
+<div id="fw"></div>
+<div id="dim"></div>
+<div id="big"></div>
+<div id="sol"><div class="h1"><small>PROPÓSITO 2027</small><b>Tu próxima fiesta, sin enredos 🥂</b></div>
+  <div class="itx"><b>📅</b>Fecha y hora claras (y una cuenta regresiva)</div>
+  <div class="itx"><b>📍</b>La ruta en un toque, nadie se pierde</div>
+  <div class="itx"><b>✅</b>Confirman en la misma invitación</div>
+  <div class="go">Cumpleaños, grado, boda 2027… 💌</div></div>
+<div class="series" id="ser"><span>😂 Cosas que pasan en toda fiesta · parte 14</span></div>
+<script>
+const $ = id => document.getElementById(id);
+window.clock = s => { const m = Math.floor(s / 60), x = s % 60; $('t').textContent = `00:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`; $('clock').classList.toggle('red', s <= 60); };
+window.add = (id, e, t) => { const d = document.createElement('div'); d.className = 'it'; d.id = 'i_' + id; d.innerHTML = `<span class="bx"></span><div>${e} ${t}</div>`; $('items').appendChild(d); };
+window.mark = (id, ok, note) => { const d = $('i_' + id); d.classList.add(ok ? 'ok' : 'ko'); if (note) d.querySelector('div').insertAdjacentHTML('beforeend', `<em>${note}</em>`); };
+window.newyear = () => { $('t').textContent = '¡2027!'; $('clock').classList.remove('red'); const fw = $('fw'); const cols = ['#ffcf4d','#ff5a8a','#7dd3fc','#a78bfa','#86efac'];
+  for (let k = 0; k < 4; k++) { const cx = 60 + Math.random() * 240, cy = 140 + Math.random() * 260;
+    for (let i = 0; i < 26; i++) { const s = document.createElement('div'); s.className = 'sp'; s.style.left = cx + 'px'; s.style.top = cy + 'px'; s.style.background = cols[(i + k) % 5];
+      const a = i / 26 * 6.283, r = 50 + Math.random() * 50; fw.appendChild(s);
+      s.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r + 30}px)`, opacity: 0 }], { duration: 1300 + k * 200, delay: k * 180, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'forwards' }); } } };
+window.big = t => { const b = $('big'); if (!t) { b.classList.remove('on'); $('dim').classList.remove('on'); return; } b.innerHTML = t; b.classList.add('on'); $('dim').classList.add('on'); };
+window.sol = () => { $('sol').classList.add('on'); $('ser').style.opacity = 0; $('dim').classList.add('on'); };
+</script>
+</body>
+</html>

@@ -42,7 +42,12 @@ Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel, not
 | 2026-12-23-calendario-boda-2027 | musica.py romantico semilla 72 | despegue |
 | 2026-12-25-desconocido-fotos (humor parte 11) | musica.py house semilla 75 | camara (nuevo: obturador) |
 | 2026-12-27-donde-es-el-31 (humor parte 12) | musica.py synthwave semilla 77 | concurso (nuevo: chicharra + timbre) |
-| pendientes/tarot-30 (para la semana del 28 dic) | musica.py lofi semilla 81 | suave |
-| pendientes/mapa-tesoro (para la semana del 28 dic) | musica.py infantil semilla 82 | burbujas |
+| 2026-12-28-buscador-invitado (humor parte 13) | musica.py house semilla 91 | teclado |
+| 2026-12-30-tarot-30 | musica.py lofi semilla 81 | suave |
+| 2026-12-31-agueros-del-31 (humor parte 14) | musica.py tropical semilla 92 | polvora (nuevo: cohete que sube y revienta) |
+| 2027-01-02-mapa-tesoro | musica.py infantil semilla 82 | burbujas |
+| 2027-01-03-enero-de-fiestas (humor parte 15) | musica.py dembow semilla 93 | caja |
+| pendientes/polaroid-aniversario (para la semana del 4 ene) | musica.py romantico semilla 101 | camara |
+| pendientes/cajita-bautizo (para la semana del 4 ene) | musica.py lofi semilla 102 | suave |
 
 Ya muy usadas (evitar por ahora): vals.mp3, pop.mp3, juego de efectos "magia".

@@ -7,6 +7,7 @@
 | 2026-12-05 | 6 (=) | 254 (28 nov–5 dic) | 0 | Grado videojuego x2: 124 · 48 % (humor parte 2 expectativa vs realidad: 123 · 46 % en 1 día) | 0 (ningún post con comentarios; tampoco participaciones en el sorteo) |
 | 2026-12-12 | 6 (=) | 147 (5–12 dic, antes 254) | 1 (toques en enlaces: 0) | Humor parte 5 “ya voy llegando”: 95 · 43 % (alcance 77) | 0 (ningún post con comentarios; sorteo sin participaciones) |
 | 2026-12-19 | 6 (=) | no disponible (sin créditos vidIQ) | no disponible | Humor parte 6 “ella vs él”: 54 · 22 % (13 dic); mejor % de la semana: parte 7 confirmados vs llegaron 10 · 58 % | 0 (ningún post con comentarios) |
+| 2026-12-26 | no disponible (vidIQ sin créditos: quedan 2, cada lectura cuesta 5; se recargan el 3 ene) | no disponible | no disponible | no disponible | 0 visibles (no se pudieron leer comentarios) |
 
 Notas 2026-11-24: el humor rinde el doble que los reels de invitaciones (154 vs 45–68 vistas; 47 % vs ~20 % visto). Nadie visita el perfil: cada post debe dar una razón para seguir (serie "parte N", sorteo).
 
@@ -30,3 +31,8 @@ Notas 2026-12-19:
 - **Instagram casi dejó de mostrar los reels desde el 16 dic**: confirmados vs llegaron 10 vistas (pero 58 % visto, el mejor %), cena de empresa 2, presupuesto (humor parte 8) 2, raspa v2 2. Antes del 14 dic el humor llegaba a 54–124. Es una caída de distribución de la cuenta, no del contenido (el % visto sigue alto cuando alguien lo ve).
 - vidIQ se quedó sin créditos (quedan 2): no se pudo leer alcance, visitas al perfil ni las métricas por post de carruseles de esta semana. Los comentarios siguen en 0 en todos los posts (no hizo falta leerlos).
 - Seguidores estancados en 6 desde el 28 nov. Ajustes de la semana 21-27 dic: (1) los 2 reels de invitaciones salen como **reels de prueba (Trial Reels)**, que Instagram muestra primero a no seguidores; (2) humor con temas de la semana exacta (quién lleva qué el 24, las fotos de la fiesta, dónde es el 31) para que se compartan en los grupos de familia; (3) el 24 se publica a las 11 a.m. (de noche nadie mira); (4) Alberto debe empujar con estados de WhatsApp, porque sin un primer empujón Instagram no los reparte.
+
+Notas 2026-12-26:
+- **Los 2 reels de prueba (Trial Reels) fallaron**: Instagram los rechazó porque la cuenta no cumple el mínimo de seguidores para reels de prueba. No se publicaron: nochebuena-recetario (21 dic, ya vencido) y calendario-boda-2027 (23 dic). Desde esta semana todos los reels salen como reels normales. El de calendario-boda-2027 sigue disponible en `reels/2026-12-23-calendario-boda-2027.mp4` para publicarlo una semana con días libres (enero: temporada de compromisos).
+- Sin créditos de vidIQ no se pudo medir alcance, visitas ni vistas por post; tampoco comentarios (cuesta 5 por post). Los créditos se renuevan el 3 ene 2027: la semana del 4 ene se vuelve a medir con datos.
+- Decisiones de la semana 28 dic-3 ene con lo que ya sabemos (humor = mejor % visto; temas del momento exacto se comparten más): 3 humores pegados a la fecha (el día de la fiesta, la noche del 31, enero lleno de fiestas), el del 31 a las 11 a.m. (de noche nadie mira), 2 reels de invitación con una interacción rápida (tarot, mapa del tesoro) y 2 carruseles para guardar (paletas 2027, frases incómodas).

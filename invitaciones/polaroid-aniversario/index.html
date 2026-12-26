@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Marta & Julio · 25 años · Bodas de plata</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Nanum+Pen+Script&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cork:#b88a5a;--kraft:#d9c3a0;--ink:#2a2622;--silver:#b9bec4;--silver2:#e6e9ec;--red:#c8432f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:'Courier Prime',monospace;color:var(--ink);background:#2a2622}
+#app{position:fixed;inset:0;background:
+ radial-gradient(circle at 20% 30%,rgba(255,255,255,.08) 0 2px,transparent 3px) 0 0/23px 19px,
+ radial-gradient(circle at 70% 60%,rgba(0,0,0,.12) 0 2px,transparent 3px) 0 0/17px 21px,
+ linear-gradient(160deg,#c49565,#a8774a)}
+/* ---------- cámara ---------- */
+#cam{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;transition:opacity .6s}
+#cam.off{opacity:0;pointer-events:none}
+#cam .t{font:400 15px 'Courier Prime';letter-spacing:.3em;color:#fff8;margin-bottom:6px}
+#cam h1{font:400 40px/1 Italiana;color:#fff;letter-spacing:.05em;text-align:center}
+#cam h1 small{display:block;font:400 30px 'Nanum Pen Script';color:var(--silver2);letter-spacing:0;margin-top:6px}
+.body{position:relative;width:230px;height:170px;margin-top:34px;background:linear-gradient(#f4f1ea,#dcd6cb);border-radius:26px 26px 18px 18px;box-shadow:0 16px 30px rgba(0,0,0,.4),inset 0 -10px 0 #c9c1b3}
+.body:before{content:"";position:absolute;left:0;right:0;top:44px;height:18px;background:repeating-linear-gradient(90deg,#e1543b 0 33px,#f2a33a 33px 66px,#f6d34b 66px 99px,#6bb36e 99px 132px,#3e8ed0 132px 165px,#2a2622 165px 230px)}
+.lens{position:absolute;left:50%;top:70px;width:82px;height:82px;margin-left:-41px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#6b7c8f 0 6px,#1c2026 7px 24px,#3a3f46 25px 30px,#15181c 31px);box-shadow:0 0 0 6px #2a2622,0 0 0 9px #8f877a}
+.flashw{position:absolute;right:18px;top:12px;width:48px;height:24px;border-radius:5px;background:linear-gradient(135deg,#fff,#cfd5db);border:2px solid #8f877a}
+#shutter{position:absolute;left:20px;top:-10px;width:40px;height:20px;border-radius:10px 10px 0 0;background:var(--red);border:none;cursor:pointer;box-shadow:0 -3px 0 #8f2a1d inset}
+#shutter:after{content:"";position:absolute;inset:-14px}
+.slot{position:absolute;left:30px;right:30px;bottom:12px;height:6px;border-radius:3px;background:#2a2622}
+#cam .hint{margin-top:30px;font:400 26px 'Nanum Pen Script';color:#fff;animation:pu 1.4s infinite}
+@keyframes pu{50%{opacity:.4}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
+#flash.on{animation:fl .6s ease-out}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+/* ---------- foto que sale y se revela ---------- */
+#dev{position:absolute;left:50%;top:50%;width:230px;margin-left:-115px;margin-top:-150px;z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
+#dev.on{opacity:1;pointer-events:auto}
+#dev .pol{transform:translateY(-120px);transition:transform 1.1s cubic-bezier(.2,.9,.3,1)}
+#dev.on .pol{transform:none}
+#dev .msg{margin-top:16px;text-align:center;font:400 28px 'Nanum Pen Script';color:#fff}
+#dev .bar{height:8px;margin:8px 30px 0;border-radius:4px;background:#0004;overflow:hidden}
+#dev .bar i{display:block;height:100%;width:0;background:var(--silver2);transition:width .2s}
+.pol{background:#fbfaf6;padding:12px 12px 48px;box-shadow:0 10px 24px rgba(0,0,0,.35);position:relative}
+.pol .img{position:relative;aspect-ratio:1/1;overflow:hidden;background:#2f2c2a}
+.pol .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 27px/1 'Nanum Pen Script';color:var(--ink)}
+.scene{position:absolute;inset:0;transition:filter 1.6s,opacity 1.6s}
+.dark .scene{filter:brightness(.1) contrast(.6) sepia(1);opacity:.4}
+.mid .scene{filter:brightness(.6) sepia(.7) blur(1.5px);opacity:.8}
+/* escenas dibujadas */
+.s-hero{background:radial-gradient(circle at 70% 25%,#ffe3a8 0 26px,transparent 27px),linear-gradient(#f6c48c,#e48a6b 55%,#6a4a5e)}
+.s-hero .c{position:absolute;bottom:18%;font-size:66px;line-height:1}
+.s-hero .c1{left:20%}.s-hero .c2{right:20%}
+.s-hero .h{position:absolute;left:50%;top:26%;transform:translateX(-50%);font-size:34px;animation:hb 1.4s infinite}
+@keyframes hb{50%{transform:translateX(-50%) scale(1.2)}}
+.s-hero .n{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:400 30px Italiana;color:#fff;letter-spacing:.2em;text-shadow:0 2px 8px #0006}
+/* ---------- tablero y cordel ---------- */
+#board{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+#board.on{opacity:1}
+#hdr{position:absolute;left:0;right:0;top:110px;text-align:center;color:#fff;text-shadow:0 2px 6px #0005}
+#hdr small{font:700 10px 'Courier Prime';letter-spacing:.35em}
+#hdr h2{font:400 34px/1 Italiana;letter-spacing:.06em;margin-top:4px}
+#hdr h2 i{font:400 30px 'Nanum Pen Script';font-style:normal;color:var(--silver2)}
+#rope{position:absolute;left:-20px;right:-20px;top:186px;height:40px;pointer-events:none}
+#strip{position:absolute;left:0;top:196px;height:280px;display:flex;gap:26px;padding:0 70px;transition:transform .7s cubic-bezier(.3,1,.4,1);touch-action:pan-y}
+.hang{position:relative;flex:none;width:200px;transform-origin:50% -10px;animation:sw 4s ease-in-out infinite}
+.hang:nth-child(2n){animation-delay:-1.3s}
+@keyframes sw{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.hang .pin{position:absolute;left:50%;top:-14px;width:16px;height:34px;margin-left:-8px;background:linear-gradient(90deg,#c8a477,#e9cfa6,#c8a477);border-radius:3px;z-index:2;box-shadow:0 2px 3px #0004}
+.hang .pin:after{content:"";position:absolute;left:3px;right:3px;top:12px;height:5px;background:#8a8f96;border-radius:2px}
+.hang .pol{padding:10px 10px 42px}
+.hang.act .pol{box-shadow:0 0 0 3px var(--silver2),0 14px 26px rgba(0,0,0,.4)}
+.lab{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 24px 'Nanum Pen Script'}
+.hang .tape{position:absolute;right:-14px;top:30px;transform:rotate(35deg);width:62px;height:18px;background:rgba(220,225,230,.75);z-index:2}
+/* contenidos de cada foto */
+.s-when{background:#f2ede4;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
+.s-when b{font:400 70px/1 Italiana}
+.s-when span{font:700 12px 'Courier Prime';letter-spacing:.25em;margin-top:4px}
+.s-when em{font:400 26px 'Nanum Pen Script';font-style:normal;color:var(--red);margin-top:6px}
+.s-cnt{background:#1d1b1a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.win{display:flex;gap:4px;padding:8px 10px;background:#0b0a0a;border:3px solid #6f6a63;border-radius:8px;box-shadow:inset 0 0 10px #000}
+.dig{width:30px;height:46px;overflow:hidden;background:linear-gradient(#2a2622,#111 50%,#2a2622);border-radius:3px;position:relative}
+.dig .roll{position:absolute;left:0;right:0;top:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.dig .roll div{height:46px;font:700 34px/46px 'Courier Prime';color:#ff9b3d;text-align:center;text-shadow:0 0 8px rgba(255,140,40,.7)}
+.s-cnt small{font:700 10px 'Courier Prime';letter-spacing:.3em;color:#d6d0c6;margin-top:10px}
+.s-cnt .hm{font:400 22px 'Nanum Pen Script';color:var(--silver2);margin-top:4px}
+.s-place{background:linear-gradient(#bfe0ef,#e8f3f6 55%,#c7d9a4 56%,#9dbb76)}
+.house{position:absolute;left:50%;bottom:18%;width:120px;height:70px;margin-left:-60px;background:#f6efe3;border:3px solid var(--ink)}
+.house:before{content:"";position:absolute;left:-14px;right:-14px;top:-42px;height:40px;background:linear-gradient(to top right,transparent 49%,#c8432f 50%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49%,#c8432f 50%) right/50% 100% no-repeat}
+.house i{position:absolute;bottom:0;left:50%;width:22px;height:34px;margin-left:-11px;background:#7a5235;border:2px solid var(--ink);border-bottom:none}
+.house u{position:absolute;top:14px;width:20px;height:18px;background:#9fd0e8;border:2px solid var(--ink)}
+.house u:nth-of-type(1){left:12px}.house u:nth-of-type(2){right:12px}
+.arrow{position:absolute;right:8%;top:8%;font:400 26px/1 'Nanum Pen Script';color:var(--red);transform:rotate(-8deg);text-align:right}
+.arrow svg{display:block;margin:2px 0 0 auto}
+.s-place .palm{position:absolute;left:10%;bottom:16%;font-size:40px}
+.s-rsvp{background:repeating-linear-gradient(45deg,#d9d4ca 0 8px,#e7e2d8 8px 16px);display:flex;align-items:center;justify-content:center;font:400 30px/1.1 'Nanum Pen Script';color:#6f6a63;text-align:center}
+/* ficha de detalle (foto descolgada) */
+#detail{position:absolute;left:0;right:0;top:492px;height:120px;padding:0 22px;text-align:center;color:#fff}
+#detail .t{font:400 30px 'Nanum Pen Script';line-height:1.1;text-shadow:0 2px 6px #0006;min-height:34px}
+#detail .s{font:400 13px/1.45 'Courier Prime';margin-top:4px;color:#fff;text-shadow:0 1px 4px #0006}
+#detail a{display:inline-block;margin-top:8px;font:400 26px 'Nanum Pen Script';color:#fff;text-decoration:none;border-bottom:2px solid var(--red)}
+#nav{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:9px}
+#nav i{width:9px;height:9px;border-radius:50%;background:#fff6;transition:all .3s}
+#nav i.on{background:#fff;width:24px;border-radius:5px}
+.arr{position:absolute;top:300px;width:40px;height:40px;border-radius:50%;border:none;background:#fffd;font:700 18px 'Courier Prime';color:var(--ink);box-shadow:0 4px 10px #0004;z-index:5;cursor:pointer}
+#prev{left:8px}#next{right:8px}
+/* ---------- mural de confirmación ---------- */
+#rsvp{position:absolute;inset:0;background:rgba(28,24,20,.86);display:flex;flex-direction:column;align-items:center;padding-top:110px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:15}
+#rsvp.on{opacity:1;pointer-events:auto}
+#rsvp h3{font:400 25px Italiana;color:#fff;letter-spacing:.05em}
+#rsvp p{font:400 22px 'Nanum Pen Script';color:var(--silver2);margin:2px 0 12px}
+#mural{position:relative;width:300px;height:150px;background:linear-gradient(160deg,#c49565,#a8774a);border:6px solid #6e4a2c;border-radius:4px;box-shadow:inset 0 0 18px #0006}
+.mini{position:absolute;width:46px;padding:4px 4px 12px;background:#fbfaf6;box-shadow:0 3px 6px #0005}
+.mini div{aspect-ratio:1;background:linear-gradient(#e9b78c,#b87363)}
+.mini:before{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#c8432f;box-shadow:0 1px 2px #0006}
+#mine{position:relative;width:150px;margin-top:16px;padding:8px 8px 34px;background:#fbfaf6;box-shadow:0 8px 18px #0007;touch-action:none;cursor:grab;transition:transform .2s}
+#mine .img{aspect-ratio:1;background:#2f2c2a;display:flex;align-items:center;justify-content:center;font-size:44px}
+#mine .nm{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:400 24px 'Nanum Pen Script';white-space:nowrap;overflow:hidden}
+#mine.fly{transition:all .7s cubic-bezier(.3,1.2,.5,1)}
+#name{margin-top:12px;width:240px;padding:9px 12px;border:none;border-bottom:2px solid var(--silver2);background:transparent;color:#fff;font:400 26px 'Nanum Pen Script';text-align:center;outline:none}
+#name::placeholder{color:#fff8}
+.opts{display:flex;gap:8px;margin-top:10px}
+.opts button{border:2px solid var(--silver2);background:transparent;color:#fff;font:700 12px 'Courier Prime';padding:7px 10px;border-radius:20px;cursor:pointer}
+.opts button.on{background:var(--silver2);color:var(--ink)}
+#drag{margin-top:10px;font:400 22px 'Nanum Pen Script';color:#fff}
+#done{position:absolute;left:30px;right:30px;top:440px;text-align:center;color:#fff;opacity:0;transform:scale(.8);transition:all .5s cubic-bezier(.3,1.5,.5,1)}
+#done.on{opacity:1;transform:none}
+#done b{display:block;font:400 34px 'Nanum Pen Script'}
+#done a{display:inline-block;margin-top:8px;background:var(--silver2);color:var(--ink);font:700 12px 'Courier Prime';letter-spacing:.12em;padding:10px 16px;border-radius:4px;text-decoration:none}
+#close{position:absolute;right:14px;top:110px;border:none;background:none;color:#fff;font:700 20px 'Courier Prime';cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- 1. cámara instantánea -->
+  <section id="cam">
+    <div class="t">BODAS DE PLATA</div>
+    <h1>Marta & Julio<small>25 años juntos</small></h1>
+    <div class="body"><button id="shutter" aria-label="Tomar la foto"></button><div class="flashw"></div><div class="lens"></div><div class="slot"></div></div>
+    <div class="hint">toca el botón rojo 📸</div>
+  </section>
+  <div id="flash"></div>
+  <!-- 2. la foto sale y se revela al sacudirla -->
+  <section id="dev">
+    <div class="pol dark" id="devpol"><div class="img"><div class="scene s-hero"><span class="h">🤍</span><span class="c c1">👩🏽‍🦳</span><span class="c c2">👨🏽‍🦳</span><div class="n">1999 · 2027</div></div></div><div class="cap">Marta & Julio</div></div>
+    <div class="msg" id="devmsg">¡sacúdela para revelarla! 👋</div>
+    <div class="bar"><i id="devbar"></i></div>
+  </section>
+  <!-- 3. el cordel de fotos -->
+  <section id="board">
+    <div id="hdr"><small>CELEBREMOS NUESTROS</small><h2>25 años <i>de fotos</i></h2></div>
+    <svg id="rope" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 4 Q200 34 400 4" fill="none" stroke="#efe6d6" stroke-width="2.5"/></svg>
+    <div id="strip"></div>
+    <button class="arr" id="prev" aria-label="Foto anterior">‹</button><button class="arr" id="next" aria-label="Foto siguiente">›</button>
+    <div id="detail"><div class="t" id="dt"></div><div class="s" id="ds"></div></div>
+    <div id="nav"></div>
+  </section>
+  <!-- 4. deja tu foto en el mural -->
+  <section id="rsvp">
+    <button id="close" aria-label="Cerrar">✕</button>
+    <h3>Deja tu foto en el mural</h3>
+    <p>escribe tu nombre y pégala en el corcho</p>
+    <div id="mural"></div>
+    <input id="name" maxlength="18" placeholder="tu nombre aquí ✍️" autocomplete="off">
+    <div class="opts"><button data-v="1" class="on">Voy solo/a</button><button data-v="2">Vamos 2</button><button data-v="0">No puedo 😢</button></div>
+    <div id="mine"><div class="img" id="mimg">📷</div><div class="nm" id="mnm">…</div></div>
+    <div id="drag">arrástrala al corcho ⬆️</div>
+    <div id="done"><b id="db">¡Quedaste en el mural! 📌</b><a id="wa" href="#" target="_blank">ENVIAR CONFIRMACIÓN ↗</a></div>
+  </section>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const EVENT = new Date('2027-02-20T19:00:00-05:00');
+const PHONE = '573000000000';
+/* ---- datos de las fotos del cordel ---- */
+const PHOTOS = [
+  { id: 'when', lab: 'el día', html: `<div class="scene s-when"><b>20</b><span>FEBRERO · 2027</span><em>sábado 7:00 p.m.</em></div>`,
+    t: 'Sábado 20 de febrero', s: 'Misa de acción de gracias 6:00 p.m.<br>Fiesta 7:00 p.m. · traje: plateado o blanco ✨' },
+  { id: 'cnt', lab: 'faltan', html: `<div class="scene s-cnt"><div class="win" id="win"></div><small>DÍAS · EXPOSICIONES</small><div class="hm" id="hm"></div></div>`,
+    t: 'Quedan pocas fotos en el rollo', s: 'Cada día que pasa es una exposición menos 📷<br>el contador llega a 000 el día de la fiesta' },
+  { id: 'place', lab: 'aquí es', html: `<div class="scene s-place"><span class="palm">🌴</span><div class="house"><u></u><u></u><i></i></div><div class="arrow">¡aquí!<svg width="40" height="34" viewBox="0 0 40 34"><path d="M36 2 C30 18 20 26 6 28 M6 28 l8 -8 M6 28 l10 4" stroke="#c8432f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div></div>`,
+    t: 'Club Las Acacias', s: 'Calle 00 #00-00 · Barranquilla<br>parqueadero dentro del club 🚗', link: 'https://maps.google.com/?q=Barranquilla' },
+  { id: 'story', lab: 'cómo empezó', html: `<div class="scene s-hero" style="filter:sepia(.6)"><span class="h">💌</span><span class="c c1">👩🏽</span><span class="c c2">👨🏽</span><div class="n">1999</div></div>`,
+    t: 'Se conocieron en un carnaval', s: 'Ella con marimonda, él de garabato 💃🏽<br>25 años después, seguimos bailando' },
+  { id: 'rsvp', lab: 'tu foto', html: `<div class="scene s-rsvp">toca y deja<br>tu foto aquí 📌</div>`,
+    t: '¿Vienes a celebrar?', s: 'Toca la última foto y deja la tuya en el mural' },
+];
+let cur = 0, developing = 0;
+const strip = $('#strip');
+PHOTOS.forEach((p, i) => {
+  strip.insertAdjacentHTML('beforeend', `<div class="hang" data-i="${i}"><div class="pin"></div>${i % 2 ? '<div class="tape"></div>' : ''}<div class="pol"><div class="img">${p.html}</div><div class="lab">${p.lab}</div></div></div>`);
+  $('#nav').insertAdjacentHTML('beforeend', '<i></i>');
+});
+/* ---- contador tipo cámara (ruedas de dígitos) ---- */
+const win = $('#win');
+for (let k = 0; k < 3; k++) { const d = document.createElement('div'); d.className = 'dig'; d.innerHTML = '<div class="roll">' + Array.from({ length: 10 }, (_, n) => `<div>${n}</div>`).join('') + '</div>'; win.appendChild(d); }
+function tickCount() {
+  const ms = Math.max(0, EVENT - new Date()); const days = Math.floor(ms / 864e5); const h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  String(Math.min(days, 999)).padStart(3, '0').split('').forEach((c, k) => { win.children[k].firstChild.style.transform = `translateY(${-46 * +c}px)`; });
+  $('#hm').textContent = `y ${h} h ${String(m).padStart(2, '0')} min`;
+}
+tickCount(); setInterval(tickCount, 1000);
+/* ---- cordel: mover y enfocar ---- */
+function go(i) {
+  cur = Math.max(0, Math.min(PHOTOS.length - 1, i));
+  strip.style.transform = `translateX(${10 - cur * 226}px)`;
+  document.querySelectorAll('.hang').forEach((h, k) => h.classList.toggle('act', k === cur));
+  document.querySelectorAll('#nav i').forEach((n, k) => n.classList.toggle('on', k === cur));
+  const p = PHOTOS[cur];
+  $('#dt').textContent = p.t;
+  $('#ds').innerHTML = p.s + (p.link ? `<br><a href="${p.link}" target="_blank" rel="noopener">cómo llegar ↗</a>` : '');
+}
+window.go = go;
+$('#prev').onclick = () => go(cur - 1);
+$('#next').onclick = () => go(cur + 1);
+strip.addEventListener('click', e => { const h = e.target.closest('.hang'); if (!h) return; const i = +h.dataset.i; if (i !== cur) return go(i); if (PHOTOS[i].id === 'rsvp') openRsvp(); });
+let sx = null; strip.addEventListener('pointerdown', e => sx = e.clientX);
+window.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+/* ---- 1 → 2: obturador, flash, la foto sale ---- */
+function shoot() {
+  $('#flash').classList.remove('on'); void $('#flash').offsetWidth; $('#flash').classList.add('on');
+  $('#cam').classList.add('off');
+  setTimeout(() => $('#dev').classList.add('on'), 250);
+}
+window.shoot = shoot;
+$('#shutter').onclick = shoot;
+/* ---- 2: sacudir para revelar (arrastrar de lado a lado o tocar) ---- */
+function shake(amount = 1) {
+  if (developing >= 100) return;
+  developing = Math.min(100, developing + 15 * amount);
+  $('#devbar').style.width = developing + '%';
+  const pol = $('#devpol'); pol.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-7deg) translateX(-10px)' }, { transform: 'rotate(6deg) translateX(10px)' }, { transform: 'rotate(0)' }], { duration: 320 });
+  pol.classList.toggle('dark', developing < 45); pol.classList.toggle('mid', developing >= 45 && developing < 100);
+  if (developing >= 100) { pol.classList.remove('dark', 'mid'); $('#devmsg').textContent = '¡ahí estamos! 🤍'; setTimeout(toBoard, 1400); }
+}
+window.shake = shake;
+function toBoard() { $('#dev').classList.remove('on'); $('#board').classList.add('on'); go(0); }
+window.toBoard = toBoard;
+let lastX = null, acc = 0;
+$('#devpol').addEventListener('pointerdown', e => { lastX = e.clientX; acc = 0; });
+window.addEventListener('pointermove', e => { if (lastX === null) return; acc += Math.abs(e.clientX - lastX); lastX = e.clientX; if (acc > 70) { acc = 0; shake(); } });
+window.addEventListener('pointerup', () => lastX = null);
+$('#devpol').addEventListener('click', () => shake());
+/* ---- 4: mural ---- */
+const mural = $('#mural');
+[[18, 16, -8], [80, 30, 6], [150, 12, -4], [214, 36, 9], [250, 70, -6], [40, 78, 5], [120, 82, -10]].forEach(([x, y, r]) => mural.insertAdjacentHTML('beforeend', `<div class="mini" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><div></div></div>`));
+let party = 1;
+function openRsvp() { $('#rsvp').classList.add('on'); }
+window.openRsvp = openRsvp;
+$('#close').onclick = () => $('#rsvp').classList.remove('on');
+document.querySelectorAll('.opts button').forEach(b => b.onclick = () => { document.querySelectorAll('.opts button').forEach(x => x.classList.remove('on')); b.classList.add('on'); party = +b.dataset.v; $('#mimg').textContent = party === 0 ? '🌙' : party === 2 ? '👫🏽' : '🧍🏽'; });
+const nameIn = $('#name');
+nameIn.addEventListener('input', () => { $('#mnm').textContent = nameIn.value || '…'; $('#mimg').textContent = party === 0 ? '🌙' : party === 2 ? '👫🏽' : '🧍🏽'; $('#mimg').style.background = 'linear-gradient(#e9b78c,#b87363)'; });
+window.typeName = t => { nameIn.value = t; nameIn.dispatchEvent(new Event('input')); };
+window.pick = v => document.querySelector(`.opts button[data-v="${v}"]`).click();
+function pin() {
+  const m = $('#mine'), mr = mural.getBoundingClientRect(), r = m.getBoundingClientRect();
+  m.classList.add('fly');
+  const tx = mr.left + 176 - r.left - 0, ty = mr.top + 18 - r.top;
+  m.style.transform = `translate(${tx}px,${ty}px) scale(.42) rotate(-6deg)`;
+  setTimeout(() => {
+    mural.insertAdjacentHTML('beforeend', `<div class="mini" style="left:176px;top:18px;transform:rotate(-6deg);width:64px"><div style="display:flex;align-items:center;justify-content:center;font-size:22px">${$('#mimg').textContent}</div></div>`);
+    m.style.opacity = 0; $('#drag').style.opacity = 0;
+    const n = nameIn.value || 'Invitado';
+    $('#db').textContent = party === 0 ? `Gracias, ${n}. ¡Te vamos a extrañar! 🌙` : `¡${n}, quedaste en el mural! 📌`;
+    const txt = party === 0 ? `Hola Marta y Julio, soy ${n}. No podré ir a sus bodas de plata, ¡felicidades! 🤍` : `Hola Marta y Julio, soy ${n}. Confirmo ${party === 2 ? '2 personas' : '1 persona'} para sus 25 años 🥂`;
+    $('#wa').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`;
+    $('#done').classList.add('on');
+  }, 720);
+}
+window.pin = pin;
+let dy0 = null; const mine = $('#mine');
+mine.addEventListener('pointerdown', e => { dy0 = [e.clientX, e.clientY]; mine.setPointerCapture(e.pointerId); });
+mine.addEventListener('pointermove', e => { if (!dy0) return; mine.style.transform = `translate(${e.clientX - dy0[0]}px,${e.clientY - dy0[1]}px) rotate(-4deg)`; });
+mine.addEventListener('pointerup', e => { if (!dy0) return; const up = dy0[1] - e.clientY; dy0 = null; if (up > 60) pin(); else mine.style.transform = ''; });
+</script>
+</body>
+</html>

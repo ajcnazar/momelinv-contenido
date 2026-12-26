@@ -207,6 +207,18 @@ def ding():
     return out
 
 
+def firework():
+    """Cohete que sube (silbido) y revienta en chispas (pólvora del 31)."""
+    n1 = int(.45 * SR); t = np.arange(n1) / SR
+    up = np.sin(2 * np.pi * np.cumsum(900 + 2200 * t / .45) / SR) * np.minimum(t / .05, 1) * .12
+    n2 = int(1.1 * SR); bang = rng.standard_normal(n2) * env(n2, .001, .09) * .5
+    cr = np.zeros(n2)
+    for _ in range(40):
+        o = int(rng.uniform(.08, 1.0) * SR); k = int(.012 * SR)
+        cr[o:o + k] += rng.standard_normal(min(k, n2 - o)) * .25
+    return np.concatenate([up, bang + cr * env(n2, .01, .5)])
+
+
 # Juegos de efectos: cambia SFX=<juego> en cada reel para no sonar siempre igual.
 SETS = {
     "magia":    {"tap": sparkle, "seal": seal, "tick": tick, "cap": whoosh},
@@ -224,6 +236,7 @@ SETS = {
     "teclado":  {"tap": keyclick, "seal": chime, "tick": pop, "cap": swish},
     "camara":   {"tap": shutter, "seal": pluck_up, "tick": blip, "cap": whoosh},
     "concurso": {"tap": pop, "seal": ding, "tick": buzzer, "cap": swish},
+    "polvora":  {"tap": wood, "seal": firework, "tick": pop, "cap": swish},
 }
 SFX = SETS[os.environ.get("SFX", "magia")]
 

@@ -351,6 +351,42 @@ CARRUSELES.update({
 })
 
 
+CARRUSELES.update({
+    "paletas-2027": [
+        """<div class=kick>Bodas · Cumpleaños · Bautizos · Grados</div><h1>6 paletas<br>para tu fiesta<br><em>2027</em> 🎨</h1>
+<p class=sub>Con ideas de qué evento le queda a cada una.<br>Guárdalo para cuando decores 📌</p><div><span class=pill>Desliza →</span></div>""",
+        theme("1", "Terracota y <em>oliva</em>", ["#C46A4A", "#8A8F5C", "#E9D8C4", "#5B463F"],
+              "Cálida y de atardecer. Para <strong>bodas en finca</strong>, ceremonias al aire libre y aniversarios. Flores secas, barro y madera."),
+        theme("2", "Mantequilla y <em>salvia</em>", ["#F3E3A1", "#A9B89A", "#FFFDF6", "#6E7D63"],
+              "Suave y fresca. Para <strong>baby shower, bautizos</strong> y brunch de cumpleaños. Queda divina con flores blancas y lino."),
+        theme("3", "Caribe y <em>coral</em>", ["#1E7F95", "#F28C73", "#F6E7D2", "#0F3E4F"],
+              "La costa en colores. Para <strong>bodas de playa</strong>, cumpleaños en terraza y fiestas de piscina. Palmas, mimbre y velas."),
+        theme("4", "Vino y <em>dorado</em>", ["#6E1E2E", "#C9A36B", "#F2E6D8", "#2B1A1E"],
+              "Elegante de noche. Para <strong>cumpleaños de 40 y 50</strong>, cenas de empresa y bodas de salón. Terciopelo y copas doradas."),
+        theme("5", "Lavanda y <em>plata</em>", ["#B9A7D6", "#D9D9DE", "#F5F1FA", "#5C4E7A"],
+              "Delicada y luminosa. Para <strong>primera comunión, grados</strong> y cumpleaños de niñas. Globos perlados y detalles metálicos."),
+        theme("6", "Negro y <em>neón</em>", ["#141414", "#FF3DA5", "#35E0D0", "#F7F7F7"],
+              "Para bailar hasta tarde. Para <strong>cumpleaños de 30</strong>, despedidas y fiestas de fin de año. Luces, glitter y letreros."),
+        step("Tip para que se vea pro", "La regla <em>60 · 30 · 10</em>", "<strong>60 %</strong> un color base (manteles, paredes), <strong>30 %</strong> el segundo (flores, globos) y <strong>10 %</strong> el acento (servilletas, detalles). Y usa la misma paleta en la invitación: así todo se ve de una sola fiesta.", "Clave"),
+        close_q("¿Cuál escoges para tu fiesta? Comenta el número 👇"),
+    ],
+    "frases-incomodas": [
+        """<div class=kick>Bodas · Cumpleaños · Grados · Fiestas en casa</div><h1>Cómo decir<br>lo <em>incómodo</em><br>en tu invitación</h1>
+<p class=sub>6 frases listas para copiar<br>(sin quedar mal con nadie) 📌</p><div><span class=pill>Desliza →</span></div>""",
+        frase("1 · Sin acompañantes", "Hemos preparado tu lugar con mucho cariño. Esta invitación es personal: pase para 1."),
+        frase("2 · Que lleguen a tiempo", "La ceremonia empieza puntual a las 7:00 p.m. Llega 15 minutos antes para no perderte la entrada."),
+        frase("3 · Fecha límite para confirmar", "Para organizar todo con amor, confírmanos antes del 15 de febrero. Si no confirmas, entenderemos que no podrás acompañarnos."),
+        frase("4 · Código de vestimenta", "Código: elegante sport. Ellas, vestido o conjunto; ellos, camisa manga larga. Zapatos cómodos: ¡vamos a bailar!"),
+        frase("5 · Celulares en la ceremonia", "Durante la ceremonia, guarda el celular: tenemos fotógrafo. Te esperamos con las manos libres para abrazarnos."),
+        frase("6 · Fiesta en casa, cada uno lleva algo", "La casa la ponemos nosotros. Cuéntanos al confirmar qué te animas a traer: bebida, pasabocas o postre 🍰"),
+        """<div class=kick>Truco</div><h2>Que lo diga la <em>invitación</em>, no tú</h2><div class=rule></div>
+<p>En una invitación digital estas frases van en su sección: <strong>pase para 1 o 2 con nombre</strong>, fecha límite con recordatorio y un formulario donde cada quien dice qué lleva.</p>
+<p style="margin-top:24px">Nadie tiene que preguntarte nada por WhatsApp 🙌</p>""",
+        close_q("¿Cuál te cuesta más decir? Comenta el número 👇"),
+    ],
+})
+
+
 def render(name, outdir):
     slides = CARRUSELES[name]
     os.makedirs(outdir, exist_ok=True)
