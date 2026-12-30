@@ -44,6 +44,7 @@ Juegos de efectos de mix.py: magia, burbujas, despegue, suave, retro, papel, not
 | 2026-12-27-donde-es-el-31 (humor parte 12) | musica.py synthwave semilla 77 | concurso (nuevo: chicharra + timbre) |
 | 2026-12-28-buscador-invitado (humor parte 13) | musica.py house semilla 91 | teclado |
 | 2026-12-30-tarot-30 | musica.py lofi semilla 81 | suave |
+| 2026-12-30-reto-entrega-invitaciones (formato JUEGO, reto 1) | musica.py synthwave semilla 121 (108 bpm, los sobres caen en cada golpe) | reto (nuevo: ping al entregar, ding de nivel, blip en cuenta y obstáculos) |
 | 2026-12-31-agueros-del-31 (humor parte 14) | musica.py tropical semilla 92 | polvora (nuevo: cohete que sube y revienta) |
 | 2027-01-02-mapa-tesoro | musica.py infantil semilla 82 | burbujas |
 | 2027-01-03-enero-de-fiestas (humor parte 15) | musica.py dembow semilla 93 | caja |

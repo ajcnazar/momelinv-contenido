@@ -34,6 +34,7 @@ Los archivos de `reels/` y `carruseles/` se publican en Instagram desde su enlac
   - `record9.py <marcador|calculadora|camara|menu|raspa2>`: serie de humor partes 7-9 + reels de menu-empresa y raspa v2.
   - `record10.py <hoja|galeria|votacion|nochebuena|calendario|tarot|tesoro>`: serie de humor partes 10-12 + reels de nochebuena, calendario-boda-2027, tarot-30 y mapa-tesoro. `FAKE_NOW=<fecha ISO>` adelanta el reloj de la página para que la cuenta regresiva muestre lo del día de publicación.
   - `record11.py <buscador|agueros|enero|polaroid|cajita>`: serie de humor partes 13-15 + reels de polaroid-aniversario y cajita-bautizo (en `reels/pendientes/`).
+  - `record12.py entrega` (con `BPM=<bpm de la pista>`): reels tipo JUEGO/RETO; la partitura se calcula con el BPM para que cada sobre caiga en un golpe.
   - `navidad_music.py <salida.wav> [seg] [variante]`: música navideña original sintetizada (cada variante suena distinta).
   - `reels/pendientes/`: reels ya listos que aún no se han publicado (se publican la semana siguiente y se mueven a `reels/AAAA-MM-DD-tema.mp4`).
   - `record.py` / `record2.py`: graban una invitación web en vertical con Playwright (Chrome headless),

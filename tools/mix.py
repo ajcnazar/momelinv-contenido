@@ -237,6 +237,7 @@ SETS = {
     "camara":   {"tap": shutter, "seal": pluck_up, "tick": blip, "cap": whoosh},
     "concurso": {"tap": pop, "seal": ding, "tick": buzzer, "cap": swish},
     "polvora":  {"tap": wood, "seal": firework, "tick": pop, "cap": swish},
+    "reto":     {"tap": ping, "seal": ding, "tick": blip, "cap": swish},
 }
 SFX = SETS[os.environ.get("SFX", "magia")]
 
