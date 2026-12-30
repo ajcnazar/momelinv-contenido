@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Escena: RETO · entrega las invitaciones (juego de ritmo de 3 carriles)</title>
+<title>Escena: RETO · entrega las invitaciones CON LA CABEZA (juego de ritmo de 3 carriles, sin usar los dedos)</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -13,7 +13,7 @@ html,body{height:100%;overflow:hidden;background:#0b0820;font-family:Poppins,san
 canvas{position:absolute;inset:0}
 #title{position:absolute;left:0;right:0;top:20px;text-align:center;line-height:1;z-index:4}
 #title b{display:block;font:800 25px 'Baloo 2';letter-spacing:.02em;text-shadow:0 0 14px rgba(140,160,255,.8)}
-#title em{display:block;font:800 19px 'Baloo 2';font-style:normal;color:#FFD84D;text-shadow:0 0 12px rgba(255,200,60,.7);margin-top:2px}
+#title em{display:block;font:800 17px 'Baloo 2';font-style:normal;color:#FFD84D;text-shadow:0 0 12px rgba(255,200,60,.7);margin-top:2px}
 #lvl{position:absolute;left:0;right:0;top:76px;text-align:center;z-index:4}
 #lvl b{font:800 10px Poppins;letter-spacing:.12em}
 #lvl span{display:block;font:500 9px Poppins;color:#c9c3ff;margin-top:1px}
@@ -23,13 +23,20 @@ canvas{position:absolute;inset:0}
 #score b{display:block;font:800 22px 'Baloo 2';line-height:1;color:#fff}
 #streak{position:absolute;left:12px;top:110px;z-index:4;font:800 11px Poppins;color:#c9c3ff}
 #streak b{display:block;font:800 22px 'Baloo 2';line-height:1;color:#FFD84D}
-.lab{position:absolute;top:500px;width:100px;margin-left:-50px;text-align:center;font:800 8.5px Poppins;letter-spacing:.06em;z-index:3}
+.lab{position:absolute;top:499px;line-height:1.15;width:100px;margin-left:-50px;text-align:center;font:800 8.5px Poppins;letter-spacing:.06em;z-index:3}
 .av{position:absolute;top:522px;width:80px;margin-left:-40px;text-align:center;font-size:50px;line-height:1;z-index:3;transition:transform .12s}
 .av.hit{transform:translateY(-8px) scale(1.15)}
 .av.no{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-6px) rotate(-8deg)}75%{transform:translateX(6px) rotate(8deg)}}
 .av i{position:absolute;right:2px;top:-8px;font-size:18px;font-style:normal;opacity:0;transition:opacity .2s}
 .av.hit i{opacity:1}
+#face{position:absolute;left:50%;top:532px;width:66px;height:66px;margin-left:-33px;z-index:3}
+#fh{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84d 45%,#f0a92a);box-shadow:0 0 18px rgba(255,216,77,.55);position:relative;transition:transform .16s cubic-bezier(.3,1.5,.5,1)}
+#fh .e{position:absolute;top:22px;width:9px;height:12px;border-radius:50%;background:#2a1a00}
+#fh .e.l{left:18px}#fh .e.r{right:18px}
+#fh .m{position:absolute;left:50%;top:40px;width:24px;height:11px;margin-left:-12px;border:3px solid #2a1a00;border-top:none;border-radius:0 0 14px 14px;transition:all .15s}
+#fh.ok .m{height:14px;background:#7a1f1f;border-color:#2a1a00}
+#fh.bad .m{top:44px;height:6px;border-radius:3px;background:#2a1a00}
 #fb{position:absolute;left:0;right:0;top:318px;text-align:center;font:800 23px 'Baloo 2';z-index:5;opacity:0;text-shadow:0 0 12px currentColor}
 #big{position:absolute;left:0;right:0;top:212px;text-align:center;z-index:6;opacity:0;transform:scale(.4);transition:all .25s cubic-bezier(.3,1.6,.5,1)}
 #big.on{opacity:1;transform:none}
@@ -52,22 +59,20 @@ canvas{position:absolute;inset:0}
 <body>
 <div id="bg"></div><div id="stars"></div>
 <canvas id="cv" width="720" height="1280" style="width:360px;height:640px"></canvas>
-<div id="title"><b>RETO: ENTREGA LAS</b><em>INVITACIONES 💌</em></div>
-<div id="lvl"><b id="lt">¿PUEDES CON LAS 38?</b><span id="ls">Toca al invitado cuando le llegue su sobre 👆</span></div>
+<div id="title"><b>RETO: ENTREGA LAS</b><em>INVITACIONES… CON LA CABEZA 🙆</em></div>
+<div id="lvl"><b id="lt">¿PUEDES CON LAS 38?</b><span id="ls">Mueve la cabeza cuando el sobre llegue al buzón 🙆</span></div>
 <div id="prog"><i id="pi"></i></div>
 <div id="streak">RACHA<b id="sk">0</b></div>
 <div id="score">ENTREGADAS<b id="sc">0/38</b></div>
-<div class="lab" style="left:66px;color:#4de3ff">TÍA NORA</div>
-<div class="lab" style="left:180px;color:#FFD84D">PRIMO KEVIN</div>
-<div class="lab" style="left:294px;color:#ff5fb8">LA VECINA</div>
-<div class="av" id="a0" style="left:66px">👵🏻<i>✅</i></div>
-<div class="av" id="a1" style="left:180px">🧑🏽<i>✅</i></div>
-<div class="av" id="a2" style="left:294px">👩🏽‍🦱<i>✅</i></div>
+<div class="lab" style="left:66px;color:#4de3ff">↖️ INCLINA<br>A LA IZQ.</div>
+<div class="lab" style="left:180px;color:#FFD84D">⬇️ ASIENTE<br>CON LA CABEZA</div>
+<div class="lab" style="left:294px;color:#ff5fb8">↗️ INCLINA<br>A LA DER.</div>
+<div id="face"><div id="fh"><span class="e l"></span><span class="e r"></span><span class="m" id="fm"></span></div></div>
 <div id="fb"></div>
 <div id="big"></div>
-<div id="hint">😂 Reto Momelinv · comenta tu puntaje</div>
+<div id="hint">Sin manos 🙌 · reto Momelinv</div>
 <div id="end"><div class="tr">🏆</div><h2>¡RETO SUPERADO!</h2><div class="sc" id="es">38/38 invitaciones entregadas</div>
-  <div class="q" id="eq">¿Cuántas entregaste tú?<br>Comenta tu puntaje 👇</div>
+  <div class="q" id="eq">¿Cuántas entregaste<br>sin marearte? 😵‍💫 Comenta 👇</div>
   <div class="ig" id="ei"><b style="display:block;font:800 19px 'Baloo 2';color:#fff">Síguenos para el RETO 2 👀</b>Comenta <b style="color:#FFD84D">INFO</b> 💌 · @momelinv</div></div>
 <script>
 const $ = id => document.getElementById(id);
@@ -136,6 +141,8 @@ function note(n, p, now) {
   }
   cx.restore();
 }
+const MOVES = ['rotate(-24deg) translateX(-10px)', 'translateY(12px) scaleY(.92)', 'rotate(24deg) translateX(10px)'];
+function headMove(l) { const h = $('fh'); h.style.transform = MOVES[l]; h.classList.add('ok'); clearTimeout(h._t); h._t = setTimeout(() => { h.style.transform = ''; h.classList.remove('ok'); }, 230); }
 const WORDS = ['¡ENTREGADA!', '¡CONFIRMÓ!', '¡ESO!', '¡PERFECTO!', '¡LLEGÓ!', '¡GENIAL!'];
 function feedback(txt, col) { const f = $('fb'); f.textContent = txt; f.style.color = col; f.getAnimations().forEach(a => a.cancel());
   f.animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1.1)', offset: .25 }, { opacity: 1, transform: 'scale(1)', offset: .7 }, { opacity: 0, transform: 'translateY(-14px)' }], { duration: 650 }); }
@@ -159,11 +166,11 @@ function frame() {
       if (n.kind !== 'bad' && p >= 1) {
         if (!n.hit) { n.hit = 1; done++; streak++; flash[n.lane] = now + .25; burst(n.lane, now);
           $('sc').textContent = `${done}/${total}`; $('sk').textContent = streak;
-          const a = $('a' + n.lane); a.classList.add('hit'); setTimeout(() => a.classList.remove('hit'), 220);
+          headMove(n.lane);
           feedback(n.kind === 'gold' ? '¡SOBRE! 💸' : WORDS[wi++ % WORDS.length], COL[n.lane]); }
         continue;
       }
-      if (n.kind === 'bad' && p >= 1 && !n.hit) { n.hit = 1; const a = $('a' + n.lane); a.classList.add('no'); setTimeout(() => a.classList.remove('no'), 400); feedback('¡ESE NO! 🙅', '#ff6b6b'); }
+      if (n.kind === 'bad' && p >= 1 && !n.hit) { n.hit = 1; const h = $('fh'); h.classList.add('bad'); setTimeout(() => h.classList.remove('bad'), 420); feedback('¡QUIETO! 🙅 ese no', '#ff6b6b'); }
       if (n.kind === 'bad' && p > 1.3) continue;
       note(n, p, now);
     }

@@ -1,4 +1,5 @@
 """Reels tipo JUEGO / RETO (formato de 3 carriles que bajan al ritmo, como los retos de seguir el ritmo).
+Se juega SIN LOS DEDOS (el celular está en la mano): cabeza, ojos, pies, boca, cejas…
 Uso: DPR=2 OUT_W=720 OUT_H=1280 BPM=108 python3 record12.py entrega
 La partitura se arma aquí en Python a partir del BPM de la pista (tools/musica.py) para que cada sobre
 llegue justo en un golpe de la música, y los efectos de sonido se registran en los mismos tiempos."""
@@ -27,11 +28,11 @@ def partitura_entrega():
         notes.append(dict(t=b * B, lane=lane(), kind="bad" if b in bad else "inv"))
         b += 0.5
     levels = [
-        dict(t=6 * B, big="NIVEL 1", tag="DESPACIO", title="NIVEL 1 · DESPACIO", sub="Toca al invitado cuando le llegue su sobre 👆", travel=2.0, speed=1),
+        dict(t=6 * B, big="NIVEL 1", tag="DESPACIO", title="NIVEL 1 · DESPACIO", sub="Mueve la cabeza cuando el sobre llegue al buzón 🙆", travel=2.0, speed=1),
         dict(t=24 * B, big="NIVEL 2", tag="¡LLUVIA DE SOBRES! 💸", title="NIVEL 2 · LLUVIA DE SOBRES", sub="¡Que no se te escape ninguno!", travel=1.45, speed=1.6),
-        dict(t=41 * B, big="NIVEL 3", tag="¡A TODA!", title="NIVEL 3 · ¡A TODA!", sub="Ojo: el audio de la tía 🎤 NO se toca", travel=1.1, speed=2.3),
+        dict(t=41 * B, big="NIVEL 3", tag="¡A TODA!", title="NIVEL 3 · ¡A TODA!", sub="Si sale el audio de la tía 🎤 ¡quieto!", travel=1.1, speed=2.3),
     ]
-    count = [dict(t=0.0, txt="3", sub="¿Puedes con las 38? 💌", ms=B * 2000 - 80), dict(t=2 * B, txt="2", ms=B * 2000 - 80),
+    count = [dict(t=0.0, txt="3", sub="Sin manos: solo la cabeza 🙆", ms=B * 2000 - 80), dict(t=2 * B, txt="2", ms=B * 2000 - 80),
              dict(t=4 * B, txt="1", ms=B * 2000 - 80)]
     end = 54 * B
     return dict(notes=notes, levels=levels, count=count, end=end), end + 4.6
